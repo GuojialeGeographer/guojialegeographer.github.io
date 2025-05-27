@@ -152,7 +152,7 @@
             padding: 10px 20px;
             display: flex;
             align-items: center;
-            justify-content: flex-end;
+            justify-content: space-between;
         }
 
         .presentation-toolbar .btn {
@@ -191,15 +191,40 @@
         .markdown-body img {
             max-width: 100%;
             box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-            margin: 1em auto;
+            margin: 1em 0;
             border-radius: 4px;
-            display: block;
-            height: auto;
         }
 
         .markdown-body blockquote {
             border-left: 4px solid #007bff;
             background: #f8f9fa;
+        }
+
+        /* 幻灯片特定样式 */
+        .slide-image-container {
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .slide-image {
+            max-width: 100%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 5px;
+        }
+
+        .slide-description {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #007bff;
+        }
+
+        /* 幻灯片导航 */
+        .slide-nav {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
         }
 
         /* 响应式设计优化 */
@@ -250,78 +275,56 @@
 
         html[data-theme="dark"] .toc-item:hover {
             background-color: #2c3136;
-            border-left-color: #495057;
+            border-left-color: #6c757d;
         }
 
         html[data-theme="dark"] .toc-item.active {
-            background-color: #3f474e;
-            border-left-color: #007bff;
+            background-color: #2c3136;
+            border-left-color: #0d6efd;
         }
 
         html[data-theme="dark"] .markdown-body {
-            color-scheme: dark;
-            background-color: #343a40;
             color: #f8f9fa;
+        }
+
+        html[data-theme="dark"] .slide-description {
+            background-color: #2c3136;
+            border-left-color: #0d6efd;
         }
 
         html[data-theme="dark"] .markdown-body blockquote {
             background-color: #2c3136;
+            border-left-color: #0d6efd;
         }
 
-        html[data-theme="dark"] .text-muted {
-            color: #adb5bd !important;
-        }
-        
-        /* 进度指示器 */
-        .reading-progress {
-            position: fixed;
-            top: 56px;
-            left: 0;
-            width: 0%;
-            height: 3px;
-            background: #007bff;
-            z-index: 1040;
-            transition: width 0.1s ease;
+        /* PPT下载按钮样式 */
+        .download-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
         }
 
-        /* 演示文稿特定样式 */
-        .slide-indicator {
-            text-align: center;
+        .debug-info {
+            font-family: monospace;
+            font-size: 12px;
             padding: 10px;
-            background: #f8f9fa;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
             border-radius: 4px;
-            margin: 15px 0;
-            font-weight: 500;
+            margin-top: 20px;
+            display: none;
         }
 
-        html[data-theme="dark"] .slide-indicator {
-            background: #2c3136;
-        }
-
-        .slide-section {
-            margin-bottom: 30px;
-            padding-bottom: 30px;
-            border-bottom: 1px dashed #dee2e6;
-        }
-
-        html[data-theme="dark"] .slide-section {
-            border-bottom-color: #495057;
-        }
-
-        /* 演示文稿特定图片样式 */
-        .slide-section img {
-            max-height: 500px;
-            object-fit: contain;
+        html[data-theme="dark"] .debug-info {
+            background-color: #2c3136;
+            border-color: #495057;
         }
     </style>
 </head>
 <body>
     <nav class="navbar navbar-expand-sm navbar-light bg-light fixed-top">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="/">
-                <span lang="en"><strong>Jiale Guo</strong></span>
-                <span lang="zh"><strong>郭家乐</strong></span>
-            </a>
+        <div class="container">
+            <a class="navbar-brand" href="/"><strong>Jiale Guo</strong></a>
             <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -330,7 +333,7 @@
                     <li class="nav-item">
                         <a class="nav-link" href="/presentations.html">
                             <span lang="en">Back to Presentations</span>
-                            <span lang="zh">返回演示文稿列表</span>
+                            <span lang="zh">返回演示文稿</span>
                         </a>
                     </li>
                     <li class="nav-item">
@@ -349,66 +352,52 @@
         </div>
     </nav>
 
-    <div class="reading-progress" id="reading-progress"></div>
-
     <div class="presentation-header">
-        <h4 class="presentation-title" id="presentation-title">
-            <span lang="en">Loading Presentation...</span>
-            <span lang="zh">加载中...</span>
-        </h4>
-        <p class="text-muted mb-0" id="presentation-description">
-            <span lang="en">Please wait while we load your presentation</span>
-            <span lang="zh">请稍候，正在加载演示文稿内容</span>
-        </p>
+        <div class="container">
+            <h2 id="presentation-title" class="presentation-title">加载中...</h2>
+            <p id="presentation-meta" class="text-muted">加载中...</p>
+        </div>
     </div>
 
     <div class="presentation-toolbar">
-        <button class="btn btn-sm btn-outline-secondary" id="font-decrease">
-            <i class="fas fa-font"></i> -
-        </button>
-        <button class="btn btn-sm btn-outline-secondary" id="font-increase">
-            <i class="fas fa-font"></i> +
-        </button>
-        <a class="btn btn-sm btn-outline-primary" id="download-ppt" target="_blank">
-            <span lang="en"><i class="fas fa-file-powerpoint"></i> Download PPT</span>
-            <span lang="zh"><i class="fas fa-file-powerpoint"></i> 下载PPT</span>
-        </a>
+        <div class="container d-flex justify-content-between align-items-center">
+            <div>
+                <button id="sidebar-toggle" class="btn btn-sm btn-outline-secondary">
+                    <i class="fas fa-bars"></i> 
+                    <span lang="en">Toggle TOC</span>
+                    <span lang="zh">切换目录</span>
+                </button>
+            </div>
+            <div>
+                <button id="debug-toggle" class="btn btn-sm btn-outline-secondary">
+                    <i class="fas fa-bug"></i>
+                    <span lang="en">Debug</span>
+                    <span lang="zh">调试</span>
+                </button>
+            </div>
+        </div>
     </div>
 
     <div class="content-container">
-        <div class="sidebar" id="sidebar">
-            <div id="toc">
-                <!-- 目录会动态加载到这里 -->
-                <div class="text-center mt-4">
-                    <div class="spinner-border text-primary" role="status">
-                        <span class="sr-only">Loading...</span>
-                    </div>
-                    <p class="mt-2">
-                        <span lang="en">Loading table of contents...</span>
-                        <span lang="zh">加载目录中...</span>
-                    </p>
-                </div>
-            </div>
+        <div class="sidebar">
+            <div id="toc" class="toc"></div>
         </div>
-
-        <div class="main-content" id="main-content">
-            <div id="content-loading" class="text-center py-5">
+        <div class="main-content">
+            <div id="loading" class="text-center p-5">
                 <div class="spinner-border text-primary" role="status">
                     <span class="sr-only">Loading...</span>
                 </div>
                 <p class="mt-3">
-                    <span lang="en">Loading content, please wait...</span>
-                    <span lang="zh">加载内容，请稍候...</span>
+                    <span lang="en">Loading presentation, please wait...</span>
+                    <span lang="zh">正在加载演示文稿，请稍候...</span>
                 </p>
             </div>
-
-            <div id="markdown-content" class="markdown-body" style="display:none">
-                <!-- 内容会动态加载到这里 -->
-            </div>
+            <div id="content" class="markdown-body"></div>
+            <div id="debug-info" class="debug-info"></div>
         </div>
     </div>
 
-    <div class="sidebar-toggle" id="sidebar-toggle">
+    <div class="sidebar-toggle" id="mobile-sidebar-toggle">
         <i class="fas fa-bars"></i>
     </div>
 
@@ -418,380 +407,232 @@
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script>
         $(document).ready(function() {
-            // 从URL获取文件路径和PPT文件路径
+            // Get query parameters
             const urlParams = new URLSearchParams(window.location.search);
-            const filePath = urlParams.get('file') || '';
-            const pptFile = urlParams.get('ppt') || '';
+            const file = urlParams.get('file');
+            const baseDir = urlParams.get('dir') || '';
             
-            if (!filePath) {
-                showError("No presentation file specified");
+            if (!file) {
+                showError("No file specified");
                 return;
             }
 
-            // 解析文件路径以获取标题
-            const pathParts = filePath.split('/');
-            const fileName = pathParts[pathParts.length - 1];
-            const presentationTitle = fileName.split('.')[0];
-            
-            // 设置页面标题和PPT下载链接
-            $('#presentation-title').find('[lang="en"], [lang="zh"]').text(presentationTitle);
-            $('#presentation-description').find('[lang="en"]').text('Interactive presentation viewer | ' + new Date().toLocaleDateString());
-            $('#presentation-description').find('[lang="zh"]').text('互动演示文稿查看器 | ' + new Date().toLocaleDateString());
-            
-            if (pptFile) {
-                $('#download-ppt').attr('href', pptFile);
-            } else {
-                $('#download-ppt').hide();
+            // 尝试从查询参数中获取语言设置
+            const urlLang = urlParams.get('lang');
+            if (urlLang === 'zh' || urlLang === 'en') {
+                document.documentElement.setAttribute('data-lang', urlLang);
+                updateThemeToggleIcon();
             }
             
-            // 检查保存的语言偏好或使用默认值
-            const currentLang = localStorage.getItem('lang') || 'en';
-            document.documentElement.setAttribute('data-lang', currentLang);
-            
-            // 检查保存的主题偏好或使用默认值
-            const currentTheme = localStorage.getItem('theme') || 'light';
-            document.documentElement.setAttribute('data-theme', currentTheme);
-            updateThemeIcon(currentTheme);
-            
-            // 加载Markdown内容
+            // 加载Markdown文件
             $.ajax({
-                url: filePath,
+                url: `${baseDir}/${file}`,
                 dataType: 'text',
                 success: function(data) {
-                    // 处理[TOC]标记
-                    data = data.replace(/\[TOC\]/gi, ''); // 移除[TOC]标记，我们会自己生成目录
+                    $('#loading').hide();
                     
-                    // 修正图片路径问题
-                    // 获取文件路径的目录部分
-                    let fileDir = '';
-                    if (filePath.includes('/')) {
-                        fileDir = filePath.substring(0, filePath.lastIndexOf('/') + 1);
+                    // 解析Markdown内容
+                    const htmlContent = marked.parse(data);
+                    $('#content').html(htmlContent);
+                    
+                    // 提取标题和元信息
+                    const titleMatch = data.match(/^#*\s*(.+?)[\r\n]/);
+                    const title = titleMatch ? titleMatch[1] : file.replace('.md', '');
+                    $('#presentation-title').text(title);
+                    
+                    // 提取描述或设置默认描述
+                    const descMatch = data.match(/^\*\*(.+?)\*\*/m);
+                    let desc = descMatch ? descMatch[1] : '';
+                    if (!desc) {
+                        desc = `Presentation | ${new Date().toLocaleDateString()}`;
                     }
+                    $('#presentation-meta').text(desc);
                     
-                    // 替换图片相对路径为完整路径
-                    data = data.replace(/!\[(.*?)\]\((.*?)\)/g, function(match, alt, path) {
-                        // 如果路径不是以http或/开头，认为是相对路径，需要修正
-                        if (!path.startsWith('http') && !path.startsWith('/')) {
-                            return '![' + alt + '](' + fileDir + path + ')';
-                        }
-                        return match;
-                    });
-                    
-                    // 处理演示文稿内容，添加幻灯片分隔标记
-                    data = enhancePresentationContent(data);
-                    
-                    // 显示Markdown内容
-                    $('#content-loading').hide();
-                    $('#markdown-content').html(marked.parse(data)).show();
+                    // 设置页面标题
+                    document.title = `${title} - Jiale Guo`;
                     
                     // 生成目录
                     generateTOC();
                     
-                    // 处理内部链接
-                    setupInternalLinks();
+                    // 增强图片显示
+                    enhanceImageDisplay(`${baseDir}/`);
                     
-                    // 设置阅读进度条
-                    setupReadingProgress();
+                    // 设置滚动事件以更新目录高亮
+                    $(window).scroll(updateTOCHighlight);
                     
-                    // 添加调试功能
-                    showDebugInfo();
+                    // 调试信息
+                    updateDebugInfo({
+                        file,
+                        baseDir,
+                        basePath
+                    });
                 },
-                error: function() {
-                    $('#content-loading').html('<div class="alert alert-danger">' +
-                        '<span lang="en">Failed to load content. The file may not exist or you may not have permission to access it.</span>' +
-                        '<span lang="zh">无法加载内容。文件可能不存在或您没有访问权限。</span>' +
-                        '</div>');
+                error: function(xhr, status, error) {
+                    showError(`Error loading file: ${error}`);
+                    console.error(`Failed to load ${file}: ${error}`);
+                    updateDebugInfo({
+                        error,
+                        status,
+                        file,
+                        baseDir,
+                        attempt: `${baseDir}/${file}`
+                    });
                 }
             });
             
-            // 增强演示文稿内容的显示
-            function enhancePresentationContent(content) {
-                // 使用正则表达式查找并替换分隔符"---"，添加幻灯片分隔标记
-                let slideCount = 0;
-                const enhancedContent = content.replace(/^---\s*$/gm, function() {
-                    slideCount++;
-                    return `</div>\n<div class="slide-indicator">幻灯片 ${slideCount}</div>\n<div class="slide-section">`;
-                });
-                
-                // 在开始添加第一个幻灯片标记，在结尾添加关闭标签
-                return `<div class="slide-indicator">幻灯片 1</div>\n<div class="slide-section">${enhancedContent}</div>`;
-            }
-            
-            // 切换侧边栏显示
-            $('#sidebar-toggle').click(function() {
-                $('#sidebar').toggleClass('show');
+            // 侧边栏切换
+            $('#sidebar-toggle, #mobile-sidebar-toggle').click(function() {
+                $('.sidebar').toggleClass('show');
             });
             
-            // 切换语言按钮点击事件
+            // 主题切换
+            $('#theme-toggle').click(function() {
+                const html = document.documentElement;
+                const currentTheme = html.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                html.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                updateThemeToggleIcon();
+            });
+            
+            // 语言切换
             $('#lang-toggle').click(function() {
-                let lang = document.documentElement.getAttribute('data-lang');
-                let newLang = lang === 'en' ? 'zh' : 'en';
-                
-                document.documentElement.setAttribute('data-lang', newLang);
+                const html = document.documentElement;
+                const currentLang = html.getAttribute('data-lang');
+                const newLang = currentLang === 'zh' ? 'en' : 'zh';
+                html.setAttribute('data-lang', newLang);
                 localStorage.setItem('lang', newLang);
             });
             
-            // 切换主题点击事件
-            $('#theme-toggle').click(function() {
-                let theme = document.documentElement.getAttribute('data-theme');
-                let newTheme = theme === 'light' ? 'dark' : 'light';
-                
-                document.documentElement.setAttribute('data-theme', newTheme);
-                localStorage.setItem('theme', newTheme);
-                
-                updateThemeIcon(newTheme);
+            // 调试开关
+            $('#debug-toggle').click(function() {
+                $('#debug-info').toggle();
             });
             
-            // 字体大小调整
-            let currentFontSize = parseFloat($('.markdown-body').css('font-size')) || 16;
-            
-            $('#font-increase').click(function() {
-                if (currentFontSize < 24) {
-                    currentFontSize *= 1.1;
-                    $('.markdown-body').css('font-size', currentFontSize + 'px');
-                }
-            });
-            
-            $('#font-decrease').click(function() {
-                if (currentFontSize > 12) {
-                    currentFontSize *= 0.9;
-                    $('.markdown-body').css('font-size', currentFontSize + 'px');
-                }
-            });
-            
-            // 生成目录
-            function generateTOC() {
-                const toc = $('#toc');
-                toc.empty();
-                
-                // 获取所有标题
-                const headings = $('#markdown-content h1, #markdown-content h2, #markdown-content h3, #markdown-content h4, #markdown-content h5, #markdown-content h6');
-                
-                // 如果没有找到标题，显示提示信息
-                if (headings.length === 0) {
-                    toc.html('<div class="p-3 text-muted">' +
-                        '<span lang="en">No table of contents available for this document.</span>' +
-                        '<span lang="zh">本文档没有可用的目录。</span>' +
-                        '</div>');
-                    return;
-                }
-                
-                // 添加幻灯片导航
-                const slides = $('.slide-indicator');
-                if (slides.length > 0) {
-                    const slideNav = $('<div class="toc-item toc-h1">').text('幻灯片导航').css('margin-bottom', '10px');
-                    toc.append(slideNav);
-                    
-                    slides.each(function(index) {
-                        const $slide = $(this);
-                        const slideTitle = $slide.text();
-                        
-                        // 创建目录项
-                        const tocItem = $('<div>')
-                            .addClass('toc-item')
-                            .addClass('toc-h2')
-                            .attr('data-slide', index)
-                            .text(slideTitle)
-                            .click(function() {
-                                // 滚动到相应的幻灯片
-                                $('#main-content').animate({
-                                    scrollTop: $slide.offset().top - $('#main-content').offset().top + $('#main-content').scrollTop() - 80
-                                }, 500);
-                                
-                                // 设置激活状态
-                                $('.toc-item').removeClass('active');
-                                $(this).addClass('active');
-                                
-                                // 在移动设备上自动隐藏侧边栏
-                                if ($(window).width() < 768) {
-                                    $('#sidebar').removeClass('show');
-                                }
-                            });
-                        
-                        toc.append(tocItem);
-                    });
-                    
-                    // 添加分隔线
-                    toc.append($('<hr>').css({'margin': '15px 20px', 'border-color': '#eee'}));
-                }
-                
-                // 添加详细目录项
-                const tocTitle = $('<div class="toc-item toc-h1">').text('详细目录').css('margin-bottom', '10px');
-                toc.append(tocTitle);
-                
-                // 创建目录
-                headings.each(function(index) {
-                    const $heading = $(this);
-                    const text = $heading.text();
-                    const level = parseInt($heading.prop('tagName').charAt(1));
-                    
-                    // 为标题添加ID以便导航（确保ID是URL安全的）
-                    const id = 'heading-' + index;
-                    $heading.attr('id', id);
-                    
-                    // 创建目录项
-                    const tocItem = $('<div>')
-                        .addClass('toc-item')
-                        .addClass('toc-h' + level)
-                        .attr('data-target', '#' + id)
-                        .text(text)
-                        .click(function() {
-                            // 滚动到相应的标题
-                            $('#main-content').animate({
-                                scrollTop: $heading.offset().top - $('#main-content').offset().top + $('#main-content').scrollTop() - 80
-                            }, 500);
-                            
-                            // 设置激活状态
-                            $('.toc-item').removeClass('active');
-                            $(this).addClass('active');
-                            
-                            // 在移动设备上自动隐藏侧边栏
-                            if ($(window).width() < 768) {
-                                $('#sidebar').removeClass('show');
-                            }
-                        });
-                    
-                    toc.append(tocItem);
-                });
+            // 初始化主题（从localStorage读取设置）
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                document.documentElement.setAttribute('data-theme', savedTheme);
+                updateThemeToggleIcon();
             }
             
-            // 处理内部链接，使其在内容区域内滚动
-            function setupInternalLinks() {
-                $('#markdown-content a[href^="#"]').click(function(e) {
-                    e.preventDefault();
-                    const target = $(this).attr('href');
-                    const $target = $(target);
-                    
-                    if ($target.length) {
-                        $('#main-content').animate({
-                            scrollTop: $target.offset().top - $('#main-content').offset().top + $('#main-content').scrollTop() - 80
-                        }, 500);
-                        
-                        // 激活相应的目录项
-                        $('.toc-item').removeClass('active');
-                        $('.toc-item[data-target="' + target + '"]').addClass('active');
-                    }
-                });
+            // 初始化语言（从localStorage读取设置）
+            const savedLang = localStorage.getItem('lang');
+            if (savedLang && !urlLang) {
+                document.documentElement.setAttribute('data-lang', savedLang);
             }
-            
-            // 设置阅读进度条
-            function setupReadingProgress() {
-                $('#main-content').scroll(function() {
-                    const scrollPosition = $('#main-content').scrollTop();
-                    const contentHeight = $('#markdown-content').height();
-                    const viewportHeight = $('#main-content').height();
-                    const maxScroll = contentHeight - viewportHeight;
-                    
-                    if (maxScroll > 0) {
-                        const progress = (scrollPosition / maxScroll) * 100;
-                        $('#reading-progress').css('width', progress + '%');
-                    }
-                    
-                    // 更新目录激活状态
-                    updateActiveTocItem(scrollPosition);
-                });
-            }
-            
-            // 更新活动目录项
-            function updateActiveTocItem(scrollPosition) {
-                // 先检查幻灯片指示器
-                const slides = $('.slide-indicator');
-                let currentSlide = null;
-                
-                slides.each(function() {
-                    const $slide = $(this);
-                    const slidePosition = $slide.offset().top - $('#main-content').offset().top + scrollPosition;
-                    
-                    if (slidePosition - 100 <= scrollPosition) {
-                        currentSlide = $slide;
-                    }
-                });
-                
-                if (currentSlide) {
-                    const slideIndex = slides.index(currentSlide);
-                    $('.toc-item').removeClass('active');
-                    $('.toc-item[data-slide="' + slideIndex + '"]').addClass('active');
-                    return;
-                }
-                
-                // 然后检查标题
-                const headings = $('#markdown-content h1, #markdown-content h2, #markdown-content h3, #markdown-content h4, #markdown-content h5, #markdown-content h6');
-                let currentHeading = null;
-                
-                headings.each(function() {
-                    const $heading = $(this);
-                    const headingPosition = $heading.offset().top - $('#main-content').offset().top + scrollPosition;
-                    
-                    if (headingPosition - 100 <= scrollPosition) {
-                        currentHeading = $heading;
-                    }
-                });
-                
-                if (currentHeading) {
-                    const headingId = currentHeading.attr('id');
-                    $('.toc-item').removeClass('active');
-                    $('.toc-item[data-target="#' + headingId + '"]').addClass('active');
-                }
-            }
-            
-            // 更新主题图标
-            function updateThemeIcon(theme) {
-                const themeIcon = $('#theme-toggle').find('i');
-                if (theme === 'dark') {
-                    themeIcon.removeClass('fa-sun');
-                    themeIcon.addClass('fa-moon');
-                } else {
-                    themeIcon.removeClass('fa-moon');
-                    themeIcon.addClass('fa-sun');
-                }
-            }
-            
-            // 显示错误消息
-            function showError(message) {
-                $('#content-loading .spinner-border').hide();
-                $('#content-loading p').first().text(message);
-                console.error("Presentation viewer error: " + message);
-            }
-            
-            // 添加调试功能
-            function showDebugInfo() {
-                // 添加调试按钮
-                const debugBtn = $('<button>')
-                    .addClass('btn btn-sm btn-outline-secondary ml-2')
-                    .html('<i class="fas fa-bug"></i>')
-                    .attr('title', '显示调试信息')
-                    .click(function() {
-                        // 收集图片加载状态
-                        const images = $('#markdown-content img');
-                        let loadedCount = 0;
-                        let errorCount = 0;
-                        
-                        images.each(function() {
-                            if (this.complete) {
-                                loadedCount++;
-                                if (this.naturalWidth === 0) {
-                                    errorCount++;
-                                }
-                            }
-                        });
-                        
-                        // 显示调试信息
-                        alert(`图片总数: ${images.length}\n已加载: ${loadedCount}\n加载失败: ${errorCount}\n\n文件路径: ${filePath}`);
-                        
-                        // 在控制台输出所有图片URL
-                        console.log('所有图片URL:');
-                        images.each(function(index) {
-                            console.log(`图片 #${index+1}: ${this.src} - 加载状态: ${this.complete ? (this.naturalWidth > 0 ? '成功' : '失败') : '加载中'}`);
-                        });
-                    });
-                
-                // 添加到工具栏
-                $('.presentation-toolbar').append(debugBtn);
-            }
-            
-            // 在内容加载后启用调试功能
-            setTimeout(showDebugInfo, 2000);
         });
+        
+        function updateThemeToggleIcon() {
+            const theme = document.documentElement.getAttribute('data-theme');
+            $('#theme-toggle i').attr('class', theme === 'dark' ? 'fas fa-moon' : 'fas fa-sun');
+        }
+        
+        function generateTOC() {
+            const headings = $('.markdown-body').find('h1, h2, h3, h4, h5, h6');
+            const toc = $('#toc');
+            toc.empty();
+            
+            headings.each(function(index) {
+                const heading = $(this);
+                const id = `heading-${index}`;
+                heading.attr('id', id);
+                
+                const level = parseInt(heading.prop('tagName').substring(1));
+                const tocItem = $('<div>')
+                    .addClass(`toc-item toc-h${level}`)
+                    .text(heading.text())
+                    .attr('data-target', `#${id}`)
+                    .click(function() {
+                        $('html, body').animate({
+                            scrollTop: $(`#${id}`).offset().top - 100
+                        }, 500);
+                    });
+                    
+                toc.append(tocItem);
+            });
+            
+            // 如果没有标题，显示一个提示
+            if (headings.length === 0) {
+                toc.html('<div class="p-3 text-muted"><small>No headings found</small></div>');
+            }
+        }
+        
+        function updateTOCHighlight() {
+            const scrollPosition = $(window).scrollTop() + 150;
+            
+            $('.toc-item').removeClass('active');
+            
+            // 找到当前可见的标题
+            $('.markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4, .markdown-body h5, .markdown-body h6').each(function() {
+                const currentHeading = $(this);
+                const headingPosition = currentHeading.offset().top;
+                
+                if (headingPosition <= scrollPosition) {
+                    const id = currentHeading.attr('id');
+                    $('.toc-item').removeClass('active');
+                    $(`.toc-item[data-target="#${id}"]`).addClass('active');
+                }
+            });
+        }
+        
+        function enhanceImageDisplay(basePath) {
+            $('.markdown-body img').each(function() {
+                const img = $(this);
+                const src = img.attr('src');
+                
+                // 尝试修复相对路径
+                if (src && !src.startsWith('http') && !src.startsWith('/')) {
+                    // 尝试添加基础路径
+                    try {
+                        const newSrc = `${basePath}${src}`;
+                        img.attr('src', newSrc);
+                        img.attr('data-original-src', src);
+                        updateDebugInfo({imgFixed: true, from: src, to: newSrc});
+                    } catch (e) {
+                        console.error(`Error fixing image path: ${e}`);
+                    }
+                }
+                
+                // 将图片包装在容器中，以便添加额外样式
+                const container = $('<div>').addClass('slide-image-container');
+                img.wrap(container);
+                
+                // 添加加载事件以验证图片是否正确加载
+                img.on('load', function() {
+                    $(this).addClass('loaded');
+                }).on('error', function() {
+                    // 图片加载失败，添加错误提示
+                    const errorMsg = $('<div>').addClass('text-danger').html(`
+                        <i class="fas fa-exclamation-triangle"></i> 
+                        Image failed to load: ${src}
+                    `);
+                    $(this).after(errorMsg);
+                    updateDebugInfo({imgError: true, src: src});
+                });
+            });
+        }
+        
+        function showError(message) {
+            $('#loading .spinner-border').hide();
+            $('#loading').html(`
+                <div class="alert alert-danger" role="alert">
+                    <i class="fas fa-exclamation-circle"></i> ${message}
+                </div>
+                <a href="/presentations.html" class="btn btn-primary">
+                    <span lang="en">Back to Presentations</span>
+                    <span lang="zh">返回演示文稿</span>
+                </a>
+            `);
+        }
+        
+        function updateDebugInfo(data) {
+            const debugInfo = $('#debug-info');
+            const current = debugInfo.data('debug') || {};
+            const updated = {...current, ...data};
+            debugInfo.data('debug', updated);
+            debugInfo.html(JSON.stringify(updated, null, 2));
+        }
     </script>
 </body>
 </html> 
