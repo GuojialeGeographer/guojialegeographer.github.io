@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><script>try{var t=localStorage.theme}catch(e){}document.documentElement.dataset.theme=t==='dark'||!t&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'</script><style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><title>沟通与交付，地理空间数据科学自我修炼手册，郭家乐 Jiale Guo</title><meta name="description" content="地理空间数据科学自我修炼手册第 14 章：让对方看完就知道结论、要做什么、东西在哪。"><link rel="canonical" href="https://guojialegeographer.github.io/writing/gds-manual/communication/"><meta property="og:type" content="website"><meta property="og:title" content="沟通与交付，地理空间数据科学自我修炼手册，郭家乐 Jiale Guo"><meta property="og:description" content="地理空间数据科学自我修炼手册第 14 章：让对方看完就知道结论、要做什么、东西在哪。"><meta property="og:url" content="https://guojialegeographer.github.io/writing/gds-manual/communication/"><meta property="og:image" content="https://guojialegeographer.github.io/img/share-zh.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#FAFBFD"><link rel="icon" href="../../../favicon.svg"><link rel="alternate" type="application/rss+xml" title="成长笔记" href="../../../rss.xml"><link rel="stylesheet" href="../../../site.css?v=33ff0c05"></head>
+<body class="reading"><a class="skip" href="#main">跳到正文</a><header class="bar"><div class="wrap"><a class="brand" href="../../../"><b>郭家乐</b><span>Jiale Guo</span></a><nav aria-label="主导航"><a href="../../../">首页</a><a href="../../../about/">关于我</a><a href="../../../papers/">论文</a><a href="../../../projects/">项目</a><a href="../../../writing/" aria-current="true">成长笔记<i></i></a><a href="../../../activities/">活动</a></nav><button class="dn" type="button" hidden><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></svg><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/><path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.73 1.73 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.73 1.73 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.73 1.73 0 0 0 1.097-1.097zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z"/></svg></button><a class="lang" href="../../../en/writing/" lang="en" hreflang="en">English</a></div></header>
+<main id="main"><article class="wrap read doc"><header><p class="only" lang="en" hidden>This handbook is in Chinese. <a href="../../../en/writing/">Back to the English site</a></p><p class="crumb"><a href="../../../writing/">成长笔记</a> / <a href="../../../writing/gds-manual/">地理空间数据科学自我修炼手册</a></p><h1><small>第 14 章</small>沟通与交付</h1><p class="meta">让对方看完就知道结论、要做什么、东西在哪。</p></header><details class="toc bk" id="toc" open><summary>手册目录</summary><form class="sr" role="search" data-base="../../../writing/gds-manual/" hidden><input type="search" aria-label="搜手册" placeholder="搜手册" autocomplete="off" enterkeyhint="search"><p class="srs" role="status"></p><ol class="srl"></ol></form><ol><li><a href="../../../writing/gds-manual/"><i></i>前言和目录</a></li><li><a href="../../../writing/gds-manual/working-together/"><i>1</i>我做什么，怎么一起做事</a></li><li><a href="../../../writing/gds-manual/rules/"><i>2</i>规矩</a></li><li><a href="../../../writing/gds-manual/first-tasks/"><i>3</i>入门任务</a></li><li><a href="../../../writing/gds-manual/questions/"><i>4</i>从想法到能检验的问题</a></li><li><a href="../../../writing/gds-manual/literature/"><i>5</i>读文献</a></li><li><a href="../../../writing/gds-manual/data/"><i>6</i>数据</a></li><li><a href="../../../writing/gds-manual/spatial-basics/"><i>7</i>空间分析基本功</a></li><li><a href="../../../writing/gds-manual/common-analyses/"><i>8</i>三类常做的分析</a></li><li><a href="../../../writing/gds-manual/checks/"><i>9</i>检验、不确定性与敏感性</a></li><li><a href="../../../writing/gds-manual/code/"><i>10</i>代码、环境与复现</a></li><li><a href="../../../writing/gds-manual/ai/"><i>11</i>和 AI 一起工作</a></li><li><a href="../../../writing/gds-manual/figures/"><i>12</i>图与地图</a></li><li><a href="../../../writing/gds-manual/papers/"><i>13</i>写作与投稿</a></li><li class="on"><a href="../../../writing/gds-manual/communication/" aria-current="page"><i>14</i>沟通与交付</a><ol><li><a href="#s14-1"><i>14.1</i>周报</a></li><li><a href="#s14-2"><i>14.2</i>开会</a></li><li><a href="#s14-3"><i>14.3</i>邮件和消息</a></li><li><a href="#s14-4"><i>14.4</i>给不做这一行的人讲</a></li><li><a href="#s14-5"><i>14.5</i>做报告</a></li><li><a href="#s14-6"><i>14.6</i>交付</a></li><li><a href="#s14-7"><i>14.7</i>交接</a></li><li><a href="#communication-1">交付和交接</a></li></ol></li><li><a href="../../../writing/gds-manual/example/"><i>15</i>从头到尾做一遍</a></li><li><a href="../../../writing/gds-manual/path/"><i>16</i>能力清单与时间安排</a></li><li><a href="../../../writing/gds-manual/resources/"><i>17</i>工具与资源</a></li><li><a href="../../../writing/gds-manual/checklists/"><i>A</i>清单合集</a></li><li><a href="../../../writing/gds-manual/templates/"><i>B</i>模板</a></li><li><a href="../../../writing/gds-manual/changelog/"><i>C</i>修改记录与致谢</a></li><li><a href="../../../writing/gds-manual/all/"><i></i>整本放在一页</a></li></ol></details><a class="totoc" href="#toc">目录</a><div class="md"><h2 id="s14-1">14.1 周报</h2>
+<p>每周一次，五行写完，<a href="../../../writing/gds-manual/templates/#templates-7">模板</a>可以复制。</p>
+<blockquote>
+<p><strong>做完了</strong>：甲区 120 张照片的绿视率算完，人工核了 20 张，表在 <code>results/gvi.csv</code>。</p>
+<p><strong>结果</strong>：17 张差得不多，3 张把绿色围挡当成了植物。</p>
+<p><strong>卡住了</strong>：这 3 张要不要去掉，规则里没写。</p>
+<p><strong>下周</strong>：把围挡的情况加进规则，全部重算。</p>
+<p><strong>要你定</strong>：规则改成“围挡超过画面一成就去掉”，可以吗？我建议改。</p>
+</blockquote>
+<p>上面是编出来的例子。要对方决定的事单独成行，并给出自己的建议。</p>
+<h2 id="s14-2">14.2 开会</h2>
+<p><strong>会前一天</strong>发材料，写明这次要定哪几件事。没有要定的事，也没有要一起想的问题，就改成发一段文字。</p>
+<p><strong>会上</strong>先说要定的，再说进展。每件事定完，说清谁做、哪天之前。</p>
+<p><strong>当天</strong>发记录，写四样：定了什么，为什么这样定，谁做，哪天之前。有人不同意，也写一句。讨论的过程不用记。</p>
+<h2 id="s14-3">14.3 邮件和消息</h2>
+<ul>
+<li>标题写清是什么事、要对方做什么，比如“请周五前确认署名顺序”。</li>
+<li>第一句就说要求，背景放在后面。</li>
+<li>一封邮件说一件事。</li>
+<li>附件的文件名让人不打开也知道是什么，正文里说一句附了哪几个。</li>
+<li>截止时间写到哪天几点，两个人不在一个时区就写明按哪边的时间。</li>
+</ul>
+<h2 id="s14-4">14.4 给不做这一行的人讲</h2>
+<p>按三层准备：一句话，一张图，细节。对方想听到哪一层，就讲到哪一层。</p>
+<p>说清结论的同时，说清它不能说明什么。对方多半会问三件事：这个数准不准，换成我们这里还成立吗，那我该怎么办。提前想好答案。</p>
+<p>被问住了就说“这个我现在不知道，查了告诉你”，然后真的去查，再告诉他。</p>
+<h2 id="s14-5">14.5 做报告</h2>
+<ul>
+<li>一页只说一件事，标题就写这件事的结论。</li>
+<li>图上的字，坐在最后一排也要看得清。</li>
+<li>对着钟练两遍，宁可短两分钟。</li>
+<li>最后几页放备用的图，留给提问。</li>
+</ul>
+<h2 id="s14-6">14.6 交付</h2>
+<p>交给别人的东西放在一个文件夹里，最上面放一个 README，写清：里面有什么，从哪个文件看起，怎么重跑，用的什么数据、什么许可，有哪些已知的问题。</p>
+<p>文件名用“日期_内容_版本”，比如 <code>2026-12-26_米兰站点_v1.csv</code>。不用“最终版”“最终版2”。</p>
+<p>交之前，自己在另一台电脑或空文件夹里打开一遍。</p>
+<h2 id="s14-7">14.7 交接</h2>
+<p>有人离开或换人时，按<a href="#communication-1">交付清单</a>走一遍，再加一步：接手的人自己跑一次，当面或者共享屏幕都行，跑通了才算交完。还没有人接手，就请组里另一个人跑。</p>
+<p>要交代的有：每样东西在哪，哪些账号和权限要转，有没有还在跑的任务，哪些坑踩过，接下来最该做什么。</p>
+<h2 id="communication-1">交付和交接</h2>
+<ul class="tks">
+<li class="tk"><label><input type="checkbox" data-k="9092dcabfd"><span>README 在最上面，写了从哪里看起</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="0b9f669bfb"><span>数据、代码、图的源文件和说明都在</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="87860cba66"><span>每份数据的许可和保密级别写明了</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="875e1b111d"><span>文件名有日期和版本</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="b5d9dbc776"><span>在另一台电脑或空文件夹里打开过</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="e9a1a270f7"><span>账号、权限和正在跑的任务都交代了</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="abee49122d"><span>已知的问题写出来了</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="d06525f413"><span>接手的人自己跑通了一次</span></label></li>
+</ul>
+</div><nav class="pn" aria-label="前后章"><a rel="prev" href="../../../writing/gds-manual/papers/"><small>上一篇，第 13 章</small>写作与投稿</a><a class="up" href="../../../writing/gds-manual/">回到目录</a><a rel="next" href="../../../writing/gds-manual/example/"><small>下一篇，第 15 章</small>从头到尾做一遍</a></nav></article></main>
+<footer class="foot"><div class="wrap"><span>© 2026 郭家乐 Jiale Guo</span><a href="mailto:jiale.guo@mail.polimi.it">jiale.guo@mail.polimi.it</a><a href="../../../credits/">图片与数据来源</a></div></footer><script defer src="../../../theme.js?v=33ff0c05"></script><script type="module" src="../../../site.js?v=33ff0c05"></script></body></html>

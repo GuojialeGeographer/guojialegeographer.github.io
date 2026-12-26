@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><script>try{var t=localStorage.theme}catch(e){}document.documentElement.dataset.theme=t==='dark'||!t&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'</script><style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><title>能力清单与时间安排，地理空间数据科学自我修炼手册，郭家乐 Jiale Guo</title><meta name="description" content="地理空间数据科学自我修炼手册第 16 章：会不会，看拿得出什么东西，不看学过什么课。"><link rel="canonical" href="https://guojialegeographer.github.io/writing/gds-manual/path/"><meta property="og:type" content="website"><meta property="og:title" content="能力清单与时间安排，地理空间数据科学自我修炼手册，郭家乐 Jiale Guo"><meta property="og:description" content="地理空间数据科学自我修炼手册第 16 章：会不会，看拿得出什么东西，不看学过什么课。"><meta property="og:url" content="https://guojialegeographer.github.io/writing/gds-manual/path/"><meta property="og:image" content="https://guojialegeographer.github.io/img/share-zh.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#FAFBFD"><link rel="icon" href="../../../favicon.svg"><link rel="alternate" type="application/rss+xml" title="成长笔记" href="../../../rss.xml"><link rel="stylesheet" href="../../../site.css?v=33ff0c05"></head>
+<body class="reading"><a class="skip" href="#main">跳到正文</a><header class="bar"><div class="wrap"><a class="brand" href="../../../"><b>郭家乐</b><span>Jiale Guo</span></a><nav aria-label="主导航"><a href="../../../">首页</a><a href="../../../about/">关于我</a><a href="../../../papers/">论文</a><a href="../../../projects/">项目</a><a href="../../../writing/" aria-current="true">成长笔记<i></i></a><a href="../../../activities/">活动</a></nav><button class="dn" type="button" hidden><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></svg><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/><path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.73 1.73 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.73 1.73 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.73 1.73 0 0 0 1.097-1.097zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z"/></svg></button><a class="lang" href="../../../en/writing/" lang="en" hreflang="en">English</a></div></header>
+<main id="main"><article class="wrap read doc"><header><p class="only" lang="en" hidden>This handbook is in Chinese. <a href="../../../en/writing/">Back to the English site</a></p><p class="crumb"><a href="../../../writing/">成长笔记</a> / <a href="../../../writing/gds-manual/">地理空间数据科学自我修炼手册</a></p><h1><small>第 16 章</small>能力清单与时间安排</h1><p class="meta">会不会，看拿得出什么东西，不看学过什么课。</p></header><details class="toc bk" id="toc" open><summary>手册目录</summary><form class="sr" role="search" data-base="../../../writing/gds-manual/" hidden><input type="search" aria-label="搜手册" placeholder="搜手册" autocomplete="off" enterkeyhint="search"><p class="srs" role="status"></p><ol class="srl"></ol></form><ol><li><a href="../../../writing/gds-manual/"><i></i>前言和目录</a></li><li><a href="../../../writing/gds-manual/working-together/"><i>1</i>我做什么，怎么一起做事</a></li><li><a href="../../../writing/gds-manual/rules/"><i>2</i>规矩</a></li><li><a href="../../../writing/gds-manual/first-tasks/"><i>3</i>入门任务</a></li><li><a href="../../../writing/gds-manual/questions/"><i>4</i>从想法到能检验的问题</a></li><li><a href="../../../writing/gds-manual/literature/"><i>5</i>读文献</a></li><li><a href="../../../writing/gds-manual/data/"><i>6</i>数据</a></li><li><a href="../../../writing/gds-manual/spatial-basics/"><i>7</i>空间分析基本功</a></li><li><a href="../../../writing/gds-manual/common-analyses/"><i>8</i>三类常做的分析</a></li><li><a href="../../../writing/gds-manual/checks/"><i>9</i>检验、不确定性与敏感性</a></li><li><a href="../../../writing/gds-manual/code/"><i>10</i>代码、环境与复现</a></li><li><a href="../../../writing/gds-manual/ai/"><i>11</i>和 AI 一起工作</a></li><li><a href="../../../writing/gds-manual/figures/"><i>12</i>图与地图</a></li><li><a href="../../../writing/gds-manual/papers/"><i>13</i>写作与投稿</a></li><li><a href="../../../writing/gds-manual/communication/"><i>14</i>沟通与交付</a></li><li><a href="../../../writing/gds-manual/example/"><i>15</i>从头到尾做一遍</a></li><li class="on"><a href="../../../writing/gds-manual/path/" aria-current="page"><i>16</i>能力清单与时间安排</a><ol><li><a href="#s16-1"><i>16.1</i>七种能力</a></li><li><a href="#s16-2"><i>16.2</i>时间怎么排</a></li><li><a href="#s16-3"><i>16.3</i>每周的安排</a></li><li><a href="#s16-4"><i>16.4</i>边学边整理</a></li><li><a href="#path-1">每三个月自查</a></li></ol></li><li><a href="../../../writing/gds-manual/resources/"><i>17</i>工具与资源</a></li><li><a href="../../../writing/gds-manual/checklists/"><i>A</i>清单合集</a></li><li><a href="../../../writing/gds-manual/templates/"><i>B</i>模板</a></li><li><a href="../../../writing/gds-manual/changelog/"><i>C</i>修改记录与致谢</a></li><li><a href="../../../writing/gds-manual/all/"><i></i>整本放在一页</a></li></ol></details><a class="totoc" href="#toc">目录</a><div class="md"><h2 id="s16-1">16.1 七种能力</h2>
+<p>每一格写的都是“拿得出来的东西”。对照着看自己在哪一级，再决定下一步补哪里。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>能力</th>
+<th>会用</th>
+<th>能独立做</th>
+<th>能把关</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>坐标与 GIS</td>
+<td>能把几个图层叠对，说出各自的坐标系</td>
+<td>自己选投影，处理过一次基准不同的数据</td>
+<td>看一眼地图，就能指出偏移和投影的错</td>
+</tr>
+<tr>
+<td>数据整理</td>
+<td>按八项检查查过一份数据，写了数据说明</td>
+<td>用脚本把原始数据处理成能分析的表</td>
+<td>能审别人的数据说明，找出口径不一致</td>
+</tr>
+<tr>
+<td>编程与复现</td>
+<td>能跑通别人的仓库，改参数</td>
+<td>自己的仓库，别人半小时能跑通</td>
+<td>给别人的代码提过有用的修改</td>
+</tr>
+<tr>
+<td>空间统计</td>
+<td>会算莫兰指数，知道它说明什么</td>
+<td>检验时会按地点隔开，做过敏感性分析</td>
+<td>能判断一篇论文的检验够不够</td>
+</tr>
+<tr>
+<td>图与地图</td>
+<td>一张合格的地图，图例、比例尺、来源齐全</td>
+<td>一组投稿用的图，由脚本生成</td>
+<td>能把别人的草图改到能投稿</td>
+</tr>
+<tr>
+<td>写作</td>
+<td>一页说明，别人看得懂</td>
+<td>一篇完整的稿子，数字都有来处</td>
+<td>审过稿，意见具体，能照着改</td>
+</tr>
+<tr>
+<td>合作</td>
+<td>按时回应，周报写得清楚</td>
+<td>负责过一件事，从开始到交付</td>
+<td>带过一个新人做完入门任务</td>
+</tr>
+</tbody></table></div>
+<h2 id="s16-2">16.2 时间怎么排</h2>
+<p>每个人基础不同，下面是一个参考的节奏。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>做什么</th>
+<th>到时候拿得出什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>前三个月</td>
+<td><a href="../../../writing/gds-manual/first-tasks/">三个入门任务</a></td>
+<td>三份交付，一份自己写的数据说明</td>
+</tr>
+<tr>
+<td>第四到第六个月</td>
+<td>一个小而完整的研究，从问题卡到结果</td>
+<td>一个别人能重跑的仓库，四到六页的短文</td>
+</tr>
+<tr>
+<td>第七到第十二个月</td>
+<td>把它做深，或者换一个更好的问题</td>
+<td>一篇能投的稿子，或一个能公开的工具</td>
+</tr>
+<tr>
+<td>第二年</td>
+<td>自己提问题，负责一条线</td>
+<td>第二项工作，带一个新人入门</td>
+</tr>
+</tbody></table></div>
+<p>每三个月对着能力表看一次，只挑一两样重点补。</p>
+<h2 id="s16-3">16.3 每周的安排</h2>
+<ul>
+<li>留两个完整的半天，不开会、不回消息，做最难的那件事。</li>
+<li>读两篇论文，写两张卡。</li>
+<li>周五花半小时，更新实验记录，写周报，定下周最重要的一件事。</li>
+</ul>
+<p>连续两周都没有完整的半天，就该减掉一些事了。</p>
+<h2 id="s16-4">16.4 边学边整理</h2>
+<p>上完一门课、参加完一次工作坊，花几天把笔记整理出来，写给没上过这门课的人看。写不下去的地方，就是自己还没弄懂的地方，回去再看一遍。</p>
+<p>我自己的<a href="../../../writing/">六套笔记</a>就是这样来的。整理时注意三点：</p>
+<ul>
+<li>分清哪些是课上讲的，哪些是自己补的，补的写明来源；</li>
+<li>公式和代码自己跑一遍；</li>
+<li>用 AI 帮忙整理的，逐段核对，它会补上原来没有的内容。</li>
+</ul>
+<h2 id="path-1">每三个月自查</h2>
+<ul class="tks">
+<li class="tk"><label><input type="checkbox" data-k="bcc8f96aac"><span>能力表里，至少有一格往右走了一步，拿得出东西</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="0ea8822cb8"><span>手上的研究有一份完整的记录，能从头重跑</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="dcf5cb2bcb"><span>读过的论文都有卡片</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="e74e4ec7a4"><span>问过别人的意见，并据此改过一次做法</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="39d477dfe7"><span>定了下三个月重点补的一两样</span></label></li>
+</ul>
+</div><nav class="pn" aria-label="前后章"><a rel="prev" href="../../../writing/gds-manual/example/"><small>上一篇，第 15 章</small>从头到尾做一遍</a><a class="up" href="../../../writing/gds-manual/">回到目录</a><a rel="next" href="../../../writing/gds-manual/resources/"><small>下一篇，第 17 章</small>工具与资源</a></nav></article></main>
+<footer class="foot"><div class="wrap"><span>© 2026 郭家乐 Jiale Guo</span><a href="mailto:jiale.guo@mail.polimi.it">jiale.guo@mail.polimi.it</a><a href="../../../credits/">图片与数据来源</a></div></footer><script defer src="../../../theme.js?v=33ff0c05"></script><script type="module" src="../../../site.js?v=33ff0c05"></script></body></html>

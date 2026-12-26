@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><script>try{var t=localStorage.theme}catch(e){}document.documentElement.dataset.theme=t==='dark'||!t&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'</script><style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><title>SHUD hydrological modelling, Jiale Guo</title><meta name="description" content="SHUD hydrological modelling. Training camp notes by Jiale Guo."><link rel="canonical" href="https://guojialegeographer.github.io/en/writing/shud/"><meta property="og:type" content="website"><meta property="og:title" content="SHUD hydrological modelling, Jiale Guo"><meta property="og:description" content="SHUD hydrological modelling. Training camp notes by Jiale Guo."><meta property="og:url" content="https://guojialegeographer.github.io/en/writing/shud/"><meta property="og:image" content="https://guojialegeographer.github.io/img/share-en.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#FAFBFD"><link rel="icon" href="../../../favicon.svg"><link rel="alternate" type="application/rss+xml" title="AI for Geospatial Data Science" href="../../../en/rss.xml"><link rel="alternate" hreflang="en" href="https://guojialegeographer.github.io/en/writing/shud/"><link rel="alternate" hreflang="zh-CN" href="https://guojialegeographer.github.io/writing/shud/"><link rel="stylesheet" href="../../../katex/katex.min.css"><link rel="stylesheet" href="../../../site.css?v=33ff0c05"></head>
+<body class="reading"><a class="skip" href="#main">Skip to content</a><header class="bar"><div class="wrap"><a class="brand" href="../../../en/"><b>Jiale Guo</b><span>郭家乐</span></a><nav aria-label="Main"><a href="../../../en/">Home</a><a href="../../../en/about/">About</a><a href="../../../en/papers/">Papers</a><a href="../../../en/projects/">Projects</a><a href="../../../en/writing/" aria-current="true"><span class="lo">AI for Geospatial Data Science</span><span class="sh">Notes</span><i></i></a><a href="../../../en/activities/">Activities</a></nav><button class="dn" type="button" hidden><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></svg><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/><path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.73 1.73 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.73 1.73 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.73 1.73 0 0 0 1.097-1.097zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z"/></svg></button><a class="lang" href="../../../writing/shud/" lang="zh-CN" hreflang="zh-CN">中文</a></div></header>
+<main id="main"><article class="wrap read doc"><header><p class="crumb"><a href="../../../en/writing/">AI for Geospatial Data Science</a></p><h1>SHUD hydrological modelling</h1><p class="meta">Training camp notes, Model principles and practice, 2,200 words, <a href="https://guojialegeographer.github.io/books/Hydrology_Model/SHUD_Simulation_Notes_EN.md">Markdown</a></p></header><details class="toc" id="toc" open><summary>Contents</summary><ol><li class="d0"><a href="#s1">Preface</a></li><li class="d0"><a href="#s2">1. SHUD System Structure and Basic Principles</a></li><li class="d1"><a href="#s3">1.1. Classification and Development History of Hydrological Models</a></li><li class="d2"><a href="#s4">1.1.1. Lumped Models</a></li><li class="d2"><a href="#s5">1.1.2. Distributed Models</a></li><li class="d2"><a href="#s6">1.1.3. Physically-Based Models</a></li><li class="d2"><a href="#s7">1.1.4. Conceptual Models</a></li><li class="d1"><a href="#s8">1.2. SHUD Simulation System Components: SHUD, rSHUD, AutoSHUD</a></li><li class="d2"><a href="#s9">1.2.1. SHUD (Simulator for Hydrologic Unstructured Domains)</a></li><li class="d2"><a href="#s10">1.2.2. rSHUD</a></li><li class="d2"><a href="#s11">1.2.3. AutoSHUD</a></li><li class="d1"><a href="#s12">1.3. SHUD Model Development (Origin and Differences from PIHM)</a></li><li class="d2"><a href="#s13">1.3.1. PIHM (Penn State Integrated Hydrologic Model)</a></li><li class="d2"><a href="#s14">1.3.2. Key Differences between SHUD and PIHM</a></li><li class="d1"><a href="#s15">1.4. Key Features and Advantages of SHUD</a></li><li class="d1"><a href="#s16">1.5. Application Fields and Value of the SHUD System</a></li></ol></details><a class="totoc" href="#toc">Contents</a><div class="md"><h2 id="s1">Preface</h2>
+<p>These notes are organized based on the recorded content of the &quot;Application of Numerical Methods in Hydrological Models&quot; training camp, aiming to systematically present the theory, methods, and practical applications of the SHUD simulation system. Through these notes, you will learn how to build, run, calibrate, and analyze the SHUD model, and understand its value in hydrological research and applications.</p>
+<blockquote>
+<p>“Clouds move westward, ceaseless through winter and summer; springs flow eastward, day and night without rest; above, never exhausted; below, never full; the small becomes great, the heavy becomes light; such is the circular path.”</p>
+<p>——<strong>Lü Buwei, &quot;Lüshi Chunqiu&quot;, ca. 239 BC(?)</strong></p>
+</blockquote>
+<blockquote>
+<p>“The highest good is like water; water benefits all things and does not compete.”</p>
+<p>——<strong>Laozi, &quot;Tao Te Ching&quot;, 4th century BC</strong></p>
+</blockquote>
+<blockquote>
+<p>Science and technology are artificial evolution. Theoretical validation by theoretical physicists requires waiting for cosmic phenomena to occur. Some theories cannot be verified in a scientist&#39;s lifetime—because the probability of natural phenomena is very low. Artificial experiments can greatly increase the probability of such phenomena occurring.</p>
+<p>——<strong>Chen Ping, 2019</strong></p>
+</blockquote>
+<h2 id="s2">1. SHUD System Structure and Basic Principles</h2>
+<p>This chapter introduces the overall structure, basic principles, and the position of the SHUD simulation system in the development of hydrological models. Understanding these basic concepts is key to further learning and applying the SHUD model.</p>
+<h3 id="s3">1.1. Classification and Development History of Hydrological Models</h3>
+<p><strong>Hydrological Model</strong> is a simplified mathematical representation of real hydrological systems (such as watersheds), used to understand hydrological processes, predict phenomena (such as floods and droughts), and assess the impact of human activities and climate change on water resources.</p>
+<p>Hydrological models can be classified by the degree of detail in describing internal processes and spatial handling (lumped vs. distributed), and by their theoretical basis (physical vs. conceptual).</p>
+<h4 id="s4">1.1.1. Lumped Models</h4>
+<ul>
+<li><strong>Concept:</strong> Treats the entire watershed as a single, homogeneous unit, ignoring spatial heterogeneity of hydrological processes and parameters. Inputs (like precipitation) and outputs (like runoff) are represented as averages or totals for the entire watershed.</li>
+<li><strong>Examples:</strong> Classic Unit Hydrograph, simplified modules of the Xinanjiang Model (although the Xinanjiang Model also includes distributed concepts).</li>
+<li><strong>Core Assumption:</strong> The watershed&#39;s response to inputs like rainfall is spatially uniform.</li>
+<li><strong>Advantages:</strong><ul>
+<li><strong>Simple structure:</strong> Mathematically straightforward.</li>
+<li><strong>Few parameters:</strong> Only a small number of parameters need calibration.</li>
+<li><strong>High computational efficiency:</strong> Low computational load, fast operation.</li>
+<li><strong>Low data requirements:</strong> Does not require high-precision or dense spatial data.</li>
+</ul>
+</li>
+<li><strong>Disadvantages:</strong><ul>
+<li><strong>Cannot describe spatial heterogeneity:</strong> Cannot reflect differences in hydrological processes at different locations within the watershed.</li>
+<li><strong>Ambiguous physical meaning:</strong> Parameters often lack clear physical meaning and rely on calibration.</li>
+<li><strong>Limited applicability:</strong> Not suitable for tasks requiring detailed spatial management or studying the effect of spatial variability on hydrological processes.</li>
+<li><strong>Poor transferability:</strong> Calibrated parameters may not be applicable to other watersheds or periods.</li>
+</ul>
+</li>
+</ul>
+<h4 id="s5">1.1.2. Distributed Models</h4>
+<ul>
+<li><strong>Concept:</strong> Divides the watershed into many small computational units (such as grid cells, irregular triangles, sub-basins, or Hydrologic Response Units - HRUs), simulating hydrological processes in each unit and considering exchanges between units. (Semi-distributed and fully distributed models)</li>
+<li><strong>Examples:</strong> SWAT (Soil and Water Assessment Tool), VIC (Variable Infiltration Capacity), <strong>SHUD (Simulator for Hydrologic Unstructured Domains)</strong>, MIKE SHE, TopModel (semi-distributed).</li>
+<li><strong>Core Assumption:</strong> Considers spatial heterogeneity within the watershed; each unit has its own physical parameters and state variables.</li>
+<li><strong>Advantages:</strong><ul>
+<li><strong>Describes spatial heterogeneity:</strong> Can simulate the spatial distribution and dynamic changes of hydrological processes within the watershed.</li>
+<li><strong>Stronger physical basis (usually):</strong> Many distributed models are based on physical processes, and parameters have physical meaning.</li>
+<li><strong>Wide applicability:</strong> Suitable for refined water resource management, land use change impact assessment, non-point source pollution modeling, and ungauged basins (based on physical parameter estimation).</li>
+<li><strong>Supports multi-process coupling:</strong> Facilitates coupling with surface, ecological, and other models.</li>
+</ul>
+</li>
+<li><strong>Disadvantages:</strong><ul>
+<li><strong>Complex structure:</strong> Contains many computational units and complex interactions.</li>
+<li><strong>Many parameters:</strong> Requires parameterization for each unit or class; parameter acquisition and calibration are difficult.</li>
+<li><strong>High computational load:</strong> Requires more computational resources and longer run times.</li>
+<li><strong>High data requirements:</strong> Needs high-precision spatial input data (DEM, soil maps, land use maps) and meteorological drivers.</li>
+<li><strong>Scale effects:</strong> Parameter/process validity may vary across spatial scales.</li>
+</ul>
+</li>
+</ul>
+<h4 id="s6">1.1.3. Physically-Based Models</h4>
+<ul>
+<li><strong>Concept:</strong> Based on physical laws describing hydrological processes (e.g., conservation of mass, energy, momentum, Darcy&#39;s Law, Saint-Venant Equations, Manning&#39;s Equation). Model parameters usually have clear physical meaning and can, in principle, be obtained by measurement or laboratory analysis.</li>
+<li><strong>Examples:</strong> <strong>SHUD</strong>, MIKE SHE, HydroGeoSphere, ParFlow.</li>
+<li><strong>Core Assumption:</strong> Watershed hydrological processes can be described by known physical laws.</li>
+<li><strong>Advantages:</strong><ul>
+<li><strong>Solid theoretical foundation:</strong> Parameters have clear physical meaning, aiding understanding of internal mechanisms.</li>
+<li><strong>Strong transferability (in theory):</strong> If physical parameters are accurately obtained, the model should be applicable to different watersheds and periods.</li>
+<li><strong>Suitable for ungauged regions:</strong> Can simulate in areas lacking long-term observations by measuring or estimating physical parameters.</li>
+<li><strong>Supports scenario analysis:</strong> Can predict impacts of land use or climate change on hydrological processes.</li>
+</ul>
+</li>
+<li><strong>Disadvantages:</strong><ul>
+<li><strong>Difficult data acquisition:</strong> Detailed, spatially distributed physical parameters are costly and difficult to obtain.</li>
+<li><strong>Complex numerical solutions:</strong> Control equations are usually nonlinear PDEs, requiring complex numerical methods (finite difference, finite element, <strong>finite volume method</strong>) and high computational resources.</li>
+<li><strong>Model simplification unavoidable:</strong> Even physical models must simplify the real world&#39;s complexity.</li>
+<li><strong>Scale effect issues:</strong> Uncertainty in applying point-scale parameters to block-scale model units.</li>
+</ul>
+</li>
+</ul>
+<h4 id="s7">1.1.4. Conceptual Models</h4>
+<ul>
+<li><strong>Concept:</strong> Built on conceptual understanding of watershed hydrological processes, usually simplifying the watershed into a series of interconnected reservoirs or modules, using empirical or semi-empirical relationships to describe water transfer and transformation.</li>
+<li><strong>Examples:</strong> Xinanjiang Model, Sacramento Model (SAC-SMA), HBV Model.</li>
+<li><strong>Core Assumption:</strong> Watershed response to rainfall can be represented by a series of simplified runoff, routing, and storage processes.</li>
+<li><strong>Advantages:</strong><ul>
+<li><strong>Relatively simple structure:</strong> Mathematically simpler than physical models.</li>
+<li><strong>Fewer parameters:</strong> Requires fewer parameters for calibration.</li>
+<li><strong>Higher computational efficiency:</strong> Lower computational load, faster operation.</li>
+<li><strong>Performs well with sufficient observations:</strong> Can fit observed runoff well through parameter calibration.</li>
+</ul>
+</li>
+<li><strong>Disadvantages:</strong><ul>
+<li><strong>Parameters lack physical meaning:</strong> Usually lumped and empirical, difficult to measure directly, highly dependent on calibration.</li>
+<li><strong>Poor transferability:</strong> Calibrated parameters may not apply to other watersheds or climates.</li>
+<li><strong>Cannot describe internal mechanisms:</strong> Cannot clearly reveal internal physical processes or spatial distribution.</li>
+<li><strong>Not suitable for ungauged regions:</strong> Cannot be effectively applied without observation data for calibration.</li>
+</ul>
+</li>
+</ul>
+<p><strong>SHUD Model</strong> is positioned as a <strong>distributed, physically-based hydrological model</strong>. It aims to finely simulate watershed hydrological processes by solving physically-based control equations on an unstructured triangular mesh.</p>
+<blockquote>
+<p><strong>Figure Suggestion 1.1:</strong> Insert a schematic diagram of hydrological model classification (showing lumped/distributed, physical/conceptual quadrants or hierarchy, marking SHUD&#39;s position)</p>
+</blockquote>
+<h3 id="s8">1.2. SHUD Simulation System Components: SHUD, rSHUD, AutoSHUD</h3>
+<p>The SHUD simulation system consists of three main components, which work together to support the entire process from data preparation to model operation and result analysis:</p>
+<h4 id="s9">1.2.1. SHUD (Simulator for Hydrologic Unstructured Domains)</h4>
+<ul>
+<li><strong>Role:</strong> The core computational engine of the system.</li>
+<li><strong>Functions:</strong><ul>
+<li><p>Written in C/C++ for high-performance computing.</p>
+</li>
+<li><p>Solves ODEs of hydrological processes on unstructured triangular grids using the <strong>Finite Volume Method (FVM)</strong>.</p>
+</li>
+<li><p>Simulates canopy interception, snow accumulation/melt, evapotranspiration, surface runoff/routing, soil water movement (infiltration, unsaturated/saturated flow), groundwater flow, river flow, and coupling between hydrological units.</p>
+</li>
+<li><p>The ODE system is expressed as:</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi>d</mi><mi mathvariant="bold">y</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi mathvariant="bold">f</mi><mo stretchy="false">(</mo><mi>t</mi><mo separator="true">,</mo><mi mathvariant="bold">y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\frac{d\mathbf{y}}{dt} = \mathbf{f}(t, \mathbf{y})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.0574em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="mord mathnormal">t</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="mord mathbf" style="margin-right:0.016em;">y</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathbf" style="margin-right:0.109em;">f</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathbf" style="margin-right:0.016em;">y</span><span class="mclose">)</span></span></span></span></span>
+<p>where <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">y</mi></mrow><annotation encoding="application/x-tex">\mathbf{y}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6389em;vertical-align:-0.1944em;"></span><span class="mord mathbf" style="margin-right:0.016em;">y</span></span></span></span> is the state vector (e.g., water level, soil moisture), <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span> is time.</p>
+</li>
+</ul>
+</li>
+<li><strong>Features:</strong><ul>
+<li><strong>Strong physical basis:</strong> Main processes are based on physical laws.</li>
+<li><strong>Fully coupled:</strong> Surface, soil, groundwater, and river processes are solved simultaneously at each time step, interacting with each other.</li>
+<li><strong>Numerical methods:</strong> Uses FVM for spatial discretization and SUNDIALS/CVODE for time integration, ensuring numerical stability and accuracy.</li>
+<li><strong>Parallel computing:</strong> Supports OpenMP for shared-memory parallelism, improving efficiency for large basins.</li>
+</ul>
+</li>
+</ul>
+<h4 id="s10">1.2.2. rSHUD</h4>
+<ul>
+<li><strong>Role:</strong> An R-based GIS and hydrological analysis toolbox, serving as the official companion to SHUD.</li>
+<li><strong>Functions:</strong><ul>
+<li><strong>Preprocessing:</strong> Watershed and river network extraction/simplification, DEM processing, soil/land use data handling, meteorological data conversion/interpolation, model input file generation.</li>
+<li><strong>Postprocessing:</strong> Reading/analyzing/statistics of model output.</li>
+<li><strong>Calibration assistance:</strong> Provides parameter sensitivity analysis, optimization algorithm interfaces (e.g., CMA-ES).</li>
+<li><strong>Visualization:</strong> Plots runoff hydrographs, spatial maps, water balance charts, etc.</li>
+<li><strong>Global open data interfaces:</strong> Access to common global geodata sets.</li>
+</ul>
+</li>
+<li><strong>Features:</strong> Leverages R&#39;s strong data processing, statistical analysis, and visualization capabilities to provide a convenient environment for SHUD users. Uses <code>Rcpp</code> for performance-critical tasks.</li>
+</ul>
+<h4 id="s11">1.2.3. AutoSHUD</h4>
+<ul>
+<li><strong>Role:</strong> An automated modeling workflow built on rSHUD and other R scripts.</li>
+<li><strong>Functions:</strong> Packages multiple SHUD modeling steps (data prep, preprocessing, model building, initial run, parameter file generation, etc.) into configurable scripts. Users can quickly set up a basin SHUD model by editing a core config file (<code>.autoshoot.txt</code>).</li>
+<li><strong>Features:</strong> Aims to improve modeling efficiency and reproducibility, lowering the technical barrier for SHUD modeling. Especially suitable for rapid modeling or scenario analysis of many basins.</li>
+</ul>
+<blockquote>
+<p><strong>Figure Suggestion 1.2:</strong> Insert a schematic diagram of SHUD system structure (showing SHUD, rSHUD, AutoSHUD, their roles and data/control flow)</p>
+</blockquote>
+<h3 id="s12">1.3. SHUD Model Development (Origin and Differences from PIHM)</h3>
+<p>The SHUD model was developed based on the PIHM model, inheriting its core ideas and making significant improvements.</p>
+<h4 id="s13">1.3.1. PIHM (Penn State Integrated Hydrologic Model)</h4>
+<ul>
+<li><strong>Origin:</strong> Developed by Prof. Christopher Duffy&#39;s team at Penn State University, based on the &quot;two-state integral-balance&quot; model proposed by Duffy in 1996.</li>
+<li><strong>Core Idea:</strong> Simplifies soil water movement into unsaturated and saturated zones, using FVM-based integral balance equations to describe water exchange.</li>
+<li><strong>Key Versions/Tools:</strong><ul>
+<li><strong>PIHM v1.0:</strong> Developed by Dr. Yizhong Qu, milestone in PIHM development, added evapotranspiration and river calculations.</li>
+<li><strong>PIHM v2.0:</strong> Enhanced land surface processes and land use impacts.</li>
+<li><strong>PIHMgis:</strong> QGIS-based GUI tool for data prep, model running, result analysis, greatly promoting PIHM application.</li>
+<li><strong>Coupled modules:</strong> Multiple coupled models based on PIHM, e.g., Flux-PIHM (with NOAH LSM), LE-PIHM (landscape evolution), RT-PIHM (chemical transport), MM-PIHM (multi-module integration).</li>
+</ul>
+</li>
+</ul>
+<h4 id="s14">1.3.2. Key Differences between SHUD and PIHM</h4>
+<p>Although SHUD inherits the &quot;two-state integral-balance&quot; and FVM concepts from PIHM, it is a complete redesign and code rewrite, and the two are no longer compatible in implementation or function.</p>
+<ul>
+<li><strong>Code base:</strong> SHUD uses new C++ OOP for modularity, maintainability, and efficiency, avoiding legacy issues in old PIHM code.</li>
+<li><strong>Watershed topology and river treatment:</strong><ul>
+<li>PIHM: Rivers are adjacent to two triangular slopes, which can generate many small, irregular triangles in complex river networks, increasing computational load and possibly causing instability. Users often need to manually adjust river networks.</li>
+<li>SHUD: River units overlay triangles, with water exchange based on hydraulic gradients, simplifying mesh generation, improving efficiency/stability, and reducing river network simplification needs.</li>
+</ul>
+</li>
+<li><strong>Hydrological process formulas and algorithms:</strong> SHUD adjusts/optimizes mathematical expressions and algorithms for some processes for more reasonable/effective simulation.</li>
+<li><strong>Data structures and file formats:</strong> SHUD uses different internal structures and more readable, standardized I/O formats.</li>
+<li><strong>Numerical solvers and technical aspects:</strong><ul>
+<li>SHUD supports newer SUNDIALS/CVODE versions.</li>
+<li>Improved OpenMP parallelism.</li>
+<li>Added automatic input/parameter checking.</li>
+<li>Debug options for monitoring anomalies and memory ops.</li>
+<li>Supports saving model state at specified steps for future runs.</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>Figure Suggestion 1.3:</strong> Insert PIHM/SHUD development and branching diagram (tree/timeline, showing PIHM versions, coupled models, PIHMgis, and SHUD&#39;s independent evolution)</p>
+</blockquote>
+<h3 id="s15">1.4. Key Features and Advantages of SHUD</h3>
+<ul>
+<li><strong>Physically-based processes:</strong> Core equations are based on recognized physical laws, with physically meaningful parameters, supporting both gauged and ungauged basin simulation.</li>
+<li><strong>Distributed and spatial heterogeneity:</strong> Unstructured triangular mesh discretizes the basin, capturing terrain, soil, land use heterogeneity, and their hydrological impacts. Each mesh unit has independent neighbors, and water flow is determined by hydraulic gradients between units.</li>
+<li><strong>Fully coupled simulation:</strong> At each time step, surface, soil (unsaturated/saturated), groundwater, and river water exchanges are solved simultaneously, ensuring internal consistency and water balance.</li>
+<li><strong>Flexible unstructured mesh:</strong><ul>
+<li><strong>Adapts to complex terrain:</strong> Triangular mesh fits irregular boundaries and complex features well.</li>
+<li><strong>Local refinement:</strong> Allows denser mesh in key areas (e.g., near rivers, urban zones) and coarser mesh elsewhere, optimizing efficiency while maintaining accuracy.</li>
+</ul>
+</li>
+<li><strong>Adjustable spatiotemporal resolution:</strong><ul>
+<li><strong>Temporal:</strong> Internal time step is automatically adjusted by the CVODE solver for stability; output frequency can be set from minutes to daily or longer.</li>
+<li><strong>Spatial:</strong> Mesh size can be adjusted from meters to kilometers as needed.</li>
+</ul>
+</li>
+<li><strong>Efficient, stable numerical solutions:</strong> Uses advanced ODE solver SUNDIALS/CVODE, capable of handling large, stiff systems common in hydrological models.</li>
+<li><strong>Open source and community collaboration:</strong> SHUD, rSHUD, and AutoSHUD are open source on GitHub, encouraging use, modification, contribution, and discussion.<ul>
+<li>Non-commercial use is usually free.</li>
+<li>Commercial use or patented tech requires appropriate licensing.</li>
+</ul>
+</li>
+</ul>
+<h3 id="s16">1.5. Application Fields and Value of the SHUD System</h3>
+<p>With its physical basis and distributed features, the SHUD model system has shown potential in many hydrological and related fields:</p>
+<ul>
+<li><strong>Water resources assessment/management:</strong> Simulates/predicts the spatiotemporal dynamics of water balance components (precipitation, evapotranspiration, runoff, groundwater recharge/discharge, soil moisture, snow water equivalent, reservoir storage) at basin or regional scales, supporting planning, scheduling, and sustainable use.</li>
+<li><strong>Flood forecasting/risk assessment:</strong><ul>
+<li><strong>Flash flood warning:</strong> Simulates rapid runoff/routing in small basins under intense rainfall, supporting early warning and evacuation.</li>
+<li><strong>Regional flood simulation:</strong> Simulates flood processes in large/medium basins (peak flow, timing, inundation extent/depth), supporting flood mitigation decisions.</li>
+<li><strong>Urban waterlogging simulation:</strong> Combines high-res urban terrain, imperviousness, and drainage info to simulate formation, development, and dissipation of urban floods.</li>
+</ul>
+</li>
+<li><strong>Ecohydrological process research:</strong><ul>
+<li><strong>Vegetation-water relations:</strong> Simulates evapotranspiration, soil moisture dynamics, and vegetation impacts on water cycle.</li>
+<li><strong>Wetland hydrology:</strong> Simulates connectivity, water level fluctuations, and water exchange in wetlands.</li>
+</ul>
+</li>
+<li><strong>Environmental hydrology and water quality modeling (via coupling):</strong> SHUD can be coupled with pollutant transport, hydrochemistry, and other models to simulate non-point source pollution, nutrient cycling, eutrophication, etc.</li>
+</ul>
+</div><aside class="end"><div><h2>Author</h2><p>Jiale Guo is an interdisciplinary researcher at Politecnico di Milano working on GeoAI and environmental health. <a href="../../../en/about/">About</a></p></div><div><h2>Related</h2><ul><li><a href="../../../en/projects/#qinghai">Project: runoff in the Qinghai Lake basin</a></li><li><a href="https://github.com/GuojialeGeographer/GLDAS2SHUD">Tool: GLDAS2SHUD</a></li><li><a href="../../../en/writing/">All notes</a></li></ul></div></aside></article></main>
+<footer class="foot"><div class="wrap"><span>© 2026 Jiale Guo</span><a href="mailto:jiale.guo@mail.polimi.it">jiale.guo@mail.polimi.it</a><a href="../../../en/credits/">Image and data sources</a></div></footer><script defer src="../../../theme.js?v=33ff0c05"></script><script type="module" src="../../../site.js?v=33ff0c05"></script></body></html>

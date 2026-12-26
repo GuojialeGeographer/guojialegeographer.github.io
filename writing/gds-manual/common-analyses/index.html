@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><script>try{var t=localStorage.theme}catch(e){}document.documentElement.dataset.theme=t==='dark'||!t&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'</script><style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><title>三类常做的分析，地理空间数据科学自我修炼手册，郭家乐 Jiale Guo</title><meta name="description" content="地理空间数据科学自我修炼手册第 8 章：街景、环境暴露、文本与大模型，每一步容易错在哪里。"><link rel="canonical" href="https://guojialegeographer.github.io/writing/gds-manual/common-analyses/"><meta property="og:type" content="website"><meta property="og:title" content="三类常做的分析，地理空间数据科学自我修炼手册，郭家乐 Jiale Guo"><meta property="og:description" content="地理空间数据科学自我修炼手册第 8 章：街景、环境暴露、文本与大模型，每一步容易错在哪里。"><meta property="og:url" content="https://guojialegeographer.github.io/writing/gds-manual/common-analyses/"><meta property="og:image" content="https://guojialegeographer.github.io/img/share-zh.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#FAFBFD"><link rel="icon" href="../../../favicon.svg"><link rel="alternate" type="application/rss+xml" title="成长笔记" href="../../../rss.xml"><link rel="stylesheet" href="../../../site.css?v=33ff0c05"></head>
+<body class="reading"><a class="skip" href="#main">跳到正文</a><header class="bar"><div class="wrap"><a class="brand" href="../../../"><b>郭家乐</b><span>Jiale Guo</span></a><nav aria-label="主导航"><a href="../../../">首页</a><a href="../../../about/">关于我</a><a href="../../../papers/">论文</a><a href="../../../projects/">项目</a><a href="../../../writing/" aria-current="true">成长笔记<i></i></a><a href="../../../activities/">活动</a></nav><button class="dn" type="button" hidden><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></svg><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/><path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.73 1.73 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.73 1.73 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.73 1.73 0 0 0 1.097-1.097zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z"/></svg></button><a class="lang" href="../../../en/writing/" lang="en" hreflang="en">English</a></div></header>
+<main id="main"><article class="wrap read doc"><header><p class="only" lang="en" hidden>This handbook is in Chinese. <a href="../../../en/writing/">Back to the English site</a></p><p class="crumb"><a href="../../../writing/">成长笔记</a> / <a href="../../../writing/gds-manual/">地理空间数据科学自我修炼手册</a></p><h1><small>第 8 章</small>三类常做的分析</h1><p class="meta">街景、环境暴露、文本与大模型，每一步容易错在哪里。</p></header><details class="toc bk" id="toc" open><summary>手册目录</summary><form class="sr" role="search" data-base="../../../writing/gds-manual/" hidden><input type="search" aria-label="搜手册" placeholder="搜手册" autocomplete="off" enterkeyhint="search"><p class="srs" role="status"></p><ol class="srl"></ol></form><ol><li><a href="../../../writing/gds-manual/"><i></i>前言和目录</a></li><li><a href="../../../writing/gds-manual/working-together/"><i>1</i>我做什么，怎么一起做事</a></li><li><a href="../../../writing/gds-manual/rules/"><i>2</i>规矩</a></li><li><a href="../../../writing/gds-manual/first-tasks/"><i>3</i>入门任务</a></li><li><a href="../../../writing/gds-manual/questions/"><i>4</i>从想法到能检验的问题</a></li><li><a href="../../../writing/gds-manual/literature/"><i>5</i>读文献</a></li><li><a href="../../../writing/gds-manual/data/"><i>6</i>数据</a></li><li><a href="../../../writing/gds-manual/spatial-basics/"><i>7</i>空间分析基本功</a></li><li class="on"><a href="../../../writing/gds-manual/common-analyses/" aria-current="page"><i>8</i>三类常做的分析</a><ol><li><a href="#s8-1"><i>8.1</i>街景</a></li><li><a href="#s8-2"><i>8.2</i>环境暴露</a></li><li><a href="#s8-3"><i>8.3</i>文本与大模型</a></li></ol></li><li><a href="../../../writing/gds-manual/checks/"><i>9</i>检验、不确定性与敏感性</a></li><li><a href="../../../writing/gds-manual/code/"><i>10</i>代码、环境与复现</a></li><li><a href="../../../writing/gds-manual/ai/"><i>11</i>和 AI 一起工作</a></li><li><a href="../../../writing/gds-manual/figures/"><i>12</i>图与地图</a></li><li><a href="../../../writing/gds-manual/papers/"><i>13</i>写作与投稿</a></li><li><a href="../../../writing/gds-manual/communication/"><i>14</i>沟通与交付</a></li><li><a href="../../../writing/gds-manual/example/"><i>15</i>从头到尾做一遍</a></li><li><a href="../../../writing/gds-manual/path/"><i>16</i>能力清单与时间安排</a></li><li><a href="../../../writing/gds-manual/resources/"><i>17</i>工具与资源</a></li><li><a href="../../../writing/gds-manual/checklists/"><i>A</i>清单合集</a></li><li><a href="../../../writing/gds-manual/templates/"><i>B</i>模板</a></li><li><a href="../../../writing/gds-manual/changelog/"><i>C</i>修改记录与致谢</a></li><li><a href="../../../writing/gds-manual/all/"><i></i>整本放在一页</a></li></ol></details><a class="totoc" href="#toc">目录</a><div class="md"><h2 id="s8-1">8.1 街景</h2>
+<p>步骤是：定采样点，找照片，查照片，做图像分割，汇总，人工核对。</p>
+<p><strong>记下拍摄时间。</strong>同一座城市的街景常常跨好几年、好几个季节。冬天拍的街道没有叶子，绿视率自然低。比较两个区之前，先比一比它们的拍摄月份。谷歌街景可以先只查<a href="https://developers.google.com/maps/documentation/streetview/metadata">元数据</a>，这一步不收费，能知道这个点有没有照片、哪年哪月拍的、照片离采样点多远，再决定下不下载。</p>
+<p><strong>先定什么算有效照片。</strong>全黑、室内、隧道、严重模糊、重复拍摄的都要去掉。规则在看结果之前写好，去掉的张数和原因列成表。</p>
+<p><strong>写清指标怎么算。</strong>同样叫绿视率，算法可以不同。PyRestore 用的分割模型按 Cityscapes 的类别训练，树和灌木属于“植被”，草地属于“地形”，所以它的绿视率不包括草坪。换一个按别的类别训练的模型，草地就可能算进去。拿自己的数和文献比之前，先看类别对不对得上。</p>
+<p><strong>天空占比不等于天空可视因子。</strong>前者是照片里天空像素的比例，后者是站在地面抬头看，整个半球里能看到多少天空，还要按角度加权。用普通照片算出来的，就叫天空占比。</p>
+<p><strong>一个点有几张照片，取平均，不要相加。</strong>相加以后，照片多的点自然得分高。</p>
+<p><strong>人工核对。</strong>随机抽 50 张，把分割结果叠在原图上看，记下错在哪一类：树荫当成树，绿色围挡当成植物，玻璃幕墙当成天空。错得集中在某一类街道时，要写进局限。50 张只够看出大毛病：用它估“几成照片明显判错”，上下还能差 8 到 14 个百分点。要报告这个比例，就多抽，要多少见<a href="../../../writing/gds-manual/spatial-basics/#s7-5">第 7 章</a>。要报告分割本身准不准，得在照片上人工描出植物和天空的范围，再算交并比（mIoU）和占比平均差了多少。</p>
+<p><strong>照片的权利和隐私。</strong>能不能下载、能不能再发布，看平台条款；公开的图里不出现清楚的人脸和车牌。</p>
+<p>步骤细节见笔记<a href="../../../writing/street-view/#s40">制作街景点核心流程</a>和<a href="../../../writing/street-view/#s61">模型性能评估指标</a>，方法综述可以看 Biljecki 和 Ito（2021）。</p>
+<ul class="tks">
+<li class="tk"><label><input type="checkbox" data-k="f5f1b0cbea"><span>拍摄年月有记录，比较的两组季节相近</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="3880443f9f"><span>有效照片的规则事先写好，去掉的张数列了出来</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="3db3ab411b"><span>指标包括哪些类别写清楚了</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="e57d90a861"><span>每个点取平均</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="b08e9e9e2b"><span>抽 50 张人工核过，写了错在哪</span></label></li>
+</ul>
+<h2 id="s8-2">8.2 环境暴露</h2>
+<p>先分清三个词：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>词</th>
+<th>是什么</th>
+<th>怎么得到</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>浓度</td>
+<td>一个地方的空气里有多少</td>
+<td>监测站，或者模型算出的浓度图</td>
+</tr>
+<tr>
+<td>居住地暴露</td>
+<td>人住的地方室外有多少</td>
+<td>浓度图和住址、人口叠加</td>
+</tr>
+<tr>
+<td>个人暴露</td>
+<td>一个人一天里实际接触多少</td>
+<td>跟着人走，还要算室内、通勤和上班的地方</td>
+</tr>
+</tbody></table></div>
+<p>大多数城市尺度的研究做到第二步。写的时候就写“居民住处的室外浓度”，不要写成“居民吸入的量”。</p>
+<p>我在 <a href="https://github.com/GuojialeGeographer/no2-residential-exposure-milan">NO<sub>2</sub> 仓库</a>里用的步骤，可以当作一个样子：</p>
+<ol>
+<li>16 个监测站的逐小时数据，先查有效标记和缺失，再算月均值；</li>
+<li>25 个变量，来自土地利用、道路、植被和人口；</li>
+<li>用随机森林得到 100 米格子的逐月浓度；</li>
+<li>检验时一次留出一整个站，不把同一个站的不同月份分到两边；</li>
+<li>和普查分区的居民叠加，算人口加权浓度，再和按面积的平均比较；</li>
+<li>重新抽监测站，看结果会晃动多少，并写明这个区间只包含站点带来的不确定性。</li>
+</ol>
+<p><strong>先看监测站放在哪里。</strong>路边站和背景站量到的东西不同。研究区里浓度低的地方如果几乎没有站，模型在那里就是猜的，要写出来。</p>
+<p><strong>按站留出，不要按行随机分。</strong>同一个站一月和二月的读数很像，随机分开等于让模型提前看过答案。<a href="../../../writing/gds-manual/checks/#s9-2">第 9 章</a>有一个可以自己跑的例子。</p>
+<p><strong>站少、变量多，模型容易只是记住了站。</strong>上面的例子里，独立的地点只有 16 个，变量却有 25 个，而且都不随时间变。这种时候更要整站留出，更要和简单的做法比，变量能少就少。</p>
+<p><strong>先和最简单的做法比。</strong>全猜平均数，或者直接取最近的站。复杂的模型赢不了它们，就不必用。<a href="../../../writing/gds-manual/example/#s15-4">第 15 章</a>里有一个算过的例子。</p>
+<p><strong>拿什么和限值比，要对应。</strong>年平均和年限值比，小时平均和小时限值比。限值还有自己的规矩，比如一年允许超过几次、有效数据至少占多少，先查法规原文。</p>
+<p><strong>总数对一遍。</strong>叠加以后的人口合计，和普查公布的差多少，差在哪里，要说得出来。</p>
+<p>更多背景见笔记<a href="../../../writing/environmental-health/#s100">人类移动性与空气污染暴露</a>。</p>
+<ul class="tks">
+<li class="tk"><label><input type="checkbox" data-k="b68e89b769"><span>用词准确，写的是室外浓度还是暴露</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="2b38aaf3e7"><span>监测站的类型和分布画在图上</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="b9e910d09c"><span>检验时整站留出</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="fccdf29729"><span>叠加前后的人口合计对得上</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="f2345b8046"><span>区间写明包含什么、不包含什么</span></label></li>
+</ul>
+<h2 id="s8-3">8.3 文本与大模型</h2>
+<p><strong>采集时记五样</strong>：平台、检索词、起止时间、条数、采集日期。</p>
+<p><strong>检索词不是地点。</strong>搜公园的名字找到的帖子，可能是在家里写的，也可能说的是另一座城市里同名的公园。要说“在这里”，需要定位信息，或者从正文里判断。</p>
+<p><strong>发帖的人不代表所有人。</strong>老人和孩子很少发帖。结论写成“发帖者提到”，不要写成“市民认为”。</p>
+<p><strong>清洗时留住否定词。</strong>要分词、要去停用词的做法，先看一眼停用词表。里面常常有“不”和“没”，去掉以后，“不好玩”就成了“好玩”。公园名、站名、设施名放进自定义词典，免得被切开。去重的办法见笔记<a href="../../../writing/social-media-perception/#s34">社交媒体评论的初步整合与去重</a>。</p>
+<p><strong>判断不出来，不等于中性。</strong>接口报错、空文本、看不懂的内容单独记一类，不要填成 0 分。</p>
+<p><strong>让大模型做标注</strong>，按这七步：</p>
+<ol>
+<li>写码本：每一类的定义，一个是的例子，一个不是的例子，拿不准怎么办；</li>
+<li>两个人各自标同样的 100 到 200 条，算一致程度。没有顺序的类别用 Cohen&#39;s κ，1 到 5 分这种有顺序的用加权 κ，三个人以上用 Krippendorff&#39;s α（Hayes 和 Krippendorff，2007）。某一类特别多的时候，这几个数会偏低，把两人标得一样的比例也报出来；</li>
+<li>对不上的逐条讨论，改码本，再换一批新的标一轮；</li>
+<li>码本定了，再写提示词；</li>
+<li>固定模型的名称、版本、日期和参数，让它按固定格式输出；</li>
+<li>抽一部分没有讨论过的，和人工标注比，按类别分别报告，不只报一个总数；</li>
+<li>把提示词、模型信息和每一条的原始输出都存下来。</li>
+</ol>
+<p>调用要花钱的，先拿十条算出全部要多少，定好上限和由谁付，再放开跑。</p>
+<p>第 7 步不能省。在线的模型会更新，也会下线，到时候同样的提示词得不到同样的分数。PyRestore 里存了提示词原文、它的校验值和每张照片的分数，所以没有密钥也能把后面的分析重做一遍。</p>
+<p><strong>和人比，不要只和自己比。</strong>同一个问题问三遍，看稳不稳定，这是第一关。第二关是和人的评分比，而且要用没有参与调提示词的那些地点。</p>
+<ul class="tks">
+<li class="tk"><label><input type="checkbox" data-k="0a1f444d1c"><span>平台、检索词、时间、条数、采集日期都有</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="65812c75e3"><span>没有把检索词当成地点</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="79c0605525"><span>否定词还在，失败的单独记</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="1562471532"><span>两个人标注过，一致程度有数字</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="1660753348"><span>模型版本、日期、提示词和原始输出都存了</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="96b5b61053"><span>在没有用来调提示词的数据上和人工比过</span></label></li>
+</ul>
+</div><nav class="pn" aria-label="前后章"><a rel="prev" href="../../../writing/gds-manual/spatial-basics/"><small>上一篇，第 7 章</small>空间分析基本功</a><a class="up" href="../../../writing/gds-manual/">回到目录</a><a rel="next" href="../../../writing/gds-manual/checks/"><small>下一篇，第 9 章</small>检验、不确定性与敏感性</a></nav></article></main>
+<footer class="foot"><div class="wrap"><span>© 2026 郭家乐 Jiale Guo</span><a href="mailto:jiale.guo@mail.polimi.it">jiale.guo@mail.polimi.it</a><a href="../../../credits/">图片与数据来源</a></div></footer><script defer src="../../../theme.js?v=33ff0c05"></script><script type="module" src="../../../site.js?v=33ff0c05"></script></body></html>

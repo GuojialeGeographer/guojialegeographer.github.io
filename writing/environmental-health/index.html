@@ -1,0 +1,1447 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><script>try{var t=localStorage.theme}catch(e){}document.documentElement.dataset.theme=t==='dark'||!t&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'</script><style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><title>地理空间数据科学与环境健康，郭家乐 Jiale Guo</title><meta name="description" content="地理空间数据科学与环境健康。郭家乐的课程笔记。"><link rel="canonical" href="https://guojialegeographer.github.io/writing/environmental-health/"><meta property="og:type" content="website"><meta property="og:title" content="地理空间数据科学与环境健康，郭家乐 Jiale Guo"><meta property="og:description" content="地理空间数据科学与环境健康。郭家乐的课程笔记。"><meta property="og:url" content="https://guojialegeographer.github.io/writing/environmental-health/"><meta property="og:image" content="https://guojialegeographer.github.io/img/share-zh.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#FAFBFD"><link rel="icon" href="../../favicon.svg"><link rel="alternate" type="application/rss+xml" title="成长笔记" href="../../rss.xml"><link rel="alternate" hreflang="zh-CN" href="https://guojialegeographer.github.io/writing/environmental-health/"><link rel="alternate" hreflang="en" href="https://guojialegeographer.github.io/en/writing/environmental-health/"><link rel="stylesheet" href="../../katex/katex.min.css"><link rel="stylesheet" href="../../site.css?v=33ff0c05"></head>
+<body class="reading"><a class="skip" href="#main">跳到正文</a><header class="bar"><div class="wrap"><a class="brand" href="../../"><b>郭家乐</b><span>Jiale Guo</span></a><nav aria-label="主导航"><a href="../../">首页</a><a href="../../about/">关于我</a><a href="../../papers/">论文</a><a href="../../projects/">项目</a><a href="../../writing/" aria-current="true">成长笔记<i></i></a><a href="../../activities/">活动</a></nav><button class="dn" type="button" hidden><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></svg><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/><path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.73 1.73 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.73 1.73 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.73 1.73 0 0 0 1.097-1.097zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z"/></svg></button><a class="lang" href="../../en/writing/environmental-health/" lang="en" hreflang="en">English</a></div></header>
+<main id="main"><article class="wrap read doc"><header><p class="crumb"><a href="../../writing/">成长笔记</a></p><h1>地理空间数据科学与环境健康</h1><p class="meta">课程笔记，空间数据基础、方法、建模、健康风险评估与案例，共五个模块，1.0 万字，<a href="https://guojialegeographer.github.io/books/GeospatialDS4EH/GeoDS4EH.md">Markdown</a></p></header><details class="toc" id="toc" open><summary>目录</summary><ol><li class="d0"><a href="#s1">🌏 模块一：地理空间数据科学基础架构</a></li><li class="d1"><a href="#s2">1.0 模块导读与知识图谱</a></li><li class="d1"><a href="#s3">1.1 健康地理信息学与 One Health 范式</a></li><li class="d1"><a href="#s8">1.2 空间数据的基础物理法则：GIS 核心</a></li><li class="d1"><a href="#s15">1.3 编程工程学：Python, Pandas 与 OOP</a></li><li class="d1"><a href="#s20">1.4 自动化工作流：从脚本到软件</a></li><li class="d1"><a href="#s23">1.5 版本控制与协作</a></li><li class="d1"><a href="#s25">📊 跨学科术语对照表</a></li><li class="d1"><a href="#s26">🌐 案例研究深度解析：1854年伦敦霍乱</a></li><li class="d0"><a href="#s27">📉 模块二：统计推断与机器学习方法论</a></li><li class="d1"><a href="#s28">2.0 模块导读：两种文化的碰撞</a></li><li class="d1"><a href="#s29">2.1 统计推断基础：拨开随机性的迷雾</a></li><li class="d1"><a href="#s35">2.2 流行病学核心指标：OR 与 RR</a></li><li class="d1"><a href="#s38">2.3 机器学习范式：从模式识别到预测</a></li><li class="d1"><a href="#s43">2.4 模型评估与可解释性 AI</a></li><li class="d1"><a href="#s47">📊 跨学科术语对照表</a></li><li class="d1"><a href="#s48">⚠️ 常见问题与解决方案</a></li><li class="d0"><a href="#s49">🌍 模块三：高级空间统计与建模</a></li><li class="d1"><a href="#s50">3.0 模块导读：打破“独立性”假设</a></li><li class="d1"><a href="#s51">3.1 空间数据处理：粒度与插值</a></li><li class="d1"><a href="#s55">3.2 空间关联性：探索空间模式</a></li><li class="d1"><a href="#s60">3.3 空间回归模型：显式建模</a></li><li class="d1"><a href="#s65">3.4 地理加权回归 (GWR) 与多尺度 GWR</a></li><li class="d1"><a href="#s70">📊 跨学科术语对照表</a></li><li class="d1"><a href="#s71">⚠️ 常见问题与解决方案</a></li><li class="d0"><a href="#s72">🏥 模块四：环境健康风险评估模型</a></li><li class="d1"><a href="#s73">4.0 模块导读：从“相关性”到“风险评估”</a></li><li class="d1"><a href="#s74">4.1 理论框架：IPCC 风险定义与因果推断</a></li><li class="d1"><a href="#s77">4.2 黄金标准：分布式滞后非线性模型</a></li><li class="d1"><a href="#s84">4.3 创新风险指数：EHRI 与 WMARM</a></li><li class="d1"><a href="#s87">4.4 数据隐私与伦理考量</a></li><li class="d1"><a href="#s89">📊 跨学科术语对照表</a></li><li class="d1"><a href="#s90">⚠️ 常见问题与解决方案</a></li><li class="d0"><a href="#s91">🚀 模块五：项目实战与案例研究</a></li><li class="d1"><a href="#s92">5.0 模块导读：从“代码”到“科学”</a></li><li class="d1"><a href="#s93">5.1 项目开发标准流程</a></li><li class="d1"><a href="#s98">5.2 深度案例解析：课堂讨论复盘</a></li><li class="d1"><a href="#s101">5.3 综合实战代码模板：端到端空间分析流水线</a></li><li class="d1"><a href="#s102">📊 跨学科术语对照表</a></li><li class="d1"><a href="#s103">⚠️ 常见问题与解决方案 (FAQ) - 项目实战篇</a></li></ol></details><a class="totoc" href="#toc">目录</a><div class="md"><h2 id="s1">🌏 模块一：地理空间数据科学基础架构 (Foundations)</h2>
+<h3 id="s2">1.0 模块导读与知识图谱</h3>
+<p>本模块是整个课程的基石。在环境健康研究中，我们面临的核心挑战是：<strong>如何将异构的、多源的、跨时空的数据（环境监测、临床记录、人口统计）统一到一个可计算的分析框架中。</strong></p>
+<p>本模块不只是教软件操作，而是建立一套<strong>“空间思维 + 计算思维”</strong>的工程逻辑。</p>
+<div class="fig"><svg xmlns="http://www.w3.org/2000/svg" id="mm0" class="mermaid mermaid-flowchart" viewBox="0 0 2386 829" width="100%" role="img" aria-roledescription="flowchart" data-mermaid-version="13.0.0" style="max-width:2386px;--_ff:var(--mermaid-fontFamily,Times New Roman, Songti SC, serif);--_fs:var(--mermaid-fontSize,16px);--_mb:var(--mermaid-mainBkg,#eeeeee);--_nb:var(--mermaid-nodeBorder,#999999);--_nt:var(--mermaid-nodeTextColor,color(from color(from var(--_mb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) 0 0 / 1) srgb calc(1 + -1*r) calc(1 + -1*r) calc(1 + -1*r)));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,#666666);--_ah:var(--mermaid-arrowheadColor,var(--_l));--_cb:var(--mermaid-clusterBkg,#fcfcfc);--_cs:var(--mermaid-clusterBorder,#707070);--_cw:var(--mermaid-clusterStrokeWidth,1px);--_tc:var(--mermaid-titleColor,#333333)" font-family="var(--_ff)" font-size="var(--_fs)"><g class="clusters"><g class="cluster" data-id="Theory" data-ast="s:Theory"><rect x="8" y="122" width="910" height="311" fill="var(--_cb)" stroke="var(--_cs)" stroke-width="var(--_cw)"/><text class="cluster-label" fill="var(--_tc)" x="463" y="144" text-anchor="middle">理论范式: Health Geomatics</text></g><g class="cluster" data-id="GIS" data-ast="s:GIS"><rect x="968" y="122" width="450" height="699" fill="var(--_cb)" stroke="var(--_cs)" stroke-width="var(--_cw)"/><text class="cluster-label" fill="var(--_tc)" x="1193" y="144" text-anchor="middle">空间基准: The 'Where'</text></g><g class="cluster" data-id="Eng" data-ast="s:Eng"><rect x="1468" y="122" width="910" height="311" fill="var(--_cb)" stroke="var(--_cs)" stroke-width="var(--_cw)"/><text class="cluster-label" fill="var(--_tc)" x="1923" y="144" text-anchor="middle">数据工程: The 'How'</text></g></g><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_HG_Det_0" data-ast="e:HG&gt;Det"><path d="M540,202L540,222A5,5 0 0,1 535,227L353,227A5,5 0 0,0 348,232L348,253.5" fill="none"/><path class="marker" d="M348,260.5L344,252.5L352,252.5Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Det_Bio_0" data-ast="e:Det&gt;Bio"><path d="M310,307.5L310,336A5,5 0 0,1 305,341L123,341A5,5 0 0,0 118,346L118,359" fill="none"/><path class="marker" d="M118,366L114,358L122,358Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Det_Env_0" data-ast="e:Det&gt;Env"><path d="M348,307.5L348,359" fill="none"/><path class="marker" d="M348,366L344,358L352,358Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Det_Behav_0" data-ast="e:Det&gt;Behav"><path d="M386,307.5L386,336A5,5 0 0,0 391,341L573,341A5,5 0 0,1 578,346L578,359" fill="none"/><path class="marker" d="M578,366L574,358L582,358Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_HG_OH_0" data-ast="e:HG&gt;OH"><path d="M616,202L616,222A5,5 0 0,0 621,227L803,227A5,5 0 0,1 808,232L808,245" fill="none"/><path class="marker" d="M808,252L804,244L812,244Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_OH_Zoon_0" data-ast="e:OH&gt;Zoon"><path d="M808,316L808,359" fill="none"/><path class="marker" d="M808,366L804,358L812,358Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Earth_Geoid_0" data-ast="e:Earth&gt;Geoid"><path d="M1193,202L1193,245" fill="none"/><path class="marker" d="M1193,252L1189,244L1197,244Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Geoid_Ellip_0" data-ast="e:Geoid&gt;Ellip"><path d="M1193,299L1193,342" fill="none"/><path class="marker" d="M1193,349L1189,341L1197,341Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Ellip_Datum_0" data-ast="e:Ellip&gt;Datum"><path d="M1193,396L1193,439" fill="none"/><path class="marker" d="M1193,446L1189,438L1197,438Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Datum_Proj_0" data-ast="e:Datum&gt;Proj"><path d="M1193,493L1193,536" fill="none"/><path class="marker" d="M1193,543L1189,535L1197,535Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Proj_CRS_0" data-ast="e:Proj&gt;CRS"><path d="M1193,590L1193,633" fill="none"/><path class="marker" d="M1193,640L1189,632L1197,632Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_CRS_WGS84_0" data-ast="e:CRS&gt;WGS84"><path d="M1155,687L1155,707A5,5 0 0,1 1150,712L1083,712A5,5 0 0,0 1078,717L1078,730" fill="none"/><path class="marker" d="M1078,737L1074,729L1082,729Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_CRS_UTM_0" data-ast="e:CRS&gt;UTM"><path d="M1231,687L1231,707A5,5 0 0,0 1236,712L1303,712A5,5 0 0,1 1308,717L1308,730" fill="none"/><path class="marker" d="M1308,737L1304,729L1312,729Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Py_Pandas_0" data-ast="e:Py&gt;Pandas"><path d="M1770,202L1770,222A5,5 0 0,1 1765,227L1583,227A5,5 0 0,0 1578,232L1578,253.5" fill="none"/><path class="marker" d="M1578,260.5L1574,252.5L1582,252.5Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Py_PyQGIS_0" data-ast="e:Py&gt;PyQGIS"><path d="M1808,202L1808,245" fill="none"/><path class="marker" d="M1808,252L1804,244L1812,244Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Py_OOP_0" data-ast="e:Py&gt;OOP"><path d="M1846,202L1846,222A5,5 0 0,0 1851,227L2033,227A5,5 0 0,1 2038,232L2038,253.5" fill="none"/><path class="marker" d="M2038,260.5L2034,252.5L2042,252.5Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_OOP_Class_0" data-ast="e:OOP&gt;Class"><path d="M2000,307.5L2000,336A5,5 0 0,1 1995,341L1928,341A5,5 0 0,0 1923,346L1923,359" fill="none"/><path class="marker" d="M1923,366L1919,358L1927,358Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_OOP_Instance_0" data-ast="e:OOP&gt;Instance"><path d="M2076,307.5L2076,336A5,5 0 0,0 2081,341L2148,341A5,5 0 0,1 2153,346L2153,359" fill="none"/><path class="marker" d="M2153,366L2149,358L2157,358Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Version_Git_0" data-ast="e:Version&gt;Git"><path d="M2268,202L2268,253.5" fill="none"/><path class="marker" d="M2268,260.5L2264,252.5L2272,252.5Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Core_Theory_0" data-ast="e:Core&gt;Theory"><path d="M1155,72L1155,92A5,5 0 0,1 1150,97L468,97A5,5 0 0,0 463,102L463,115" fill="none"/><path class="marker" d="M463,122L459,114L467,114Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Core_GIS_0" data-ast="e:Core&gt;GIS"><path d="M1193,72L1193,115" fill="none"/><path class="marker" d="M1193,122L1189,114L1197,114Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Core_Eng_0" data-ast="e:Core&gt;Eng"><path d="M1231,72L1231,92A5,5 0 0,0 1236,97L1918,97A5,5 0 0,1 1923,102L1923,115" fill="none"/><path class="marker" d="M1923,122L1919,114L1927,114Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="Core" data-ast="n:Core" transform="translate(1193,40)"><rect x="-90" y="-32" width="180" height="64" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">环境健康空间分</tspan><tspan x="0" y="14">析基础</tspan></text></g><g class="node default" data-id="HG" data-ast="n:HG" transform="translate(578,178.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">健康地理信息学</text></g><g class="node default" data-id="Det" data-ast="n:Det" transform="translate(348,284)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">健康决定因素</text></g><g class="node default" data-id="Bio" data-ast="n:Bio" transform="translate(118,389.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">生物/遗传</text></g><g class="node default" data-id="Env" data-ast="n:Env" transform="translate(348,389.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">环境因素 9.8%</text></g><g class="node default" data-id="Behav" data-ast="n:Behav" transform="translate(578,389.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">行为/社会</text></g><g class="node default" data-id="OH" data-ast="n:OH" transform="translate(808,284)"><rect x="-90" y="-32" width="180" height="64" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">One Health 同一</tspan><tspan x="0" y="14">健康</tspan></text></g><g class="node default" data-id="Zoon" data-ast="n:Zoon" transform="translate(808,389.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">人畜共患病</text></g><g class="node default" data-id="Earth" data-ast="n:Earth" transform="translate(1193,178.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">地球模型</text></g><g class="node default" data-id="Geoid" data-ast="n:Geoid" transform="translate(1193,275.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">大地水准面</text></g><g class="node default" data-id="Ellip" data-ast="n:Ellip" transform="translate(1193,372.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">椭球体</text></g><g class="node default" data-id="Datum" data-ast="n:Datum" transform="translate(1193,469.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">基准面</text></g><g class="node default" data-id="Proj" data-ast="n:Proj" transform="translate(1193,566.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">投影变换</text></g><g class="node default" data-id="CRS" data-ast="n:CRS" transform="translate(1193,663.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">坐标参考系统</text></g><g class="node default" data-id="WGS84" data-ast="n:WGS84" transform="translate(1078,769)"><rect x="-90" y="-32" width="180" height="64" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">WGS84: 经纬度/</tspan><tspan x="0" y="14">定位</tspan></text></g><g class="node default" data-id="UTM" data-ast="n:UTM" transform="translate(1308,760.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">UTM: 米/测量</text></g><g class="node default" data-id="Py" data-ast="n:Py" transform="translate(1808,178.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">Python生态</text></g><g class="node default" data-id="Pandas" data-ast="n:Pandas" transform="translate(1578,284)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">Pandas: 表格处理</text></g><g class="node default" data-id="PyQGIS" data-ast="n:PyQGIS" transform="translate(1808,284)"><rect x="-90" y="-32" width="180" height="64" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">PyQGIS: 空间自</tspan><tspan x="0" y="14">动化</tspan></text></g><g class="node default" data-id="OOP" data-ast="n:OOP" transform="translate(2038,284)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">面向对象编程</text></g><g class="node default" data-id="Class" data-ast="n:Class" transform="translate(1923,389.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">类: 模具</text></g><g class="node default" data-id="Instance" data-ast="n:Instance" transform="translate(2153,389.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">实例: 实体</text></g><g class="node default" data-id="Version" data-ast="n:Version" transform="translate(2268,178.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">版本控制</text></g><g class="node default" data-id="Git" data-ast="n:Git" transform="translate(2268,284)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">Git: 协作与回溯</text></g></g></svg></div>
+<hr>
+<h3 id="s3">1.1 健康地理信息学与 One Health 范式</h3>
+<h4 id="s4">🌍 背景与意义</h4>
+<p>传统流行病学侧重于生物学机制（如病毒如何感染细胞）。而<strong>健康地理信息学 (Health Geomatics)</strong> 侧重于<strong>“位置 (Location)”</strong> 如何作为一种暴露代理（Proxy），影响健康结果。</p>
+<ul>
+<li><strong>GISChat 视角</strong>：新冠疫情让健康地理学“具象化”。行程码、疫情地图本质上是空间数据的实时可视化。</li>
+<li><strong>课程视角</strong>：环境对健康的影响权重（~10%）与医疗系统（~11%）相当，但改善环境的边际成本往往低于提升医疗技术，因此具有极高的公共卫生价值。</li>
+</ul>
+<h4 id="s5">📐 核心概念</h4>
+<h5 id="s6">1. 健康决定因素 (Determinants of Health)</h5>
+<ul>
+<li><strong>基础层</strong>：健康不仅仅是“不生病”，它受多重因素影响。</li>
+<li><strong>专业层</strong>（彩虹图模型）：<ol>
+<li><strong>核心层</strong>：年龄、性别、遗传（不可改变）。</li>
+<li><strong>个体层</strong>：生活方式（吸烟、饮食、运动）。</li>
+<li><strong>社区层</strong>：社会网络、教育、工作环境。</li>
+<li><strong>宏观层</strong>：社会经济、文化、环境政策。</li>
+</ol>
+</li>
+<li><strong>应用层</strong>：在建模时，如果我们要研究“空气污染（环境）”对“肺癌（健康）”的影响，必须将<strong>年龄、吸烟史、收入水平</strong>作为<strong>混杂因素 (Confounders)</strong> 进行控制，否则得出的结论是不可靠的。</li>
+</ul>
+<h5 id="s7">2. One Health (同一健康)</h5>
+<ul>
+<li><strong>定义</strong>：人类健康、动物健康和环境健康是不可分割的整体。</li>
+<li><strong>深度解析</strong>：<ul>
+<li><strong>人畜共患病 (Zoonosis)</strong>：80%以上新发传染病来自各种动物（如 SARS-CoV-2, MERS）。</li>
+<li><strong>反向人畜共患病 (Reverse Zoonosis)</strong>：人传给动物（如人传给水貂）。这在环境健康中常被忽视，但对病毒变异库的监测至关重要。</li>
+<li><strong>学科交叉</strong>：通过 GIS 追踪野生动物迁徙路线与人类聚落的重叠，可以预测溢出风险。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="s8">1.2 空间数据的基础物理法则：GIS 核心</h3>
+<h4 id="s9">🧪 技术原理：从地球到地图的数学转换</h4>
+<p>在进行任何距离计算（如：该患者距离最近的化工厂多少米？）之前，必须解决<strong>坐标参考系统 (CRS)</strong> 问题。</p>
+<h5 id="s10">1. 大地测量学基础 (Geodesy)</h5>
+<ul>
+<li><strong>大地水准面 (Geoid)</strong>：地球真实的、重力等势面形状（像一个凹凸不平的土豆）。它太复杂，无法直接用于数学计算。</li>
+<li><strong>椭球体 (Ellipsoid)</strong>：为了计算方便，用一个规则的椭球体去拟合地球（如 GRS80）。</li>
+<li><strong>基准面 (Datum)</strong>：将椭球体“锚定”到地球的具体位置。<ul>
+<li><em>地心基准面</em>（如 WGS84）：锚点在地球质量中心，适合全球定位。</li>
+<li><em>区域基准面</em>（如 ED50）：锚点在特定区域表面，该区域内精度更高。</li>
+</ul>
+</li>
+</ul>
+<h5 id="s11">2. 投影 (Projection)</h5>
+<p>将 3D 表面撕开铺平到 2D 平面的过程。<strong>所有投影都会变形</strong>，必须根据需求选择保留的属性（等角、等积、等距）。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th align="left">特性</th>
+<th align="left"><strong>WGS84 (EPSG:4326)</strong></th>
+<th align="left"><strong>UTM (如 Zone 32N - EPSG:32632)</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>类型</strong></td>
+<td align="left">地理坐标系 (Geographic)</td>
+<td align="left">投影坐标系 (Projected)</td>
+</tr>
+<tr>
+<td align="left"><strong>单位</strong></td>
+<td align="left"><strong>度 (Degrees)</strong></td>
+<td align="left"><strong>米 (Meters)</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>坐标形式</strong></td>
+<td align="left">经度, 纬度 (Lon, Lat)</td>
+<td align="left">东伪偏移, 北伪偏移 (Easting, Northing)</td>
+</tr>
+<tr>
+<td align="left"><strong>适用场景</strong></td>
+<td align="left">数据存储、GPS 定位、全球可视化</td>
+<td align="left"><strong>距离计算、面积计算、空间分析</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>环境健康应用</strong></td>
+<td align="left">记录患者居住地、监测站位置</td>
+<td align="left">计算缓冲区 (Buffer)、插值、密度分析</td>
+</tr>
+</tbody></table></div>
+<p><strong>⚠️ 严重警告</strong>：永远不要在 WGS84 (度) 坐标系下计算欧氏距离或缓冲区！因为经度线的间距随纬度变化，1度在赤道和在北极代表的实际距离完全不同。<strong>必须重投影到 UTM</strong>。</p>
+<h4 id="s12">💻 实操指南：数据模型与 QGIS</h4>
+<h5 id="s13">1. 数据模型 (Data Models)</h5>
+<ul>
+<li><strong>矢量 (Vector)</strong>：离散对象。<ul>
+<li><em>点</em>：监测站、病例住址。</li>
+<li><em>线</em>：河流、道路网络（用于计算交通污染暴露）。</li>
+<li><em>面</em>：行政区划（用于统计发病率）、湖泊。</li>
+<li><em>格式</em>：<strong>Shapefile</strong> (旧标准，多文件组成，列名限制10字符)、<strong>GeoPackage</strong> (新标准，单文件，基于SQLite)。</li>
+</ul>
+</li>
+<li><strong>栅格 (Raster)</strong>：连续场。<ul>
+<li><em>例子</em>：卫星反演的 PM<sub>2.5</sub> 浓度图、地表温度 (LST)、高程模型 (DEM)。</li>
+<li><em>结构</em>：矩阵，每个像素 (Pixel) 有一个数值。</li>
+</ul>
+</li>
+</ul>
+<h5 id="s14">2. QGIS 与 Python 的关系</h5>
+<p>QGIS 是开源 GIS 软件，其内核是用 C++ 写的，但提供了强大的 Python API (<strong>PyQGIS</strong>)。</p>
+<ul>
+<li><strong>为什么用 PyQGIS？</strong><ul>
+<li><strong>自动化</strong>：如果你的研究涉及全意大利 100 个省份，每个省份都要做相同的缓冲区分析，手动点击会死人，Python 循环只需 1 秒。</li>
+<li><strong>复现性</strong>：代码可以记录你的分析步骤，鼠标点击无法被同行评审。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="s15">1.3 编程工程学：Python, Pandas 与 OOP</h3>
+<h4 id="s16">📐 核心概念：面向对象编程 (OOP)</h4>
+<p>在环境健康建模中，数据结构非常复杂。OOP 提供了一种组织代码的方法，使代码更易读、易维护。</p>
+<h5 id="s17">1. 类与实例 (Class &amp; Instance)</h5>
+<ul>
+<li><strong>基础层</strong>：<ul>
+<li><strong>Class (类)</strong> = 饼干模具。它定义了形状和规则。</li>
+<li><strong>Instance (实例)</strong> = 用模具压出来的饼干。每一个都是独立的实体。</li>
+</ul>
+</li>
+<li><strong>专业层</strong>：<ul>
+<li>类定义了<strong>属性 (Attributes)</strong>（数据）和<strong>方法 (Methods)</strong>（行为）。</li>
+<li><code>self</code> 关键字在 Python 中指代“实例本身”。</li>
+</ul>
+</li>
+</ul>
+<h5 id="s18">2. 在本课程中的应用</h5>
+<p>我们需要构建自定义对象来处理复杂的时空数据。例如，定义一个 <code>StudyArea</code> 类。</p>
+<h4 id="s19">💻 代码实战：构建环境健康分析类</h4>
+<p>这个示例展示了如何定义一个类来管理环境数据，并包含简单的分析方法。</p>
+<pre><code class="language-python"><span class="hk">import</span> numpy <span class="hk">as</span> np
+<span class="hk">import</span> pandas <span class="hk">as</span> pd
+
+<span class="hk">class</span> EnvironmentalExposure:
+    <span class="hs">&quot;&quot;&quot;
+    用于管理环境暴露数据的类。
+    包含数据加载、清洗和风险分类的方法。
+    &quot;&quot;&quot;</span>
+    
+    <span class="hk">def</span> __init__(self, dataset_name, pollutant_type, threshold):
+        <span class="hs">&quot;&quot;&quot;
+        构造函数 (Constructor): 初始化实例属性
+        :param dataset_name: 数据集名称 (str)
+        :param pollutant_type: 污染物类型，如 &#39;NO2&#39;, &#39;PM<sub>2.5</sub>&#39; (str)
+        :param threshold: 风险阈值，超过此值视为高风险 (float)
+        &quot;&quot;&quot;</span>
+        self.name = dataset_name
+        self.pollutant = pollutant_type
+        self.threshold = threshold
+        self.data = <span class="hk">None</span>  <span class="hc"># 占位符，稍后加载数据</span>
+        print(f<span class="hs">&quot;初始化项目: {self.name} | 关注污染物: {self.pollutant}&quot;</span>)
+
+    <span class="hk">def</span> load_data(self, data_list):
+        <span class="hs">&quot;&quot;&quot;
+        模拟数据加载方法
+        :param data_list: 包含测量值的列表 (list)
+        &quot;&quot;&quot;</span>
+        self.data = np.array(data_list)
+        print(f<span class="hs">&quot;数据加载完成，共 {len(self.data)} 条记录。&quot;</span>)
+
+    <span class="hk">def</span> analyze_risk(self):
+        <span class="hs">&quot;&quot;&quot;
+        分析方法：计算超标率
+        :return: 超标天数比例 (float)
+        &quot;&quot;&quot;</span>
+        <span class="hk">if</span> self.data <span class="hk">is</span> <span class="hk">None</span>:
+            <span class="hk">raise</span> ValueError(<span class="hs">&quot;数据未加载！请先调用 load_data()&quot;</span>)
+        
+        <span class="hc"># 向量化运算 (Vectorization) - 比循环快得多</span>
+        exceedance = self.data &gt; self.threshold
+        num_exceed = np.sum(exceedance)
+        rate = num_exceed / len(self.data)
+        
+        <span class="hk">return</span> rate
+
+<span class="hc"># --- 使用示例 ---</span>
+<span class="hc"># 1. 实例化对象 (Instance)</span>
+milan_study = EnvironmentalExposure(<span class="hs">&quot;Milan_2024&quot;</span>, <span class="hs">&quot;PM<sub>10</sub>&quot;</span>, 50.0)
+
+<span class="hc"># 2. 模拟一些环境监测数据 (假设是微克/立方米)</span>
+sensor_data = [45.2, 55.6, 62.1, 48.9, 30.5, 120.0, 49.9]
+
+<span class="hc"># 3. 调用方法</span>
+milan_study.load_data(sensor_data)
+risk_rate = milan_study.analyze_risk()
+
+print(f<span class="hs">&quot;高风险暴露比例: {risk_rate:.2%}&quot;</span>) 
+<span class="hc"># 输出: 42.86%</span>
+</code></pre>
+<hr>
+<h3 id="s20">1.4 自动化工作流：从脚本到软件</h3>
+<h4 id="s21">🧪 技术原理：封装 (Encapsulation)</h4>
+<ul>
+<li><strong>问题</strong>：初学者常把几千行代码写在一个 <code>main.py</code> 里，导致难以调试。</li>
+<li><strong>解决</strong>：<strong>封装</strong>。将特定的功能（如“读取Shapefile”、“计算NDVI”、“导出报表”）剥离成独立的函数或脚本文件。</li>
+<li><strong>最佳实践</strong>：<ul>
+<li><code>data_loader.py</code>: 专门负责读取各种奇怪格式的数据。</li>
+<li><code>preprocessing.py</code>: 专门负责清洗、去重、填补缺失值。</li>
+<li><code>analysis.py</code>: 核心算法。</li>
+<li><code>main.py</code>: 负责调度以上模块，不包含具体逻辑。</li>
+</ul>
+</li>
+</ul>
+<h4 id="s22">💻 实操指南：PyQGIS 批处理脚本</h4>
+<p>这是一个典型的 PyQGIS 脚本，用于在 QGIS 内部控制台运行。它展示了如何遍历图层中的每个要素（Feature），这在“计算每个城市的平均气温”这种任务中非常常见。</p>
+<pre><code class="language-python"><span class="hc"># 必须在 QGIS Python Console 中运行</span>
+<span class="hk">from</span> qgis.core <span class="hk">import</span> (
+    QgsProject,
+    QgsVectorLayer,
+    QgsFeature
+)
+
+<span class="hk">def</span> list_features_attributes(layer_name, attribute_name):
+    <span class="hs">&quot;&quot;&quot;
+    打印指定图层中某一列的所有值
+    &quot;&quot;&quot;</span>
+    <span class="hc"># 1. 获取当前项目中的图层</span>
+    layers = QgsProject.instance().mapLayersByName(layer_name)
+    
+    <span class="hk">if</span> <span class="hk">not</span> layers:
+        print(f<span class="hs">&quot;错误：找不到名为 &#39;{layer_name}&#39; 的图层&quot;</span>)
+        <span class="hk">return</span>
+        
+    layer = layers[0] <span class="hc"># 获取第一个匹配的图层</span>
+    
+    <span class="hc"># 2. 遍历要素 (Features)</span>
+    <span class="hc"># getFeatures() 返回一个迭代器，非常节省内存</span>
+    print(f<span class="hs">&quot;正在读取图层: {layer.name()}...&quot;</span>)
+    count = 0
+    <span class="hk">for</span> feature <span class="hk">in</span> layer.getFeatures():
+        <span class="hc"># 获取属性值</span>
+        val = feature[attribute_name]
+        print(f<span class="hs">&quot;Feature ID {feature.id()}: {attribute_name} = {val}&quot;</span>)
+        count += 1
+        <span class="hk">if</span> count &gt;= 5: <span class="hk">break</span> <span class="hc"># 仅打印前5个作为示例</span>
+
+<span class="hc"># 假设你已经加载了一个叫 &quot;Lombardy_Municipalities&quot; 的图层</span>
+<span class="hc"># 且里面有一列叫 &quot;NAME&quot;</span>
+<span class="hc"># list_features_attributes(&quot;Lombardy_Municipalities&quot;, &quot;NAME&quot;)</span>
+</code></pre>
+<hr>
+<h3 id="s23">1.5 版本控制与协作 (Git)</h3>
+<h4 id="s24">⚠️ 常见问题与解决方案</h4>
+<p>在科研项目中，Git 不仅是备份工具，更是<strong>“时光机”</strong>。</p>
+<ol>
+<li><strong>为什么需要 Git？</strong><ul>
+<li>避免文件名出现 <code>thesis_final_v2_really_final_modified.doc</code>。</li>
+<li>当代码跑崩了，可以一键回退到昨天能跑的版本。</li>
+</ul>
+</li>
+<li><strong>核心命令</strong>：<ul>
+<li><code>git init</code>: 初始化仓库。</li>
+<li><code>git add .</code>: 将文件放入暂存区（Stage）。</li>
+<li><code>git commit -m &quot;msg&quot;</code>: 保存快照（这就是一个版本）。</li>
+<li><code>git push</code>: 上传到 GitHub。</li>
+<li><code>git pull</code>: <strong>黄金法则</strong>。在开始每天工作前，必须先 Pull，以防止覆盖队友的代码。</li>
+</ul>
+</li>
+<li><strong>冲突 (Conflict)</strong>：<ul>
+<li>当两个人同时修改了同一行代码，Git 无法自动合并。</li>
+<li><strong>解决</strong>：手动打开文件，保留需要的代码，删除 Git 插入的标记 (<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code>)，然后重新 Commit。</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3 id="s25">📊 跨学科术语对照表 (Module 1)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th align="left">术语 (English)</th>
+<th align="left">数据科学/计算机视角</th>
+<th align="left">流行病学/环境科学视角</th>
+<th align="left">地理信息科学 (GIS) 视角</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Instance</strong></td>
+<td align="left">类的实例化对象 (Object in memory)</td>
+<td align="left">一个具体的观察样本 (Sample/Case)</td>
+<td align="left">一个地理要素 (Feature: Point/Polygon)</td>
+</tr>
+<tr>
+<td align="left"><strong>Attribute</strong></td>
+<td align="left">对象的成员变量</td>
+<td align="left">协变量/风险因子 (Covariate/Risk Factor)</td>
+<td align="left">属性表中的字段/列 (Field/Column)</td>
+</tr>
+<tr>
+<td align="left"><strong>Join</strong></td>
+<td align="left">表连接 (Merge/Join)</td>
+<td align="left">记录链接 (Record Linkage)</td>
+<td align="left">空间连接 (Spatial Join)</td>
+</tr>
+<tr>
+<td align="left"><strong>Resolution</strong></td>
+<td align="left">数据精度/粒度</td>
+<td align="left">聚合水平 (Aggregation Level)</td>
+<td align="left">空间分辨率 (Spatial Resolution)</td>
+</tr>
+<tr>
+<td align="left"><strong>Noise</strong></td>
+<td align="left">数据中的随机误差</td>
+<td align="left">混杂因素/测量误差</td>
+<td align="left">几何拓扑错误/影像噪点</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3 id="s26">🌐 案例研究深度解析：1854年伦敦霍乱</h3>
+<ul>
+<li><strong>问题定义</strong>：霍乱是通过“瘴气（空气）”传播还是其他途径？</li>
+<li><strong>数据收集</strong>：John Snow 医生手动记录了每一个死亡病例的住址（点数据），以及该区域水泵的位置（点数据）。</li>
+<li><strong>分析方法</strong>：<strong>空间叠加 (Spatial Overlay)</strong>。他在地图上标记病例，发现病例高度聚集在 Broad Street 水泵周围。</li>
+<li><strong>结果解释</strong>：这是一种<strong>基于位置的推断</strong>。虽然当时还没发现霍乱弧菌，但空间模式强有力地指向了水源传播。</li>
+<li><strong>干预措施</strong>：拆掉水泵的把手（切断暴露源）。</li>
+<li><strong>现代启示</strong>：这是 Health Geomatics 的原型。今天我们用 GIS 软件替代了手绘地图，用复杂的统计模型替代了肉眼观察，但核心逻辑未变——<strong>通过空间模式寻找疾病成因</strong>。</li>
+</ul>
+<hr>
+<h2 id="s27">📉 模块二：统计推断与机器学习方法论 (Methodology)</h2>
+<h3 id="s28">2.0 模块导读：两种文化的碰撞</h3>
+<p>在环境健康数据科学中，我们同时使用两套哲学体系：</p>
+<ol>
+<li><strong>推断（Inference）</strong>：源自统计学/流行病学。关注<strong>“为什么”</strong>（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span></span></span></span> 对 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi></mrow><annotation encoding="application/x-tex">Y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">Y</span></span></span></span> 的影响机制是什么？相关性显著吗？）。重点在于参数估计、置信区间和假设检验。</li>
+<li><strong>预测（Prediction）</strong>：源自计算机科学/机器学习。关注<strong>“是什么”</strong>（给定 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span></span></span></span>，能否准确预测 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi></mrow><annotation encoding="application/x-tex">Y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">Y</span></span></span></span>？）。重点在于泛化能力、准确率和过拟合控制。</li>
+</ol>
+<p>本模块的目标是融合这两者：用统计学严谨性筛选变量，用机器学习强大的拟合能力构建模型。</p>
+<hr>
+<h3 id="s29">2.1 统计推断基础：拨开随机性的迷雾</h3>
+<h4 id="s30">📐 核心概念：假设检验 (Hypothesis Testing)</h4>
+<h5 id="s31">1. 证伪主义逻辑</h5>
+<p>科学无法通过数据“证明”一个理论绝对正确，只能证明它“尚未被推翻”。</p>
+<ul>
+<li><strong>原假设 (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">H_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, Null Hypothesis)</strong>：默认立场。例如：“空气污染与肺癌<strong>没有</strong>关系”（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\beta = 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>）。</li>
+<li><strong>备择假设 (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">H_1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, Alternative Hypothesis)</strong>：我们试图寻找证据支持的立场。例如：“空气污染与肺癌<strong>有</strong>关系”（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo mathvariant="normal">≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\beta \neq 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel"><span class="mrel"><span class="mord katex-vbox"><span class="katex-thinbox"><span class="rlap"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="katex-inner"><span class="mord"><span class="mrel"></span></span></span><span class="katex-fix"></span></span></span></span></span><span class="mspace nobreak"></span><span class="mrel">=</span></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>）。</li>
+</ul>
+<h5 id="s32">2. 判决规则与错误类型</h5>
+<p>这是环境健康决策中最敏感的部分。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th align="left">真实情况 \ 决策结果</th>
+<th align="left"><strong>拒绝 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">H_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> (认为有危害)</strong></th>
+<th align="left"><strong>不拒绝 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">H_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> (认为无危害)</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">H_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 为真 (实际无害)</strong></td>
+<td align="left"><strong>第一类错误 (Type I Error)</strong> <br> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span> (假阳性)<br> <em>后果：导致恐慌，浪费治理成本</em></td>
+<td align="left">正确决策 <br> (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">1-\alpha</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span>)</td>
+</tr>
+<tr>
+<td align="left"><strong><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">H_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 为假 (实际有害)</strong></td>
+<td align="left">正确决策 (Power) <br> (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">1-\beta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span></span></span></span>)</td>
+<td align="left"><strong>第二类错误 (Type II Error)</strong> <br> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">\beta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span></span></span></span> (假阴性) <br> <em>后果：漏掉风险，公众健康受损</em></td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>P值 (P-value)</strong>：在 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">H_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 为真的前提下，观察到当前数据（或更极端数据）的概率。<ul>
+<li><strong>误区警示</strong>：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>&gt;</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">P &gt; 0.05</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7224em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.05</span></span></span></span> <strong>不代表</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">H_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 是真的！只代表证据不足（Not enough evidence）。就像法庭上“证据不足释放”不等于“宣判无罪”。</li>
+</ul>
+</li>
+</ul>
+<h5 id="s33">3. 置信区间 (Confidence Interval, CI)</h5>
+<p>相比 P 值，CI 提供更多信息。</p>
+<ul>
+<li><strong>定义</strong>：如果我们重复采样100次，有95次计算出的区间会包含真实的总体参数。</li>
+<li><strong>应用</strong>：若 Odds Ratio 的 95% CI 为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>0.9</mn><mo separator="true">,</mo><mn>1.5</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0.9, 1.5]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">0.9</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1.5</span><span class="mclose">]</span></span></span></span>，因为区间包含了 <strong>1</strong>（无效值），所以结果不显著。若为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>1.1</mn><mo separator="true">,</mo><mn>1.5</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[1.1, 1.5]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">1.1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1.5</span><span class="mclose">]</span></span></span></span>，则显著增加风险。</li>
+</ul>
+<h4 id="s34">💻 实操指南：统计检验的选择与 Python 实现</h4>
+<p>面对手中的数据，如何选择正确的检验方法？请遵循以下<strong>决策树</strong>：</p>
+<ol>
+<li><strong>数据类型</strong>？ (连续 vs 分类)</li>
+<li><strong>组数</strong>？ (1组, 2组, &gt;2组)</li>
+<li><strong>分布</strong>？ (正态 vs 非正态 -&gt; 参数检验 vs 非参数检验)</li>
+<li><strong>独立性</strong>？ (配对 vs 独立 -&gt; 同一人不同时间测 vs 不同人群测)</li>
+</ol>
+<pre><code class="language-python"><span class="hk">import</span> numpy <span class="hk">as</span> np
+<span class="hk">from</span> scipy <span class="hk">import</span> stats
+
+<span class="hc"># 模拟数据：两个城市的PM<sub>2.5</sub>日均浓度</span>
+<span class="hc"># 城市A（工业区）：正态分布</span>
+city_a = np.random.normal(loc=55, scale=10, size=100)
+<span class="hc"># 城市B（生态区）：正态分布</span>
+city_b = np.random.normal(loc=45, scale=10, size=100)
+
+<span class="hc"># 1. 正态性检验 (Shapiro-Wilk)</span>
+<span class="hc"># H0: 数据服从正态分布</span>
+shapiro_a = stats.shapiro(city_a)
+shapiro_b = stats.shapiro(city_b)
+
+print(f<span class="hs">&quot;城市A 正态性 P值: {shapiro_a.pvalue:.4f}&quot;</span>)
+
+<span class="hc"># 2. 方差齐性检验 (Levene test)</span>
+<span class="hc"># H0: 两组方差相等</span>
+levene = stats.levene(city_a, city_b)
+
+<span class="hc"># 3. 选择检验方法</span>
+<span class="hk">if</span> shapiro_a.pvalue &gt; 0.05 <span class="hk">and</span> shapiro_b.pvalue &gt; 0.05:
+    <span class="hk">if</span> levene.pvalue &gt; 0.05:
+        <span class="hc"># 满足正态且方差齐 -&gt; 独立样本 T 检验</span>
+        res = stats.ttest_ind(city_a, city_b)
+        test_name = <span class="hs">&quot;T-test&quot;</span>
+    <span class="hk">else</span>:
+        <span class="hc"># 方差不齐 -&gt; Welch&#39;s T-test</span>
+        res = stats.ttest_ind(city_a, city_b, equal_var=<span class="hk">False</span>)
+        test_name = <span class="hs">&quot;Welch&#39;s T-test&quot;</span>
+<span class="hk">else</span>:
+    <span class="hc"># 不满足正态分布 -&gt; 曼-惠特尼 U 检验 (非参数)</span>
+    res = stats.mannwhitneyu(city_a, city_b)
+    test_name = <span class="hs">&quot;Mann-Whitney U&quot;</span>
+
+print(f<span class="hs">&quot;使用方法: {test_name} | 统计量: {res.statistic:.2f} | P值: {res.pvalue:.4e}&quot;</span>)
+<span class="hc"># 结论：若P&lt;0.05，拒绝H0，认为两城市PM<sub>2.5</sub>浓度有显著差异。</span>
+</code></pre>
+<hr>
+<h3 id="s35">2.2 流行病学核心指标：OR 与 RR</h3>
+<p>在环境健康中，我们很少直接预测“某人明天会不会得病”，而是评估“暴露是否增加了得病的概率”。</p>
+<h4 id="s36">🧪 技术原理：风险度量</h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th align="left">指标</th>
+<th align="left"><strong>相对风险 (Relative Risk, RR)</strong></th>
+<th align="left"><strong>比值比 (Odds Ratio, OR)</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>定义</strong></td>
+<td align="left">暴露组发病率 / 非暴露组发病率</td>
+<td align="left">病例组暴露比值 / 对照组暴露比值</td>
+</tr>
+<tr>
+<td align="left"><strong>适用研究</strong></td>
+<td align="left"><strong>队列研究 (Cohort)</strong> (前瞻性)</td>
+<td align="left"><strong>病例对照研究 (Case-Control)</strong> (回顾性)</td>
+</tr>
+<tr>
+<td align="left"><strong>公式</strong></td>
+<td align="left"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>R</mi><mo>=</mo><mfrac><mrow><mi>A</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>A</mi><mo>+</mo><mi>B</mi><mo stretchy="false">)</mo></mrow><mrow><mi>C</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>C</mi><mo>+</mo><mi>D</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">RR = \frac{A/(A+B)}{C/(C+D)}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.53em;vertical-align:-0.52em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.01em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">C</span><span class="mord mtight">/</span><span class="mopen mtight">(</span><span class="mord mathnormal mtight" style="margin-right:0.0715em;">C</span><span class="mbin mtight">+</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">D</span><span class="mclose mtight">)</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.485em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">A</span><span class="mord mtight">/</span><span class="mopen mtight">(</span><span class="mord mathnormal mtight">A</span><span class="mbin mtight">+</span><span class="mord mathnormal mtight" style="margin-right:0.0502em;">B</span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.52em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></td>
+<td align="left"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>O</mi><mi>R</mi><mo>=</mo><mfrac><mrow><mi>A</mi><mi mathvariant="normal">/</mi><mi>C</mi></mrow><mrow><mi>B</mi><mi mathvariant="normal">/</mi><mi>D</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>A</mi><mo>×</mo><mi>D</mi></mrow><mrow><mi>B</mi><mo>×</mo><mi>C</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">OR = \frac{A/C}{B/D} = \frac{A \times D}{B \times C}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.363em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.1297em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></td>
+</tr>
+<tr>
+<td align="left"><strong>解释</strong></td>
+<td align="left">&quot;暴露组患病风险是非暴露组的X倍&quot;</td>
+<td align="left">&quot;患病者有过暴露史的可能性是未患病者的X倍&quot;</td>
+</tr>
+<tr>
+<td align="left"><strong>数学特性</strong></td>
+<td align="left">直观，但在发病率高时数值较小</td>
+<td align="left">在罕见病（Rare Disease Assumption）下，OR <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo></mrow><annotation encoding="application/x-tex">\approx</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4831em;"></span><span class="mrel">≈</span></span></span></span> RR</td>
+</tr>
+</tbody></table></div>
+<p><em>注：A=暴露且患病, B=暴露未患病, C=未暴露患病, D=未暴露未患病</em></p>
+<h4 id="s37">💻 实操指南：用 Python 计算 OR 与 RR</h4>
+<pre><code class="language-python"><span class="hk">import</span> numpy <span class="hk">as</span> np
+<span class="hk">import</span> statsmodels.api <span class="hk">as</span> sm
+
+<span class="hc"># 构建列联表 (2x2 Contingency Table)</span>
+<span class="hc">#           患病(Case)   未患病(Control)</span>
+<span class="hc"># 暴露(Exp)      a            b</span>
+<span class="hc"># 未暴露(Un)     c            d</span>
+
+table = np.array([[30, 70],   <span class="hc"># 暴露组：30人病，70人未病</span>
+                  [10, 90]])  <span class="hc"># 非暴露组：10人病，90人未病</span>
+
+<span class="hc"># 手动计算</span>
+a, b = table[0]
+c, d = table[1]
+
+<span class="hc"># 1. Relative Risk (RR)</span>
+risk_exposed = a / (a + b)
+risk_unexposed = c / (c + d)
+rr = risk_exposed / risk_unexposed
+print(f<span class="hs">&quot;Relative Risk (RR): {rr:.2f}&quot;</span>) 
+<span class="hc"># 解释: 暴露组患病风险是非暴露组的 3.00 倍</span>
+
+<span class="hc"># 2. Odds Ratio (OR)</span>
+odds_exposed = a / b
+odds_unexposed = c / d
+or_val = odds_exposed / odds_unexposed
+print(f<span class="hs">&quot;Odds Ratio (OR): {or_val:.2f}&quot;</span>)
+<span class="hc"># 解释: OR 通常比 RR 更极端 (这里是 3.86)</span>
+
+<span class="hc"># 3. 使用 statsmodels 计算置信区间</span>
+table_sm = sm.stats.Table2x2(table)
+print(table_sm.summary())
+<span class="hc"># 输出包含 95% CI，若 CI 跨越 1 (例如 0.8 - 1.5)，则无统计学意义。</span>
+</code></pre>
+<hr>
+<h3 id="s38">2.3 机器学习范式：从模式识别到预测</h3>
+<p>在环境健康中，机器学习（ML）主要用于处理复杂的非线性关系（如：气温对死亡率的影响呈 U 型曲线，两端高中间低）。</p>
+<h4 id="s39">📐 核心概念：分类体系</h4>
+<h5 id="s40">1. 无监督学习 (Unsupervised Learning)</h5>
+<p><em>目标：没有标准答案，寻找数据内在结构。</em></p>
+<ul>
+<li><strong>聚类 (Clustering)</strong>：<ul>
+<li><strong>K-Means</strong>：基于距离，假设簇是球状的。<strong>缺点</strong>：必须预设 K 值，对噪声敏感。</li>
+<li><strong>DBSCAN</strong>：基于密度。<strong>环境健康首选</strong>。<ul>
+<li><em>优势</em>：能发现任意形状的簇（如沿着河流或道路分布的污染带），能自动识别并排除噪声（异常值）。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>降维 (Dimensionality Reduction)</strong>：<ul>
+<li><strong>PCA (主成分分析)</strong>：将高度相关的变量（如温度、湿度、露点）压缩成几个互不相关的主成分，解决<strong>多重共线性</strong>问题。</li>
+</ul>
+</li>
+</ul>
+<h5 id="s41">2. 有监督学习 (Supervised Learning)</h5>
+<p><em>目标：给定输入 X，预测标签 Y。</em></p>
+<ul>
+<li><strong>回归 (Regression)</strong>：预测连续值（如 PM<sub>2.5</sub> 浓度）。<ul>
+<li><strong>线性回归</strong>：基准模型。</li>
+<li><strong>Lasso / Ridge</strong>：引入正则化项，防止过拟合，处理高维环境数据。</li>
+</ul>
+</li>
+<li><strong>分类 (Classification)</strong>：预测类别（如 风险等级：高/中/低）。<ul>
+<li><strong>逻辑回归</strong>：虽然叫回归，实际是分类。输出概率（0-1）。</li>
+<li><strong>决策树 (Decision Tree)</strong>：像医生诊断流程一样的 If-Else 规则，可解释性强，但易过拟合。</li>
+</ul>
+</li>
+</ul>
+<h5 id="s42">3. 集成学习 (Ensemble Methods) —— 核心中的核心</h5>
+<p>这是目前竞赛和实战中表现最好的模型族。</p>
+<ul>
+<li><strong>Bagging (如 Random Forest)</strong>：<ul>
+<li><em>原理</em>：并联。训练很多棵树，每棵树看不同的数据子集，最后投票。</li>
+<li><em>特点</em>：降低方差（稳健），不易过拟合。适合处理高维环境数据。</li>
+</ul>
+</li>
+<li><strong>Boosting (如 XGBoost, LightGBM)</strong>：<ul>
+<li><em>原理</em>：串联。后一棵树专门修正前一棵树的错误。</li>
+<li><em>特点</em>：降低偏差（精准），精度极高，但参数难调。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="s43">2.4 模型评估与可解释性 AI (XAI)</h3>
+<p>在医疗和环境领域，<strong>“黑盒”模型是不可接受的</strong>。如果模型预测某区域癌症高发，决策者必须知道原因（是污染？是老龄化？还是吸烟？）。</p>
+<h4 id="s44">🧪 技术原理：模型评估指标</h4>
+<ul>
+<li><strong>混淆矩阵 (Confusion Matrix)</strong>：<ul>
+<li><strong>Accuracy (准确率)</strong>：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>T</mi><mi>P</mi><mo>+</mo><mi>T</mi><mi>N</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mi>T</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow><annotation encoding="application/x-tex">(TP+TN)/Total</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">)</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal">o</span><span class="mord mathnormal">t</span><span class="mord mathnormal">a</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span></span></span></span>。<strong>陷阱</strong>：在罕见病预测中（如发病率1%），模型只要全猜“不病”，准确率就有99%，但毫无用处。</li>
+<li><strong>Sensitivity (Recall/灵敏度)</strong>：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>P</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>N</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">TP/(TP+FN)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord">/</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">)</span></span></span></span>。<strong>宁可错杀，不可放过</strong>。筛查传染病时，必须最大化灵敏度。</li>
+<li><strong>Specificity (特异度)</strong>：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>N</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>T</mi><mi>N</mi><mo>+</mo><mi>F</mi><mi>P</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">TN/(TN+FP)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord">/</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mclose">)</span></span></span></span>。<strong>精准打击</strong>。确诊治疗时，需要高特异度，避免误诊。</li>
+</ul>
+</li>
+<li><strong>ROC 曲线与 AUC</strong>：衡量模型在不同阈值下的综合能力。AUC=0.5 是瞎猜，AUC=1 是完美。</li>
+</ul>
+<h4 id="s45">📐 核心概念：SHAP (Shapley Additive exPlanations)</h4>
+<p>这是目前最先进的 XAI 方法，源于博弈论。</p>
+<ul>
+<li><strong>原理</strong>：计算每个特征（如 PM<sub>2.5</sub>、温度）对最终预测结果的“边际贡献”。</li>
+<li><strong>优势</strong>：<ol>
+<li><strong>全局解释</strong>：哪些环境因子最重要？</li>
+<li><strong>局部解释</strong>：对于<strong>这个特定的病人</strong>，为什么模型预测他是高风险？（例如：因为他住在高速公路旁且年龄&gt;70）。</li>
+</ol>
+</li>
+</ul>
+<h4 id="s46">💻 实操指南：随机森林与 SHAP 分析</h4>
+<pre><code class="language-python"><span class="hk">import</span> pandas <span class="hk">as</span> pd
+<span class="hk">from</span> sklearn.ensemble <span class="hk">import</span> RandomForestClassifier
+<span class="hk">from</span> sklearn.model_selection <span class="hk">import</span> train_test_split
+<span class="hk">import</span> shap
+
+<span class="hc"># 1. 准备数据</span>
+<span class="hc"># 假设 X 是环境特征 (PM<sub>2.5</sub>, 温度, 距离道路距离, 绿地率)</span>
+<span class="hc"># y 是健康结局 (0:健康, 1:呼吸道疾病)</span>
+X, y = load_environmental_health_data() 
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+<span class="hc"># 2. 训练随机森林模型</span>
+model = RandomForestClassifier(n_estimators=100, random_state=42)
+model.fit(X_train, y_train)
+
+<span class="hc"># 3. 评估模型</span>
+print(f<span class="hs">&quot;Test Accuracy: {model.score(X_test, y_test):.2f}&quot;</span>)
+
+<span class="hc"># 4. SHAP 可解释性分析</span>
+explainer = shap.TreeExplainer(model)
+shap_values = explainer.shap_values(X_test)
+
+<span class="hc"># 绘制特征重要性蜂群图 (Beeswarm plot)</span>
+<span class="hc"># 这一步会生成图表，显示每个特征如何影响预测（正向或负向）</span>
+shap.summary_plot(shap_values[1], X_test) 
+</code></pre>
+<hr>
+<h3 id="s47">📊 跨学科术语对照表 (Module 2)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th align="left">术语 (English)</th>
+<th align="left">数据科学 (Data Science)</th>
+<th align="left">流行病学 (Epidemiology)</th>
+<th align="left">环境科学 (Env. Sci.)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Feature</strong></td>
+<td align="left">特征 / 维度</td>
+<td align="left">协变量 / 风险因子 (Covariate)</td>
+<td align="left">环境参数</td>
+</tr>
+<tr>
+<td align="left"><strong>Target / Label</strong></td>
+<td align="left">目标变量 / 标签</td>
+<td align="left">结局 / 健康终点 (Outcome/Endpoint)</td>
+<td align="left">响应变量</td>
+</tr>
+<tr>
+<td align="left"><strong>Weights</strong></td>
+<td align="left">权重 (Model Parameters)</td>
+<td align="left">效应大小 (Effect Size)</td>
+<td align="left">贡献度</td>
+</tr>
+<tr>
+<td align="left"><strong>Bias</strong></td>
+<td align="left">欠拟合 (Underfitting)</td>
+<td align="left">系统误差 / 混杂 (Confounding)</td>
+<td align="left">测量偏差</td>
+</tr>
+<tr>
+<td align="left"><strong>Noise</strong></td>
+<td align="left">随机误差 / 不可约误差</td>
+<td align="left">测量误差 / 个体差异</td>
+<td align="left">背景波动</td>
+</tr>
+<tr>
+<td align="left"><strong>Sensitivity</strong></td>
+<td align="left">召回率 (Recall)</td>
+<td align="left">灵敏度 (真阳性率)</td>
+<td align="left">检出限</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3 id="s48">⚠️ 常见问题与解决方案 (FAQ)</h3>
+<ul>
+<li><p><strong>Q1: 环境数据（如气温）和健康数据（如死亡率）尺度不一致怎么办？</strong></p>
+<ul>
+<li><strong>问题</strong>：气温是每天变化的，死亡率可能只有月度数据；或者气温是连续的，健康结局是二元的。</li>
+<li><strong>解决</strong>：<ol>
+<li><strong>聚合 (Aggregation)</strong>：将气温聚合为月均温（损失信息）。</li>
+<li><strong>泊松回归 (Poisson Regression)</strong>：如果因变量是“每天死亡人数”（计数数据），不要用线性回归，要用广义线性模型 (GLM) 中的泊松回归或负二项回归。</li>
+</ol>
+</li>
+</ul>
+</li>
+<li><p><strong>Q2: 为什么我的模型准确率很高，但在新城市完全失效？</strong></p>
+<ul>
+<li><strong>原因</strong>：<strong>过拟合 (Overfitting)</strong> 或 <strong>空间异质性</strong>。模型学到了原城市特有的噪声，而非普遍规律。</li>
+<li><strong>解决</strong>：<ol>
+<li>使用交叉验证 (Cross-Validation)。</li>
+<li>引入空间变量（见模块三）。</li>
+<li>使用正则化 (Lasso/Ridge)。</li>
+</ol>
+</li>
+</ul>
+</li>
+<li><p><strong>Q3: 相关性分析显示“绿地越多，癌症发病率越高”，这合理吗？</strong></p>
+<ul>
+<li><strong>原因</strong>：典型的<strong>混杂偏倚</strong>。可能绿地多的地方是富人区，富人平均寿命更长，而癌症是老年病，所以发病率看起来高（其实是因为活得久）。</li>
+<li><strong>解决</strong>：必须对年龄、收入进行<strong>分层分析</strong>或<strong>多元回归控制</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="s49">🌍 模块三：高级空间统计与建模 (Advanced Spatial Statistics &amp; Modeling)</h2>
+<h3 id="s50">3.0 模块导读：打破“独立性”假设</h3>
+<p>在普通统计学（模块二）中，我们假设样本是<strong>独立同分布 (i.i.d.)</strong> 的。但在地理空间中，<strong>“一切事物都与其他事物相关，但近处的事物比远处的事物更相关”</strong>（Tobler 地理学第一定律）。</p>
+<p>如果在分析环境健康数据时忽略空间效应，会导致：</p>
+<ol>
+<li><strong>伪重复 (Pseudoreplication)</strong>：样本看起来很多，其实由于空间自相关，有效样本量很小。</li>
+<li><strong>参数估计偏差</strong>：回归系数不可靠。</li>
+<li><strong>生态谬误 (Ecological Fallacy)</strong>：混淆了不同尺度的关系。</li>
+</ol>
+<p>本模块的核心任务是将<strong>空间结构 (Spatial Structure)</strong> 显式地纳入数学模型中。</p>
+<hr>
+<h3 id="s51">3.1 空间数据处理：粒度与插值</h3>
+<p>在环境健康中，我们经常面临<strong>“点面不匹配”</strong>的问题：空气质量是监测站测的（点），但健康数据是按行政区划统计的（面）。我们需要通过插值来填补空白。</p>
+<h4 id="s52">📐 核心概念</h4>
+<ul>
+<li><strong>空间粒度 (Spatial Granularity/Resolution)</strong>：空间划分的精细程度。<ul>
+<li><em>高粒度</em>：网格单元小（如 10m <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord">×</span></span></span></span> 10m），细节丰富，计算量大。</li>
+<li><em>低粒度</em>：网格单元大（如 10km <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord">×</span></span></span></span> 10km），概括性强，计算快。</li>
+</ul>
+</li>
+<li><strong>尺度转换 (Scaling)</strong>：<ul>
+<li><strong>Upscaling (聚合)</strong>：细 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\to</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span> 粗。例如：从像素级 PM<sub>2.5</sub> 聚合到城市平均值。</li>
+<li><strong>Downscaling (降尺度)</strong>：粗 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\to</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span> 细。例如：利用土地利用数据，将卫星反演的粗分辨率气温推演到街道尺度。</li>
+</ul>
+</li>
+</ul>
+<h4 id="s53">🧪 技术原理：空间插值 (Spatial Interpolation)</h4>
+<p>利用已知点的数据，推测未知位置的数据。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th align="left">方法</th>
+<th align="left">原理</th>
+<th align="left">优点</th>
+<th align="left">缺点</th>
+<th align="left">环境健康应用场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Voronoi / Thiessen</strong></td>
+<td align="left">最近邻分配。将空间划分为多边形，每个位置的值等于最近监测点的值。</td>
+<td align="left">简单直观</td>
+<td align="left">边界突变，不连续，不符合自然规律</td>
+<td align="left">服务区划分（如最近的医院）</td>
+</tr>
+<tr>
+<td align="left"><strong>IDW (反距离加权)</strong></td>
+<td align="left">距离衰减。未知点的值是周围已知点的加权平均，距离越近权重越大。</td>
+<td align="left">计算快，保留极值</td>
+<td align="left">无法估计误差，对聚集点敏感</td>
+<td align="left">快速生成污染热力图</td>
+</tr>
+<tr>
+<td align="left"><strong>Kriging (克里金)</strong></td>
+<td align="left"><strong>地统计学方法</strong>。利用半变异函数 (Semivariogram) 建模空间自相关结构。</td>
+<td align="left"><strong>无偏最优估计 (BLUE)</strong>，提供预测误差图</td>
+<td align="left">计算极慢，需要满足平稳性假设</td>
+<td align="left"><strong>环境暴露评估的金标准</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>Splines (样条函数)</strong></td>
+<td align="left">物理模拟。通过最小化表面曲率来拟合平滑曲面（像弯曲的金属板）。</td>
+<td align="left">表面非常平滑</td>
+<td align="left">容易在数据稀疏处产生异常振荡</td>
+<td align="left">气温表面插值</td>
+</tr>
+</tbody></table></div>
+<h4 id="s54">💻 实操指南：Python 实现 IDW 插值</h4>
+<p>使用 <code>scikit-learn</code> 或 <code>scipy</code> 可以快速实现。</p>
+<pre><code class="language-python"><span class="hk">import</span> numpy <span class="hk">as</span> np
+<span class="hk">from</span> scipy.interpolate <span class="hk">import</span> Rbf  <span class="hc"># 径向基函数插值 (类似 IDW/Spline)</span>
+<span class="hk">import</span> matplotlib.pyplot <span class="hk">as</span> plt
+
+<span class="hc"># 1. 模拟监测站数据 (已知点)</span>
+x_obs = np.array([1, 2, 4, 5, 8]) <span class="hc"># 经度</span>
+y_obs = np.array([1, 3, 2, 5, 1]) <span class="hc"># 纬度</span>
+z_obs = np.array([10, 15, 12, 30, 5]) <span class="hc"># PM<sub>2.5</sub> 浓度</span>
+
+<span class="hc"># 2. 创建插值网格 (未知点)</span>
+ti_x = np.linspace(0, 10, 100)
+ti_y = np.linspace(0, 6, 100)
+XI, YI = np.meshgrid(ti_x, ti_y)
+
+<span class="hc"># 3. 运行插值 (Rbf - Radial Basis Function)</span>
+<span class="hc"># &#39;inverse&#39;: 反距离权重</span>
+rbf_model = Rbf(x_obs, y_obs, z_obs, function=<span class="hs">&#39;inverse&#39;</span>)
+ZI = rbf_model(XI, YI)
+
+<span class="hc"># 4. 可视化</span>
+plt.figure(figsize=(8, 6))
+plt.pcolor(XI, YI, ZI, cmap=<span class="hs">&#39;RdYlGn_r&#39;</span>) <span class="hc"># 红色代表高污染</span>
+plt.scatter(x_obs, y_obs, c=<span class="hs">&#39;black&#39;</span>, s=100, label=<span class="hs">&#39;监测站&#39;</span>)
+plt.colorbar(label=<span class="hs">&#39;PM<sub>2.5</sub> Concentration&#39;</span>)
+plt.title(<span class="hs">&quot;Spatial Interpolation (IDW-like)&quot;</span>)
+plt.legend()
+plt.show()
+</code></pre>
+<hr>
+<h3 id="s55">3.2 空间关联性：探索空间模式</h3>
+<p>在建模之前，必须进行<strong>探索性空间数据分析 (ESDA)</strong>，回答：数据是随机分布的，还是聚集的？</p>
+<h4 id="s56">🧪 技术原理：空间权重矩阵 (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span></span></span></span>)</h4>
+<p>这是所有空间统计的核心。它定义了“谁是谁的邻居”。</p>
+<ul>
+<li><strong>邻接定义 (Contiguity)</strong>:<ul>
+<li><strong>Rook (车)</strong>: 共享边。</li>
+<li><strong>Queen (后)</strong>: 共享边或顶点（更常用）。</li>
+</ul>
+</li>
+<li><strong>距离定义 (Distance)</strong>:<ul>
+<li><strong>KNN</strong>: 最近的 K 个点为邻居。</li>
+<li><strong>阈值距离</strong>: 半径 R 内的所有点。</li>
+<li><strong>反距离</strong>: 所有点都是邻居，但权重随距离衰减（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><msup><mi>d</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1/d^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span>）。</li>
+</ul>
+</li>
+</ul>
+<h4 id="s57">📐 核心概念：莫兰指数 (Moran&#39;s I)</h4>
+<h5 id="s58">1. 全局莫兰指数 (Global Moran&#39;s I)</h5>
+<ul>
+<li><strong>定义</strong>：衡量整个研究区域的空间自相关程度。</li>
+<li><strong>取值范围</strong>：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[-1, 1]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">−</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mclose">]</span></span></span></span><ul>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">I &gt; 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7224em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> (接近 1)：<strong>聚类 (Clustered)</strong>。高值挨着高值，低值挨着低值（如传染病爆发、工业区污染）。</li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">I &lt; 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7224em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> (接近 -1)：<strong>离散 (Dispersed)</strong>。像棋盘格一样交错（在自然界较少见）。</li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>≈</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">I \approx 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>：<strong>随机 (Random)</strong>。</li>
+</ul>
+</li>
+</ul>
+<h5 id="s59">2. 局部莫兰指数 (Local Moran&#39;s I / LISA)</h5>
+<ul>
+<li><strong>目的</strong>：全局指数可能掩盖局部异常。LISA (Local Indicators of Spatial Association) 用于识别具体的<strong>热点</strong>和<strong>冷点</strong>。</li>
+<li><strong>四种聚类类型</strong>：<ol>
+<li><strong>High-High (HH)</strong>: <strong>热点</strong>。高发病率地区被高发病率地区包围（重点干预区域）。</li>
+<li><strong>Low-Low (LL)</strong>: <strong>冷点</strong>。低风险区被低风险区包围。</li>
+<li><strong>High-Low (HL)</strong>: <strong>空间异常值</strong>。一个高值点周围都是低值（可能是局部污染源，或数据错误）。</li>
+<li><strong>Low-High (LH)</strong>: <strong>空间异常值</strong>。一个低值点周围都是高值（可能是防护做得好的“避难所”）。</li>
+</ol>
+</li>
+</ul>
+<hr>
+<h3 id="s60">3.3 空间回归模型：显式建模</h3>
+<p>如果 Moran&#39;s I 显示数据存在显著的空间自相关，使用普通最小二乘法 (OLS) 回归就是<strong>错误</strong>的（违反了独立性假设，残差存在空间结构）。我们需要<strong>空间回归</strong>。</p>
+<h4 id="s61">🧪 技术原理：空间计量经济学模型</h4>
+<h5 id="s62">1. 空间滞后模型 (Spatial Lag Model, SAR)</h5>
+<ul>
+<li><strong>假设</strong>：邻居的行为直接影响我（<strong>扩散效应</strong>）。</li>
+<li><strong>公式</strong>：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>ρ</mi><mi>W</mi><mi>y</mi><mo>+</mo><mi>X</mi><mi>β</mi><mo>+</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">y = \rho W y + X\beta + \epsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">ϵ</span></span></span></span><ul>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">Wy</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span>：空间滞后项（邻居的平均值）。</li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\rho</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span></span></span></span>：空间自回归系数。</li>
+</ul>
+</li>
+<li><strong>应用</strong>：传染病模型。一个城市的流感病例数，不仅取决于该市的卫生条件 (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span></span></span></span>)，还取决于隔壁城市是否有流感 (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">Wy</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span>)。</li>
+</ul>
+<h5 id="s63">2. 空间误差模型 (Spatial Error Model, SEM)</h5>
+<ul>
+<li><strong>假设</strong>：邻居的影响来自未观测到的、空间相关的误差项（<strong>遗漏变量</strong>）。</li>
+<li><strong>公式</strong>：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>X</mi><mi>β</mi><mo>+</mo><mi>u</mi><mo separator="true">,</mo><mspace width="1em"/><mi>u</mi><mo>=</mo><mi>λ</mi><mi>W</mi><mi>u</mi><mo>+</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">y = X\beta + u, \quad u = \lambda W u + \epsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">u</span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">u</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">λW</span><span class="mord mathnormal">u</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">ϵ</span></span></span></span></li>
+<li><strong>应用</strong>：环境健康研究。如果我们研究癌症与吸烟的关系，但忽略了“区域气候特征”这个变量（它是空间连续的），那么误差项 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span> 就会表现出空间自相关。此时应用 SEM。</li>
+</ul>
+<h4 id="s64">💻 实操指南：PySAL (Python Spatial Analysis Library)</h4>
+<p><code>esda</code> 用于空间自相关，<code>spreg</code> 用于空间回归。</p>
+<pre><code class="language-python"><span class="hk">import</span> libpysal
+<span class="hk">from</span> esda.moran <span class="hk">import</span> Moran
+<span class="hk">from</span> spreg <span class="hk">import</span> OLS, ML_Lag, ML_Error
+
+<span class="hc"># 1. 创建空间权重矩阵 (Queen Contiguity)</span>
+<span class="hc"># w 是一个对象，定义了谁是谁的邻居</span>
+w = libpysal.weights.Queen.from_dataframe(gdf)
+w.transform = <span class="hs">&#39;r&#39;</span> <span class="hc"># 行标准化 (Row-standardized)</span>
+
+<span class="hc"># 2. 计算全局 Moran&#39;s I</span>
+y = gdf[<span class="hs">&#39;lung_cancer_rate&#39;</span>].values
+moran = Moran(y, w)
+print(f<span class="hs">&quot;Moran&#39;s I: {moran.I:.3f}, P-value: {moran.p_sim:.4f}&quot;</span>)
+
+<span class="hc"># 3. 如果 P &lt; 0.05 (存在自相关)，运行空间回归</span>
+<span class="hc"># 准备变量</span>
+X_vars = [<span class="hs">&#39;smoking_rate&#39;</span>, <span class="hs">&#39;income&#39;</span>, <span class="hs">&#39;pm25&#39;</span>]
+X = gdf[X_vars].values
+
+<span class="hc"># 模型A: 普通最小二乘 (OLS) - 作为基准</span>
+ols = OLS(y, X, w=w, name_x=X_vars, name_y=<span class="hs">&#39;cancer&#39;</span>)
+print(ols.summary) <span class="hc"># 检查 Moran&#39;s I of residuals</span>
+
+<span class="hc"># 模型B: 空间滞后模型 (SAR)</span>
+sar = ML_Lag(y, X, w=w, name_x=X_vars, name_y=<span class="hs">&#39;cancer&#39;</span>)
+print(sar.summary)
+</code></pre>
+<hr>
+<h3 id="s65">3.4 地理加权回归 (GWR) 与多尺度 GWR (MGWR)</h3>
+<h4 id="s66">📐 核心概念：空间非平稳性 (Spatial Non-stationarity)</h4>
+<p>全局模型（如 OLS, SAR）假设 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span></span></span></span> 和 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi></mrow><annotation encoding="application/x-tex">Y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">Y</span></span></span></span> 的关系在整个地图上是<strong>固定</strong>的（例如：PM<sub>2.5</sub> 每增加 10，死亡率增加 5%）。
+但在现实中，这种关系可能随位置变化（<strong>空间异质性</strong>）。例如：在贫困地区，污染对健康的影响可能比富裕地区更大（因为医疗条件差）。</p>
+<h5 id="s67">1. 地理加权回归 (GWR)</h5>
+<ul>
+<li><strong>原理</strong>：不再拟合一条全局回归线，而是<strong>为地图上的每一个点都拟合一个局部回归方程</strong>。</li>
+<li><strong>权重</strong>：在拟合某一点的模型时，离该点越近的样本权重越大（核函数）。</li>
+<li><strong>输出</strong>：每个样本点都有一套自己的回归系数 (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mn>0</mn></msub><mo separator="true">,</mo><msub><mi>β</mi><mn>1</mn></msub><mo separator="true">,</mo><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\beta_0, \beta_1, ...</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0528em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0528em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">...</span></span></span></span>)。我们可以绘制<strong>系数地图</strong>，直观展示“哪里污染影响最大”。</li>
+</ul>
+<h5 id="s68">2. 多尺度地理加权回归 (MGWR)</h5>
+<ul>
+<li><strong>GWR 的局限</strong>：假设所有变量的影响尺度（带宽 Bandwidth）是相同的。</li>
+<li><strong>MGWR 的改进</strong>：允许不同变量拥有不同的带宽。<ul>
+<li><em>局部变量</em>：带宽小（如交通噪音，只影响周边几百米）。</li>
+<li><em>全局变量</em>：带宽大（如区域气候政策，影响整个大区）。</li>
+</ul>
+</li>
+<li><strong>地位</strong>：MGWR 是目前处理空间异质性的<strong>最先进 (State-of-the-art)</strong> 方法。</li>
+</ul>
+<h4 id="s69">🌐 案例应用：MGWR 在环境健康中的应用</h4>
+<ul>
+<li><strong>研究</strong>：土地利用（绿地、水体）对 PM<sub>2.5</sub> 浓度的影响。</li>
+<li><strong>方法</strong>：使用 MGWR。</li>
+<li><strong>发现</strong>：<ul>
+<li><strong>全局效应</strong>：工业用地在所有区域都显著增加 PM<sub>2.5</sub>。</li>
+<li><strong>局部效应</strong>：绿地的降尘作用在城市中心（高密度区）非常显著，但在郊区（本底绿化好）效果不明显。</li>
+</ul>
+</li>
+<li><strong>价值</strong>：这一发现指导政策制定者——在市中心种树比在郊区种树的边际健康收益更高。</li>
+</ul>
+<hr>
+<h3 id="s70">📊 跨学科术语对照表 (Module 3)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th align="left">术语 (English)</th>
+<th align="left">数据科学/机器学习</th>
+<th align="left">统计学</th>
+<th align="left">地理信息科学 (GIS)</th>
+<th align="left">环境健康意义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Interpolation</strong></td>
+<td align="left">回归/填补缺失值</td>
+<td align="left">预测</td>
+<td align="left">栅格化/空间插值</td>
+<td align="left">估算无监测站地区的暴露水平</td>
+</tr>
+<tr>
+<td align="left"><strong>Spatial Lag</strong></td>
+<td align="left">邻接节点的特征聚合 (GNN)</td>
+<td align="left">自相关项</td>
+<td align="left">邻域加权平均</td>
+<td align="left">邻近社区的溢出效应 (Spillover)</td>
+</tr>
+<tr>
+<td align="left"><strong>Stationarity</strong></td>
+<td align="left">分布一致性</td>
+<td align="left">平稳性</td>
+<td align="left">空间同质性</td>
+<td align="left">假设健康风险因子在各地作用相同</td>
+</tr>
+<tr>
+<td align="left"><strong>Bandwidth</strong></td>
+<td align="left">超参数/窗口大小</td>
+<td align="left">平滑参数</td>
+<td align="left">搜索半径/邻域范围</td>
+<td align="left">影响范围 (如工厂污染圈)</td>
+</tr>
+<tr>
+<td align="left"><strong>Hotspot</strong></td>
+<td align="left">异常检测/高值簇</td>
+<td align="left">显著高值区</td>
+<td align="left">High-High Cluster</td>
+<td align="left">疾病爆发区/高风险聚集区</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3 id="s71">⚠️ 常见问题与解决方案 (FAQ)</h3>
+<ul>
+<li><p><strong>Q1: 如何选择网格形状？正方形还是六边形？</strong></p>
+<ul>
+<li><strong>回答</strong>：<strong>六边形 (Hexagon)</strong> 通常更好。</li>
+<li><strong>理由</strong>：<ol>
+<li>六边形的所有邻居距离质心相等（正方形的对角线邻居更远），这减少了采样偏差。</li>
+<li>六边形更能拟合复杂的自然边界。</li>
+<li>视觉效果更自然，减少了人眼的“网格错觉”。</li>
+</ol>
+</li>
+</ul>
+</li>
+<li><p><strong>Q2: 什么时候用全局模型 (OLS/SAR)，什么时候用局部模型 (GWR)？</strong></p>
+<ul>
+<li><strong>诊断</strong>：先跑 OLS，检查残差的 Moran&#39;s I。<ul>
+<li>如果残差随机分布 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\to</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span> OLS 足够。</li>
+<li>如果残差聚类 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\to</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span> 考虑 SAR/SEM。</li>
+</ul>
+</li>
+<li><strong>异质性检验</strong>：如果怀疑 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span></span></span></span> 对 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi></mrow><annotation encoding="application/x-tex">Y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">Y</span></span></span></span> 的作用因地而异（Koenker (BP) Test 显著），则必须用 GWR/MGWR。</li>
+</ul>
+</li>
+<li><p><strong>Q3: GWR 的结果系数在某些地方非常极端且难以解释，为什么？</strong></p>
+<ul>
+<li><strong>原因</strong>：<strong>多重共线性 (Multicollinearity)</strong>。在局部小范围内，两个自变量可能高度相关（例如富人区绿地也多，如果是局部回归，模型分不清是收入还是绿地在起作用）。</li>
+<li><strong>解决</strong>：在运行 GWR 前，先做全局 VIF (方差膨胀因子) 检验；或者使用正则化的 GWR。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="s72">🏥 模块四：环境健康风险评估模型 (Environmental Health Risk Assessment Models)</h2>
+<h3 id="s73">4.0 模块导读：从“相关性”到“风险评估”</h3>
+<p>在数据科学中，我们习惯于预测 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi></mrow><annotation encoding="application/x-tex">Y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">Y</span></span></span></span>（例如房价）。但在环境健康中，我们更关注 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span></span></span></span> 对 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi></mrow><annotation encoding="application/x-tex">Y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">Y</span></span></span></span> 的<strong>归因 (Attribution)</strong> 和 <strong>风险特征描述 (Characterization)</strong>。</p>
+<p>本模块将回答以下核心问题：</p>
+<ol>
+<li><strong>暴露-反应关系</strong>：PM<sub>2.5</sub> 每增加 10 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mi>g</mi><mi mathvariant="normal">/</mi><msup><mi>m</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">\mu g/m^3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">μg</span><span class="mord">/</span><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span>，死亡率增加多少？</li>
+<li><strong>滞后效应</strong>：热浪结束了，为什么死亡人数还在上升？</li>
+<li><strong>脆弱性</strong>：同样的污染水平，为什么贫困社区受害更深？</li>
+</ol>
+<hr>
+<h3 id="s74">4.1 理论框架：IPCC 风险定义与因果推断</h3>
+<h4 id="s75">📐 核心概念：IPCC 风险框架</h4>
+<p>联合国政府间气候变化专门委员会 (IPCC) 定义的“风险 (Risk)”不同于金融或工程领域，它是三个要素的动态交互：</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Risk</mtext><mo>=</mo><mtext>Hazard</mtext><mo>×</mo><mtext>Exposure</mtext><mo>×</mo><mtext>Vulnerability</mtext></mrow><annotation encoding="application/x-tex">\text{Risk} = \text{Hazard} \times \text{Exposure} \times \text{Vulnerability}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">Risk</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord">Hazard</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">Exposure</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">Vulnerability</span></span></span></span></span></span>
+<ol>
+<li><strong>致灾因子 (Hazard)</strong>：可能导致伤害的自然或人为物理事件（例如：极端高温、高浓度 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mtext>NO</mtext><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\text{NO}_2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord text"><span class="mord">NO</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>）。<ul>
+<li><em>数据源</em>：气象站、CAMS 卫星数据。</li>
+</ul>
+</li>
+<li><strong>暴露 (Exposure)</strong>：人员、资产或生态系统出现在致灾因子影响范围内的情况（例如：住在热岛中心的人口数量）。<ul>
+<li><em>数据源</em>：人口密度栅格、土地利用数据。</li>
+</ul>
+</li>
+<li><strong>脆弱性 (Vulnerability)</strong>：受到不利影响的倾向或易感性（例如：老人、慢性病患者、没有空调的低收入家庭）。<ul>
+<li><em>数据源</em>：人口普查数据（年龄、收入）、医院记录。</li>
+</ul>
+</li>
+</ol>
+<h4 id="s76">🧪 技术原理：混杂与交互</h4>
+<p>在建模时，必须区分两类不仅影响结果的变量：</p>
+<ol>
+<li><p><strong>混杂因素 (Confounders)</strong>：既影响暴露，又影响结果，导致“伪相关”。</p>
+<ul>
+<li><em>例子</em>：<strong>季节 (Seasonality)</strong>。冬天（季节）气温低（暴露），冬天流感多导致死亡率高（结果）。如果不控制季节，模型会误以为“低温直接导致了所有死亡”，而忽略了流感的作用。</li>
+<li><em>处理</em>：在回归方程中作为协变量加入（如时间平滑函数）。</li>
+</ul>
+</li>
+<li><p><strong>交互/修饰因子 (Effect Modifiers/Interactions)</strong>：改变暴露与结果之间关系的强度。</p>
+<ul>
+<li><em>例子</em>：<strong>绿地</strong>。在同样的温度下（暴露），绿地多（修饰因子）的区域死亡率（结果）上升幅度较小。</li>
+<li><em>处理</em>：分层分析或在模型中加入交互项 (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mn>1</mn></msub><mo>×</mo><msub><mi>X</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">X_1 \times X_2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>)。</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3 id="s77">4.2 黄金标准：分布式滞后非线性模型 (DLNM)</h3>
+<p><strong>DLNM (Distributed Lag Non-linear Model)</strong> 是目前环境流行病学界研究气温/污染对健康影响的<strong>“圣杯”</strong>。它完美解决了两个难题：</p>
+<ol>
+<li><strong>非线性 (Non-linear)</strong>：气温对健康的影响通常是 U 型或 J 型的（太冷太热都不好）。</li>
+<li><strong>滞后性 (Delayed effects)</strong>：暴露的影响不是即时的，而是分布在未来一段时间内的（例如寒潮的死亡高峰通常滞后 2-7 天）。</li>
+</ol>
+<h4 id="s78">🧪 技术原理：交叉基函数 (Cross-Basis Function)</h4>
+<p>DLNM 的核心思想是构建一个<strong>二维矩阵</strong>空间，同时描述“暴露-反应”和“滞后-反应”。</p>
+<h5 id="s79">1. 维度一：暴露空间 (Exposure-Response)</h5>
+<ul>
+<li>使用<strong>样条函数 (Splines)</strong>（如自然三次样条 Natural Cubic Spline）来拟合暴露值（如温度）与风险（RR）之间的非线性曲线。</li>
+</ul>
+<h5 id="s80">2. 维度二：滞后空间 (Lag-Response)</h5>
+<ul>
+<li>同样使用样条函数，描述风险随时间（Lag 0, Lag 1, ..., Lag 21）的衰减或变化规律。</li>
+</ul>
+<h5 id="s81">3. 交叉基 (Cross-Basis)</h5>
+<ul>
+<li>将上述两个维度的基函数进行张量积（Tensor Product），形成一个能够同时捕捉<strong>强度</strong>和<strong>时间</strong>维度的复杂曲面。</li>
+</ul>
+<h4 id="s82">📊 核心输出指标</h4>
+<ol>
+<li><strong>相对风险 (RR) 曲线</strong>：通常以“最小死亡温度 (MMT)”为参照（RR=1），绘制其他温度下的 RR 值。<ul>
+<li><em>典型发现</em>：<strong>“反 J 型曲线” (Reversed J-shape)</strong> —— 低温的风险通常比高温更持久且累积效应更大（虽然高温的急性效应更猛烈）。</li>
+</ul>
+</li>
+<li><strong>归因风险 (Attributable Risk)</strong>：计算有多少死亡是可以归因于该环境因素的（例如：去年夏天有 500 人因热浪超额死亡）。</li>
+</ol>
+<h4 id="s83">💻 实操指南：R 语言实现 (dlnm 包)</h4>
+<p><em>注：虽然课程主推 Python，但教授明确指出 DLNM 的生态主要在 R 语言中（Gasparrini et al.）。Python 有 <code>pydlnm</code> 但不如 R 的 <code>dlnm</code> 包成熟。为了学术严谨，这里提供 R 代码。</em></p>
+<pre><code class="language-r"><span class="hk">library</span>(dlnm)
+<span class="hk">library</span>(splines)
+
+<span class="hc"># 1. 准备数据</span>
+<span class="hc"># data 包含: date, death_count, temp (温度), humidity (湿度), time (时间趋势)</span>
+<span class="hc"># 设定最大滞后天数 (例如 21 天)</span>
+max_lag &lt;- 21
+
+<span class="hc"># 2. 定义交叉基 (Cross-Basis)</span>
+<span class="hc"># argvar: 暴露维度的设置 (二次样条, 3个自由度)</span>
+<span class="hc"># arglag: 滞后维度的设置 (自然样条, 4个自由度)</span>
+cb &lt;- crossbasis(data$temp, 
+                 lag = max_lag, 
+                 argvar = list(fun = <span class="hs">&quot;bs&quot;</span>, degree = 2, df = 3),
+                 arglag = list(fun = <span class="hs">&quot;ns&quot;</span>, df = 4))
+
+<span class="hc"># 3. 建立回归模型 (通常是广义线性模型 GLM + 泊松分布)</span>
+<span class="hc"># 控制了长期趋势 (ns(time)) 和 湿度</span>
+model &lt;- glm(death_count ~ cb + ns(time, 7*10) + humidity, 
+             family = quasipoisson(), 
+             data = data)
+
+<span class="hc"># 4. 预测与绘图</span>
+<span class="hc"># pred: 计算相对于参考温度 (例如 21度) 的 RR</span>
+pred &lt;- crosspred(cb, model, cen = 21, by = 1)
+
+<span class="hc"># 绘制 3D 表面图</span>
+plot(pred, xlab = <span class="hs">&quot;Temperature&quot;</span>, zlab = <span class="hs">&quot;RR&quot;</span>, theta = 200, phi = 30, 
+     main = <span class="hs">&quot;3D Exposure-Lag-Response Surface&quot;</span>)
+
+<span class="hc"># 绘制 总体累积效应 (Overall Cumulative Association)</span>
+plot(pred, <span class="hs">&quot;overall&quot;</span>, xlab = <span class="hs">&quot;Temperature&quot;</span>, ylab = <span class="hs">&quot;RR&quot;</span>, 
+     main = <span class="hs">&quot;Overall Effect of Temperature on Mortality&quot;</span>)
+</code></pre>
+<hr>
+<h3 id="s84">4.3 创新风险指数：EHRI 与 WMARM</h3>
+<p>这是本课程研究团队（Polimi）开发的定制化模型，旨在解决传统 DLNM 计算量大、难以直接用于多因素对比的问题。</p>
+<h4 id="s85">1. 环境相关健康风险指数 (EHRI)</h4>
+<p><strong>Environment-Related Health Risk Index</strong></p>
+<ul>
+<li><strong>目标</strong>：完全数据驱动，不依赖先验假设（如具体的病理机制），直接从数据中挖掘“暴露-结果”的异常模式。</li>
+<li><strong>算法流程</strong>：<ol>
+<li><strong>定义阈值</strong>：确定什么是“高暴露日”（例如温度 &gt; 95% 分位数）。</li>
+<li><strong>计算基线</strong>：利用滑动窗口计算“非暴露日”的平均发病率。</li>
+<li><strong>发病率差分 (Incidence Differential)</strong>：计算暴露日发病率与基线的偏差 (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>i</mi><mi>n</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">\Delta inc</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal">in</span><span class="mord mathnormal">c</span></span></span></span>)。</li>
+<li><strong>Bootstrap 检验</strong>：通过 1000 次重采样，验证这个偏差是否具有统计学显著性。</li>
+<li><strong>加权输出</strong>：最终指数结合了<strong>效应大小 (Effect Size)</strong> 和 <strong>P值 (Robustness)</strong>。</li>
+</ol>
+</li>
+<li><strong>输出含义</strong>：<ul>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>H</mi><mi>R</mi><mi>I</mi><mo>&gt;</mo><mn>0.7</mn></mrow><annotation encoding="application/x-tex">EHRI &gt; 0.7</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7224em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.7</span></span></span></span>: 暴露极大地增加了风险。</li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>H</mi><mi>R</mi><mi>I</mi><mo>&lt;</mo><mo>−</mo><mn>0.7</mn></mrow><annotation encoding="application/x-tex">EHRI &lt; -0.7</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7224em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">0.7</span></span></span></span>: 暴露具有保护作用（降低了风险）。</li>
+</ul>
+</li>
+</ul>
+<h4 id="s86">2. 加权元分析相关性评分 (WMARM)</h4>
+<p><strong>Weighted Meta-Analytical Relevance Score</strong></p>
+<ul>
+<li><strong>目标</strong>：在不同区域（如米兰的88个分区）或不同年份之间汇总风险，找出哪些环境因素最重要。</li>
+<li><strong>核心逻辑</strong>：<ul>
+<li>不是简单平均，而是<strong>加权平均</strong>。</li>
+<li>权重取决于：1. 统计显著性（置信区间越窄，权重越大）；2. 人口数量（影响的人越多，权重越大）。</li>
+</ul>
+</li>
+<li><strong>应用</strong>：可以用来回答“在米兰，是NO2对心血管的影响大，还是PM<sub>2.5</sub>的影响大？”</li>
+</ul>
+<hr>
+<h3 id="s87">4.4 数据隐私与伦理考量</h3>
+<p>在处理具体的健康数据（Outcome）时，必须遵守严格的伦理规范。</p>
+<h4 id="s88">⚠️ 关键原则</h4>
+<ol>
+<li><strong>匿名化 (Anonymization)</strong>：移除所有直接标识符（姓名、税号）。</li>
+<li><strong>聚合 (Aggregation)</strong>：这是空间分析中最常用的隐私保护手段。<ul>
+<li><em>操作</em>：不要发布“张三家住在经纬度(x,y)”，而是发布“该街道/网格单元内有 5 个病例”。</li>
+<li><em>代价</em>：<strong>可变面元问题 (MAUP)</strong> —— 聚合的尺度（街道 vs 城市）会改变分析结果。</li>
+</ul>
+</li>
+<li><strong>K-匿名 (K-anonymity)</strong>：确保任何公开的数据组合至少能匹配到 K 个人（通常 K <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo></mrow><annotation encoding="application/x-tex">\ge</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mrel">≥</span></span></span></span> 3），防止通过多源数据拼凑出个人身份。</li>
+</ol>
+<hr>
+<h3 id="s89">📊 跨学科术语对照表 (Module 4)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th align="left">术语 (English)</th>
+<th align="left">流行病学 / 环境健康 (Epi/Env)</th>
+<th align="left">数据科学 / 机器学习 (DS/ML)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Dose-Response</strong></td>
+<td align="left">剂量-反应关系</td>
+<td align="left">特征-目标依赖关系 (Feature-Target Dependency)</td>
+</tr>
+<tr>
+<td align="left"><strong>Lag</strong></td>
+<td align="left">滞后效应（延迟发生）</td>
+<td align="left">时间序列的时间步 (Time Step / Window)</td>
+</tr>
+<tr>
+<td align="left"><strong>Cross-Basis</strong></td>
+<td align="left">交叉基函数 (DLNM核心)</td>
+<td align="left">特征交互与多项式扩展 (Polynomial Interaction)</td>
+</tr>
+<tr>
+<td align="left"><strong>Counterfactual</strong></td>
+<td align="left">反事实 (如果没暴露会怎样?)</td>
+<td align="left">基准预测 / 对照组 (Baseline Prediction)</td>
+</tr>
+<tr>
+<td align="left"><strong>Effect Modifier</strong></td>
+<td align="left">效应修饰因子</td>
+<td align="left">交互特征 (Interaction Feature)</td>
+</tr>
+<tr>
+<td align="left"><strong>Attributable Risk</strong></td>
+<td align="left">归因风险</td>
+<td align="left">特征重要性 / 边际贡献 (Marginal Contribution)</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3 id="s90">⚠️ 常见问题与解决方案 (FAQ)</h3>
+<ul>
+<li><p><strong>Q1: DLNM 模型太复杂，算不动怎么办？</strong></p>
+<ul>
+<li><strong>解决</strong>：DLNM 的计算复杂度随滞后天数和样条自由度呈指数级增长。</li>
+<li><strong>策略</strong>：<ol>
+<li>减少最大滞后天数（例如从 21 天减到 7 天，如果关注急性效应）。</li>
+<li>使用 EHRI 这种轻量级指数作为替代，进行快速筛查。</li>
+</ol>
+</li>
+</ul>
+</li>
+<li><p><strong>Q2: 如何解释“相对风险 RR = 1.05 (95% CI: 0.98 - 1.12)”？</strong></p>
+<ul>
+<li><strong>解读</strong>：点估计显示风险增加了 5%，但是置信区间跨越了 1（无效线）。</li>
+<li><strong>结论</strong>：<strong>结果在统计学上不显著</strong>。我们不能断定该暴露有害，也不能断定无害，只能说证据不足（Underpowered）。</li>
+</ul>
+</li>
+<li><p><strong>Q3: 为什么说环境健康数据存在“生态谬误”？</strong></p>
+<ul>
+<li><strong>解释</strong>：你发现“高污染城市的平均寿命更短”，但这不代表“住在该城市的张三因为污染而短命”。张三可能吸烟、酗酒。</li>
+<li><strong>避免</strong>：尽量使用个体层面的数据（队列研究），或者在解释聚合数据结果时保持谨慎，不要轻易推导到个体。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="s91">🚀 模块五：项目实战与案例研究 (Capstone Project &amp; Case Studies)</h2>
+<h3 id="s92">5.0 模块导读：从“代码”到“科学”</h3>
+<p>在环境健康数据科学中，写出能跑的代码只是第一步。一个成功的项目（Capstone Project）必须能够讲述一个<strong>基于证据的科学故事</strong>。</p>
+<p>本模块的核心目标是：</p>
+<ol>
+<li><strong>复现性 (Reproducibility)</strong>：将你的分析流程自动化，使其不仅仅是一次性的尝试，而是可复用的工具。</li>
+<li><strong>解释性 (Interpretability)</strong>：不仅仅是预测结果，而是解释“为什么”以及“在哪里”环境因素影响了健康。</li>
+<li><strong>落地性 (Actionability)</strong>：为政策制定者提供可操作的建议（例如：在哪里种树降温效果最好？）。</li>
+</ol>
+<hr>
+<h3 id="s93">5.1 项目开发标准流程 (The Workflow)</h3>
+<p>教授在最后一课反复强调了<strong>“分析就绪数据 (Analysis Ready Data, ARD)”</strong>的概念。一个成熟的项目应该遵循以下流水线：</p>
+<h4 id="s94">阶段一：问题定义与数据侦察</h4>
+<ul>
+<li><strong>原则</strong>：不要先定题目再找数据（容易死胡同），要<strong>“数据驱动 (Data-driven)”</strong>。先看手头有什么高质量数据，再构思能回答什么问题。</li>
+<li><strong>关键检查点</strong>：<ul>
+<li><strong>时空匹配</strong>：环境数据（如卫星遥感）和健康数据（如医院记录）在时间和空间粒度上能否对齐？</li>
+<li><strong>基线设定</strong>：是否存在一个“无暴露”或“低风险”的对照组/对照区域？</li>
+</ul>
+</li>
+</ul>
+<h4 id="s95">阶段二：构建“分析就绪数据” (ARD)</h4>
+<p>这是项目中最耗时（占 70%）但最重要的工程环节。</p>
+<ul>
+<li><strong>目标</strong>：生成一个清洗干净的、结构化的主数据集（Master Table），后续所有模型都只读取这个文件。</li>
+<li><strong>操作</strong>：<ul>
+<li><strong>Upscaling/Downscaling</strong>：统一空间分辨率（推荐：六边形网格或行政区划）。</li>
+<li><strong>数据融合</strong>：将多源数据（CSV, Shapefile, NetCDF）通过 <code>Spatial Join</code> 或 <code>Time Series Merge</code> 整合。</li>
+</ul>
+</li>
+</ul>
+<h4 id="s96">阶段三：建模与策略选择</h4>
+<ul>
+<li><strong>分叉路口</strong>：<ul>
+<li><em>探索性分析</em>：先跑空间自相关 (Moran&#39;s I)，看数据是否扎堆。</li>
+<li><em>隐式 vs 显式</em>：如果空间效应不强，用随机森林（隐式）；如果空间异质性强，用 MGWR（显式）。</li>
+</ul>
+</li>
+</ul>
+<h4 id="s97">阶段四：自动化与封装</h4>
+<ul>
+<li><strong>要求</strong>：不要把所有代码写在一个巨大的 Jupyter Notebook 里。</li>
+<li><strong>实践</strong>：使用 Python 脚本 (<code>.py</code>) 封装功能模块（如 <code>data_loader.py</code>, <code>model_trainer.py</code>），通过 <code>main.py</code> 统一调用。</li>
+</ul>
+<hr>
+<h3 id="s98">5.2 深度案例解析：课堂讨论复盘</h3>
+<p>Lecture 09 中深入讨论了两个极具代表性的研究方向，涵盖了从数据获取到模型选择的全过程。</p>
+<h4 id="s99">🌿 案例 A：城市绿地与地表温度 (Urban Green &amp; LST)</h4>
+<ul>
+<li><strong>研究问题</strong>：在米兰市，增加城市绿地（树木）能多大程度上降低地表温度？这种降温效应在城市的哪里最明显？</li>
+<li><strong>数据源</strong>：<ul>
+<li><em>自变量 (Exposure)</em>：土地利用数据 (DUSAF)、市政树木普查数据（点数据）。</li>
+<li><em>因变量 (Outcome)</em>：Landsat 8 卫星反演的地表温度 (LST, 30m分辨率)。</li>
+<li><em>协变量 (Confounders)</em>：建筑物密度、街道宽度、人口密度。</li>
+</ul>
+</li>
+<li><strong>技术难点</strong>：<ul>
+<li><strong>混杂效应</strong>：富人区通常绿化好且建筑密度低，低温可能是因为建筑少，而不是树多。必须控制建筑密度。</li>
+</ul>
+</li>
+<li><strong>分析策略 (3S-GeoXAI)</strong>：<ol>
+<li><strong>特征选择</strong>：剔除共线性变量。</li>
+<li><strong>空间增强 (Spatial Enhancement)</strong>：使用 MGWR 识别出变量作用的空间尺度（带宽），对数据进行重投影，增强局部特征。</li>
+<li><strong>可解释模型</strong>：训练一个<strong>故意过拟合 (Overfitted)</strong> 的随机森林模型。<ul>
+<li><em>为什么过拟合？</em> 因为我们不想预测新城市，只想精准解释<strong>当前这个城市</strong>内部的规律。</li>
+</ul>
+</li>
+<li><strong>SHAP 分析</strong>：计算每一块绿地对降温的边际贡献。</li>
+</ol>
+</li>
+<li><strong>政策价值</strong>：输出一张地图，标出“在哪个街区种树性价比最高”。</li>
+</ul>
+<h4 id="s100">🚗 案例 B：人类移动性与空气污染暴露 (Mobility &amp; Exposure)</h4>
+<ul>
+<li><strong>研究问题</strong>：如果只按“居住地”计算暴露，是否低估了人们在通勤（尤其是在高污染路段）中的吸入量？</li>
+<li><strong>数据源</strong>：<ul>
+<li><em>移动性</em>：手机信令数据（OD 矩阵，基站级粒度）。</li>
+<li><em>污染</em>：CAMS 卫星数据（背景浓度）+ 交通监测站（路边浓度）。</li>
+</ul>
+</li>
+<li><strong>关键洞察</strong>：<ul>
+<li><strong>静态 vs 动态</strong>：传统的静态人口数据假设人不动。引入移动性数据后，可以计算<strong>动态人口加权暴露 (Dynamic Population-Weighted Exposure)</strong>。</li>
+<li><strong>特殊场景</strong>：山区峡谷或湖边道路。虽然区域背景污染低（卫星看着绿），但由于地形封闭且只有一条路，交通拥堵会导致局部的极高浓度（热点）。</li>
+</ul>
+</li>
+<li><strong>模型选择</strong>：<ul>
+<li>可能需要结合 <strong>插值模型 (Interpolation)</strong> 和 <strong>移动性权重</strong>。如果数据量够大，可以尝试构建时空回归模型。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="s101">5.3 综合实战代码模板：端到端空间分析流水线</h3>
+<p>这是为你准备的一套 Python 代码骨架，可以直接用于课程项目的起步。它整合了 GeoPandas, Sklearn 和 SHAP。</p>
+<pre><code class="language-python"><span class="hk">import</span> geopandas <span class="hk">as</span> gpd
+<span class="hk">import</span> pandas <span class="hk">as</span> pd
+<span class="hk">import</span> numpy <span class="hk">as</span> np
+<span class="hk">from</span> sklearn.ensemble <span class="hk">import</span> RandomForestRegressor
+<span class="hk">from</span> sklearn.model_selection <span class="hk">import</span> train_test_split
+<span class="hk">from</span> sklearn.metrics <span class="hk">import</span> r2_score
+<span class="hk">import</span> shap
+<span class="hk">import</span> matplotlib.pyplot <span class="hk">as</span> plt
+
+<span class="hc"># ==========================================</span>
+<span class="hc"># 1. 封装数据加载与预处理模块</span>
+<span class="hc"># ==========================================</span>
+<span class="hk">class</span> GeoHealthAnalysis:
+    <span class="hk">def</span> __init__(self, shapefile_path, target_col, feature_cols):
+        self.gdf = gpd.read_file(shapefile_path)
+        self.target = target_col
+        self.features = feature_cols
+        self.model = <span class="hk">None</span>
+        
+        print(f<span class="hs">&quot;载入数据: {len(self.gdf)} 个区域单元&quot;</span>)
+    
+    <span class="hk">def</span> preprocess(self):
+        <span class="hs">&quot;&quot;&quot;
+        数据清洗与空间特征工程
+        &quot;&quot;&quot;</span>
+        <span class="hc"># 1. 处理缺失值</span>
+        self.gdf = self.gdf.dropna(subset=[self.target] + self.features)
+        
+        <span class="hc"># 2. 提取空间特征 (例如: 质心坐标)</span>
+        <span class="hc"># 这让模型变成 &#39;Partially Explicit&#39; (部分显式空间模型)</span>
+        self.gdf[<span class="hs">&#39;centroid_x&#39;</span>] = self.gdf.geometry.centroid.x
+        self.gdf[<span class="hs">&#39;centroid_y&#39;</span>] = self.gdf.geometry.centroid.y
+        self.features.extend([<span class="hs">&#39;centroid_x&#39;</span>, <span class="hs">&#39;centroid_y&#39;</span>])
+        
+        print(<span class="hs">&quot;预处理完成。&quot;</span>)
+
+    <span class="hk">def</span> train_model(self):
+        <span class="hs">&quot;&quot;&quot;
+        训练随机森林模型
+        &quot;&quot;&quot;</span>
+        X = self.gdf[self.features]
+        y = self.gdf[self.target]
+        
+        <span class="hc"># 划分训练/测试集</span>
+        X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+        
+        <span class="hc"># 初始化并训练</span>
+        self.model = RandomForestRegressor(n_estimators=100, random_state=42)
+        self.model.fit(X_train, y_train)
+        
+        <span class="hc"># 评估</span>
+        score = self.model.score(X_test, y_test)
+        print(f<span class="hs">&quot;模型 R2 Score: {score:.3f}&quot;</span>)
+        
+        <span class="hk">return</span> X_train, X_test <span class="hc"># 返回用于后续解释</span>
+
+    <span class="hk">def</span> explain_model(self, X_sample):
+        <span class="hs">&quot;&quot;&quot;
+        使用 SHAP 进行可解释性分析
+        &quot;&quot;&quot;</span>
+        print(<span class="hs">&quot;正在计算 SHAP 值...&quot;</span>)
+        explainer = shap.TreeExplainer(self.model)
+        shap_values = explainer.shap_values(X_sample)
+        
+        <span class="hc"># 绘制摘要图</span>
+        plt.figure()
+        shap.summary_plot(shap_values, X_sample, show=<span class="hk">False</span>)
+        plt.title(f<span class="hs">&quot;SHAP Summary for {self.target}&quot;</span>)
+        plt.show()
+
+<span class="hc"># ==========================================</span>
+<span class="hc"># 2. 主程序 (Main Execution)</span>
+<span class="hc"># ==========================================</span>
+<span class="hk">if</span> __name__ == <span class="hs">&quot;__main__&quot;</span>:
+    <span class="hc"># 假设我们有一个包含米兰分区的 Shapefile</span>
+    <span class="hc"># 包含列: &#39;LST_Summer&#39; (地表温度), &#39;NDVI&#39; (植被), &#39;Building_Density&#39; (建筑密度)</span>
+    
+    <span class="hc"># 1. 初始化</span>
+    project = GeoHealthAnalysis(
+        shapefile_path=<span class="hs">&quot;data/milan_districts.shp&quot;</span>, 
+        target_col=<span class="hs">&quot;LST_Summer&quot;</span>,
+        feature_cols=[<span class="hs">&quot;NDVI&quot;</span>, <span class="hs">&quot;Building_Density&quot;</span>, <span class="hs">&quot;Population&quot;</span>]
+    )
+    
+    <span class="hc"># 2. 预处理</span>
+    project.preprocess()
+    
+    <span class="hc"># 3. 训练</span>
+    X_train, X_test = project.train_model()
+    
+    <span class="hc"># 4. 解释 (XAI)</span>
+    <span class="hc"># 查看哪些因素最影响温度（通常 NDVI 会显示负贡献，建筑密度显示正贡献）</span>
+    project.explain_model(X_test)
+</code></pre>
+<hr>
+<h3 id="s102">📊 跨学科术语对照表 (Module 5: Project &amp; Policy)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th align="left">术语 (English)</th>
+<th align="left">数据科学 / 工程</th>
+<th align="left">政策 / 公共管理</th>
+<th align="left">环境健康研究</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Actionable Factor</strong></td>
+<td align="left">可控特征 (Controllable Feature)</td>
+<td align="left">政策抓手 / 干预点</td>
+<td align="left">可干预的风险因子</td>
+</tr>
+<tr>
+<td align="left"><strong>Baseline</strong></td>
+<td align="left">训练集均值 / 零模型</td>
+<td align="left">现状 (Business as Usual)</td>
+<td align="left">参考水平 (Reference Level)</td>
+</tr>
+<tr>
+<td align="left"><strong>Trade-off</strong></td>
+<td align="left">偏差-方差权衡 / 精度-召回权衡</td>
+<td align="left">成本-效益分析</td>
+<td align="left">敏感性-特异性权衡</td>
+</tr>
+<tr>
+<td align="left"><strong>Drifting</strong></td>
+<td align="left">数据漂移 (Data Drift)</td>
+<td align="left">趋势变化</td>
+<td align="left">长期趋势 (如气候变化)</td>
+</tr>
+<tr>
+<td align="left"><strong>Gold Standard</strong></td>
+<td align="left">SOTA (State-of-the-Art) 模型</td>
+<td align="left">最佳实践</td>
+<td align="left">公认的验证方法 (如 DLNM)</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3 id="s103">⚠️ 常见问题与解决方案 (FAQ) - 项目实战篇</h3>
+<ul>
+<li><p><strong>Q1: 我找不到完美的健康数据，项目还能做吗？</strong></p>
+<ul>
+<li><strong>A</strong>: 能。教授明确表示，<strong>方法论的严谨性 &gt; 数据的完美性</strong>。如果拿不到具体的病例数据，可以使用<strong>代理变量 (Proxy)</strong>，例如用“救护车出动次数”代表“急诊需求”，或者专注于环境暴露端的精细化建模（如案例A）。重点是展示你构建分析框架（ETL -&gt; Model -&gt; XAI）的能力。</li>
+</ul>
+</li>
+<li><p><strong>Q2: 结果是阴性（环境因素对健康没有显著影响），怎么办？</strong></p>
+<ul>
+<li><strong>A</strong>: <strong>不要篡改数据凑显著性 (P-hacking)</strong>。阴性结果也是科学发现（说明该因素在当前条件下风险不高，或者被其他因素掩盖了）。在报告中重点讨论<strong>“为什么没发现显著性”</strong>（是样本量不够？是混杂因素太强？还是确实没关系？），这种批判性思考在评分中价值很高。</li>
+</ul>
+</li>
+<li><p><strong>Q3: 如何让我的项目在展示中脱颖而出？</strong></p>
+<ul>
+<li><strong>A</strong>: <strong>可视化</strong>。不要只放表格。<ul>
+<li>放一张漂亮的<strong>研究区域地图</strong>。</li>
+<li>放<strong>SHAP 蜂群图</strong>解释模型。</li>
+<li>如果做空间分析，放<strong>LISA 聚类图</strong>（哪里是热点）。</li>
+<li>最重要的是，用<strong>“故事线”</strong>串联：问题 -&gt; 数据 -&gt; 挑战 -&gt; 解决方案 -&gt; 发现 -&gt; 建议。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div><aside class="end"><div><h2>作者</h2><p>郭家乐，跨学科研究者，在米兰理工大学研究 GeoAI 与环境健康。 <a href="../../about/">关于我</a></p></div><div><h2>相关</h2><ul><li><a href="../../papers/#thesis">硕士论文：米兰 NO<sub>2</sub> 居住暴露</a></li><li><a href="../../writing/gds-manual/common-analyses/">手册第 8 章：三类常做的分析</a></li><li><a href="../../writing/">全部笔记</a></li></ul></div></aside></article></main>
+<footer class="foot"><div class="wrap"><span>© 2026 郭家乐 Jiale Guo</span><a href="mailto:jiale.guo@mail.polimi.it">jiale.guo@mail.polimi.it</a><a href="../../credits/">图片与数据来源</a></div></footer><script defer src="../../theme.js?v=33ff0c05"></script><script type="module" src="../../site.js?v=33ff0c05"></script></body></html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><script>try{var t=localStorage.theme}catch(e){}document.documentElement.dataset.theme=t==='dark'||!t&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'</script><style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><title>代码、环境与复现，地理空间数据科学自我修炼手册，郭家乐 Jiale Guo</title><meta name="description" content="地理空间数据科学自我修炼手册第 10 章：目标是换一个人、换一台电脑、过一年，还能跑出同样的数。"><link rel="canonical" href="https://guojialegeographer.github.io/writing/gds-manual/code/"><meta property="og:type" content="website"><meta property="og:title" content="代码、环境与复现，地理空间数据科学自我修炼手册，郭家乐 Jiale Guo"><meta property="og:description" content="地理空间数据科学自我修炼手册第 10 章：目标是换一个人、换一台电脑、过一年，还能跑出同样的数。"><meta property="og:url" content="https://guojialegeographer.github.io/writing/gds-manual/code/"><meta property="og:image" content="https://guojialegeographer.github.io/img/share-zh.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#FAFBFD"><link rel="icon" href="../../../favicon.svg"><link rel="alternate" type="application/rss+xml" title="成长笔记" href="../../../rss.xml"><link rel="stylesheet" href="../../../site.css?v=33ff0c05"></head>
+<body class="reading"><a class="skip" href="#main">跳到正文</a><header class="bar"><div class="wrap"><a class="brand" href="../../../"><b>郭家乐</b><span>Jiale Guo</span></a><nav aria-label="主导航"><a href="../../../">首页</a><a href="../../../about/">关于我</a><a href="../../../papers/">论文</a><a href="../../../projects/">项目</a><a href="../../../writing/" aria-current="true">成长笔记<i></i></a><a href="../../../activities/">活动</a></nav><button class="dn" type="button" hidden><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></svg><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/><path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.73 1.73 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.73 1.73 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.73 1.73 0 0 0 1.097-1.097zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z"/></svg></button><a class="lang" href="../../../en/writing/" lang="en" hreflang="en">English</a></div></header>
+<main id="main"><article class="wrap read doc"><header><p class="only" lang="en" hidden>This handbook is in Chinese. <a href="../../../en/writing/">Back to the English site</a></p><p class="crumb"><a href="../../../writing/">成长笔记</a> / <a href="../../../writing/gds-manual/">地理空间数据科学自我修炼手册</a></p><h1><small>第 10 章</small>代码、环境与复现</h1><p class="meta">目标是换一个人、换一台电脑、过一年，还能跑出同样的数。</p></header><details class="toc bk" id="toc" open><summary>手册目录</summary><form class="sr" role="search" data-base="../../../writing/gds-manual/" hidden><input type="search" aria-label="搜手册" placeholder="搜手册" autocomplete="off" enterkeyhint="search"><p class="srs" role="status"></p><ol class="srl"></ol></form><ol><li><a href="../../../writing/gds-manual/"><i></i>前言和目录</a></li><li><a href="../../../writing/gds-manual/working-together/"><i>1</i>我做什么，怎么一起做事</a></li><li><a href="../../../writing/gds-manual/rules/"><i>2</i>规矩</a></li><li><a href="../../../writing/gds-manual/first-tasks/"><i>3</i>入门任务</a></li><li><a href="../../../writing/gds-manual/questions/"><i>4</i>从想法到能检验的问题</a></li><li><a href="../../../writing/gds-manual/literature/"><i>5</i>读文献</a></li><li><a href="../../../writing/gds-manual/data/"><i>6</i>数据</a></li><li><a href="../../../writing/gds-manual/spatial-basics/"><i>7</i>空间分析基本功</a></li><li><a href="../../../writing/gds-manual/common-analyses/"><i>8</i>三类常做的分析</a></li><li><a href="../../../writing/gds-manual/checks/"><i>9</i>检验、不确定性与敏感性</a></li><li class="on"><a href="../../../writing/gds-manual/code/" aria-current="page"><i>10</i>代码、环境与复现</a><ol><li><a href="#s10-1"><i>10.1</i>一个项目一个环境</a></li><li><a href="#s10-2"><i>10.2</i>每一步一个文件</a></li><li><a href="#s10-3"><i>10.3</i>数字放进配置文件</a></li><li><a href="#s10-4"><i>10.4</i>随机种子</a></li><li><a href="#s10-5"><i>10.5</i>写几条测试</a></li><li><a href="#s10-6"><i>10.6</i>Git</a></li><li><a href="#s10-7"><i>10.7</i>README 写什么</a></li><li><a href="#s10-8"><i>10.8</i>跑大任务之前</a></li><li><a href="#s10-9"><i>10.9</i>做过的都记下来</a></li><li><a href="#s10-10"><i>10.10</i>公开发布</a></li><li><a href="#s10-11"><i>10.11</i>数据不能公开时</a></li><li><a href="#code-1">交代码之前</a></li></ol></li><li><a href="../../../writing/gds-manual/ai/"><i>11</i>和 AI 一起工作</a></li><li><a href="../../../writing/gds-manual/figures/"><i>12</i>图与地图</a></li><li><a href="../../../writing/gds-manual/papers/"><i>13</i>写作与投稿</a></li><li><a href="../../../writing/gds-manual/communication/"><i>14</i>沟通与交付</a></li><li><a href="../../../writing/gds-manual/example/"><i>15</i>从头到尾做一遍</a></li><li><a href="../../../writing/gds-manual/path/"><i>16</i>能力清单与时间安排</a></li><li><a href="../../../writing/gds-manual/resources/"><i>17</i>工具与资源</a></li><li><a href="../../../writing/gds-manual/checklists/"><i>A</i>清单合集</a></li><li><a href="../../../writing/gds-manual/templates/"><i>B</i>模板</a></li><li><a href="../../../writing/gds-manual/changelog/"><i>C</i>修改记录与致谢</a></li><li><a href="../../../writing/gds-manual/all/"><i></i>整本放在一页</a></li></ol></details><a class="totoc" href="#toc">目录</a><div class="md"><h2 id="s10-1">10.1 一个项目一个环境</h2>
+<p>每个项目建一个自己的 conda 环境，名字和项目一致。不用 base，也不往 base 里装东西。几个项目共用一个环境，装新包的时候会顺带升级别人的依赖，原来能跑的就跑不了了。</p>
+<div class="cp"><button type="button" data-copy="已复制">复制</button><pre><code class="language-bash">conda create -n 项目名 python=3.11 -y
+conda activate 项目名
+</code></pre></div>
+<p>环境写进 <code>environment.yml</code>，版本号写死，和代码一起提交。这是 NO<sub>2</sub> 仓库里的开头几行：</p>
+<div class="cp"><button type="button" data-copy="已复制">复制</button><pre><code class="language-yaml">name: no2-milan
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11.15
+  - numpy=2.4.3
+  - pandas=3.0.2
+  - geopandas=1.1.3
+</code></pre></div>
+<p>别人用一条命令就能装出来：<code>conda env create -f environment.yml</code>。</p>
+<p>这份文件只写了直接用到的包。想把它们各自依赖的包也锁住，加一个 <code>conda-lock</code>。</p>
+<p>也可以用 <a href="https://docs.astral.sh/uv/">uv</a>，它把每个包的版本都锁在 <code>uv.lock</code> 里，PyRestore 就是这样做的：<code>uv sync</code> 装环境，<code>uv run pytest</code> 跑测试。选一种，不要混用。</p>
+<h2 id="s10-2">10.2 每一步一个文件</h2>
+<p>notebook 或脚本按顺序编号：<code>01_清理数据</code>、<code>02_计算变量</code>、<code>03_建模</code>。每个文件开头写一句话：读什么，做什么，写出什么。</p>
+<p>一个文件里跑不完的，把中间结果存下来，不要靠内存里的变量传给下一步。notebook 交出去之前，重启一次，从头到尾跑一遍。</p>
+<h2 id="s10-3">10.3 数字放进配置文件</h2>
+<p>坐标系、年份、阈值、半径、随机种子都放进 <code>config.yml</code>，代码里只读它。改一个数，只改一个地方，写论文时也从这里抄。NO<sub>2</sub> 仓库里是这样写的：</p>
+<div class="cp"><button type="button" data-copy="已复制">复制</button><pre><code class="language-yaml">crs: <span class="hs">&quot;EPSG:32632&quot;</span>                       <span class="hc"># WGS 84 / UTM zone 32N, meters</span>
+years: [2022, 2023, 2024, 2025]
+random_state: 42
+observations:
+  missing_sentinel: -9999
+  min_completeness: 0.75                <span class="hc"># valid hours / hours in the month</span>
+</code></pre></div>
+<h2 id="s10-4">10.4 随机种子</h2>
+<p>有随机的地方都固定种子，写进配置。只跑一个种子不够，先换十个，看结果晃动多少。晃动大，就多换一些，报告平均值和范围，不要挑最好的那一次。</p>
+<h2 id="s10-5">10.5 写几条测试</h2>
+<p>不用追求多，先写手算过的那几个。geoexposure 里的一条，稍微改短了：</p>
+<div class="cp"><button type="button" data-copy="已复制">复制</button><pre><code class="language-python"><span class="hk">import</span> geopandas <span class="hk">as</span> gpd
+<span class="hk">from</span> shapely.geometry <span class="hk">import</span> box
+<span class="hk">from</span> geoexposure.exposure <span class="hk">import</span> population_weighted_exposure
+
+<span class="hk">def</span> test_weighted_mean_by_hand():
+    g = gpd.GeoDataFrame({<span class="hs">&quot;idw_value&quot;</span>: [15.0, 35.0], <span class="hs">&quot;population&quot;</span>: [100, 300]},
+                         geometry=[box(0, 0, 500, 500), box(500, 0, 1000, 500)],
+                         crs=<span class="hs">&quot;EPSG:32632&quot;</span>)
+    <span class="hc"># (15×100 + 35×300) / 400 = 30</span>
+    <span class="hk">assert</span> abs(population_weighted_exposure(g, <span class="hs">&quot;idw_value&quot;</span>, <span class="hs">&quot;population&quot;</span>) - 30) &lt; 1e-9
+</code></pre></div>
+<p>再加几条“错的输入必须报错”，比如坐标系是经纬度、人口是负数。报错比给一个错的数好。</p>
+<h2 id="s10-6">10.6 Git</h2>
+<ul>
+<li>一次提交做一件事，说明写清改了什么、为什么。</li>
+<li>一天至少推送一次，电脑坏了也不怕。</li>
+<li>试新想法开一个分支，试坏了不影响原来的。</li>
+<li>原始数据、大文件和 <code>.env</code> 写进 <code>.gitignore</code>。</li>
+<li>投稿时打一个标签，比如 <code>v1.0-submission</code>，以后能回到那一版。</li>
+</ul>
+<h2 id="s10-7">10.7 README 写什么</h2>
+<p>别人先看它，半年后的自己也先看它。<a href="../../../writing/gds-manual/templates/#templates-9">模板</a>里有八项：回答什么问题，怎么装，怎么跑，跑多久、占多少内存，结果在哪，数据从哪来、什么许可，已知的问题，怎么引用。</p>
+<p>时间和内存写实测的数，并写明是什么电脑。比如 NO<sub>2</sub> 仓库写的是：从处理好的数据开始，约 4 分钟，最多 6 GB 内存，Apple M2 Ultra 上测的。</p>
+<h2 id="s10-8">10.8 跑大任务之前</h2>
+<p>先用百分之一的数据跑一次，再用百分之五跑一次，记下时间和最多用了多少内存。有的步骤涨得比数据快，两次一比就看得出来，再估全部要多少。</p>
+<div class="cp"><button type="button" data-copy="已复制">复制</button><pre><code class="language-bash">/usr/bin/time -l python 02_features.py    <span class="hc"># Mac，看 maximum resident set size</span>
+/usr/bin/time -v python 02_features.py    <span class="hc"># Linux，看 Maximum resident set size</span>
+</code></pre></div>
+<ul>
+<li>开几个进程，按内存算，不按核数算：拿可用内存的四分之三，除以一个进程的峰值。</li>
+<li>中间结果分批写到硬盘，断了可以接着跑。</li>
+<li>时间长的任务写日志，开头记下参数和代码版本。</li>
+<li>内存一直在涨就停掉自己的任务，先查原因。</li>
+</ul>
+<h2 id="s10-9">10.9 做过的都记下来</h2>
+<p>每次跑完，在<a href="../../../writing/gds-manual/templates/#templates-5">实验记录</a>里加一行：日期、改了什么、为什么、结果、下一步。没跑通的也记，写清楚卡在哪。几个月后想重试同一条路，先查这张表。</p>
+<h2 id="s10-10">10.10 公开发布</h2>
+<ol>
+<li><code>LICENSE</code>：代码用什么许可，去 <a href="https://choosealicense.com/">choosealicense.com</a> 选；</li>
+<li><code>CITATION.cff</code>：别人怎么引用；</li>
+<li><code>data/README.md</code>：每个文件的来源和许可；</li>
+<li>最后找一个空文件夹，从 <code>git clone</code> 开始，照着 README 一步一步做一遍，少写的步骤这时候都会露出来；</li>
+<li>要长期保存、要有 DOI 的，存一份到 <a href="https://zenodo.org/">Zenodo</a>。</li>
+</ol>
+<h2 id="s10-11">10.11 数据不能公开时</h2>
+<p>代码照样公开，再配上三样，别人就能查你的做法：</p>
+<ul>
+<li>一小份自己编的数据，格式和真的一样，写明是编的，能让代码从头跑到尾；</li>
+<li>去掉受限内容以后的中间表。PyRestore 里深圳那部分就是这样，只有算出来的指标，没有照片；</li>
+<li>真数据向谁申请，用的是哪天的版本。</li>
+</ul>
+<p>会更新的公开数据也要记下日期，最好存一份当时的，比如 OpenStreetMap。</p>
+<p>这一章的做法大多能在 Wilson 等（2017）和 Sandve 等（2013）里找到，两篇都好读，适合开始写代码前看。</p>
+<h2 id="code-1">交代码之前</h2>
+<ul class="tks">
+<li class="tk"><label><input type="checkbox" data-k="77a11d5815"><span>环境文件里版本写死了，没有用 base</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="d086033afd"><span>所有参数在配置文件里，代码里没有写死的路径</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="2db67a6c7b"><span>种子固定，换过几个种子</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="7c66c323b1"><span>手算的例子写成了测试，全部通过</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="86ade30845"><span>仓库里没有密钥、受限数据和个人信息</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="128d0aaf39"><span>README 写了实测的时间和内存</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="81d173aa4f"><span>在空文件夹里从头跑通过一遍</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="1855953216"><span>有 LICENSE、CITATION.cff 和数据说明</span></label></li>
+</ul>
+</div><nav class="pn" aria-label="前后章"><a rel="prev" href="../../../writing/gds-manual/checks/"><small>上一篇，第 9 章</small>检验、不确定性与敏感性</a><a class="up" href="../../../writing/gds-manual/">回到目录</a><a rel="next" href="../../../writing/gds-manual/ai/"><small>下一篇，第 11 章</small>和 AI 一起工作</a></nav></article></main>
+<footer class="foot"><div class="wrap"><span>© 2026 郭家乐 Jiale Guo</span><a href="mailto:jiale.guo@mail.polimi.it">jiale.guo@mail.polimi.it</a><a href="../../../credits/">图片与数据来源</a></div></footer><script defer src="../../../theme.js?v=33ff0c05"></script><script type="module" src="../../../site.js?v=33ff0c05"></script></body></html>

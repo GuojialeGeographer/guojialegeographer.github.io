@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><script>try{var t=localStorage.theme}catch(e){}document.documentElement.dataset.theme=t==='dark'||!t&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'</script><style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><title>模板，地理空间数据科学自我修炼手册，郭家乐 Jiale Guo</title><meta name="description" content="地理空间数据科学自我修炼手册附录 B：十份可以直接复制的模板，用不上的行删掉。"><link rel="canonical" href="https://guojialegeographer.github.io/writing/gds-manual/templates/"><meta property="og:type" content="website"><meta property="og:title" content="模板，地理空间数据科学自我修炼手册，郭家乐 Jiale Guo"><meta property="og:description" content="地理空间数据科学自我修炼手册附录 B：十份可以直接复制的模板，用不上的行删掉。"><meta property="og:url" content="https://guojialegeographer.github.io/writing/gds-manual/templates/"><meta property="og:image" content="https://guojialegeographer.github.io/img/share-zh.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#FAFBFD"><link rel="icon" href="../../../favicon.svg"><link rel="alternate" type="application/rss+xml" title="成长笔记" href="../../../rss.xml"><link rel="stylesheet" href="../../../site.css?v=33ff0c05"></head>
+<body class="reading"><a class="skip" href="#main">跳到正文</a><header class="bar"><div class="wrap"><a class="brand" href="../../../"><b>郭家乐</b><span>Jiale Guo</span></a><nav aria-label="主导航"><a href="../../../">首页</a><a href="../../../about/">关于我</a><a href="../../../papers/">论文</a><a href="../../../projects/">项目</a><a href="../../../writing/" aria-current="true">成长笔记<i></i></a><a href="../../../activities/">活动</a></nav><button class="dn" type="button" hidden><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></svg><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/><path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.73 1.73 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.73 1.73 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.73 1.73 0 0 0 1.097-1.097zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z"/></svg></button><a class="lang" href="../../../en/writing/" lang="en" hreflang="en">English</a></div></header>
+<main id="main"><article class="wrap read doc"><header><p class="only" lang="en" hidden>This handbook is in Chinese. <a href="../../../en/writing/">Back to the English site</a></p><p class="crumb"><a href="../../../writing/">成长笔记</a> / <a href="../../../writing/gds-manual/">地理空间数据科学自我修炼手册</a></p><h1><small>附录 B</small>模板</h1><p class="meta">十份可以直接复制的模板，用不上的行删掉。</p></header><details class="toc bk" id="toc" open><summary>手册目录</summary><form class="sr" role="search" data-base="../../../writing/gds-manual/" hidden><input type="search" aria-label="搜手册" placeholder="搜手册" autocomplete="off" enterkeyhint="search"><p class="srs" role="status"></p><ol class="srl"></ol></form><ol><li><a href="../../../writing/gds-manual/"><i></i>前言和目录</a></li><li><a href="../../../writing/gds-manual/working-together/"><i>1</i>我做什么，怎么一起做事</a></li><li><a href="../../../writing/gds-manual/rules/"><i>2</i>规矩</a></li><li><a href="../../../writing/gds-manual/first-tasks/"><i>3</i>入门任务</a></li><li><a href="../../../writing/gds-manual/questions/"><i>4</i>从想法到能检验的问题</a></li><li><a href="../../../writing/gds-manual/literature/"><i>5</i>读文献</a></li><li><a href="../../../writing/gds-manual/data/"><i>6</i>数据</a></li><li><a href="../../../writing/gds-manual/spatial-basics/"><i>7</i>空间分析基本功</a></li><li><a href="../../../writing/gds-manual/common-analyses/"><i>8</i>三类常做的分析</a></li><li><a href="../../../writing/gds-manual/checks/"><i>9</i>检验、不确定性与敏感性</a></li><li><a href="../../../writing/gds-manual/code/"><i>10</i>代码、环境与复现</a></li><li><a href="../../../writing/gds-manual/ai/"><i>11</i>和 AI 一起工作</a></li><li><a href="../../../writing/gds-manual/figures/"><i>12</i>图与地图</a></li><li><a href="../../../writing/gds-manual/papers/"><i>13</i>写作与投稿</a></li><li><a href="../../../writing/gds-manual/communication/"><i>14</i>沟通与交付</a></li><li><a href="../../../writing/gds-manual/example/"><i>15</i>从头到尾做一遍</a></li><li><a href="../../../writing/gds-manual/path/"><i>16</i>能力清单与时间安排</a></li><li><a href="../../../writing/gds-manual/resources/"><i>17</i>工具与资源</a></li><li><a href="../../../writing/gds-manual/checklists/"><i>A</i>清单合集</a></li><li class="on"><a href="../../../writing/gds-manual/templates/" aria-current="page"><i>B</i>模板</a><ol><li><a href="#templates-1">一页说明</a></li><li><a href="#templates-2">问题卡</a></li><li><a href="#templates-3">文献卡</a></li><li><a href="#templates-4">数据说明</a></li><li><a href="#templates-5">实验记录</a></li><li><a href="#templates-6">给 AI 的任务说明</a></li><li><a href="#templates-7">周报</a></li><li><a href="#templates-8">合作约定</a></li><li><a href="#templates-9">README</a></li><li><a href="#templates-10">提问</a></li></ol></li><li><a href="../../../writing/gds-manual/changelog/"><i>C</i>修改记录与致谢</a></li><li><a href="../../../writing/gds-manual/all/"><i></i>整本放在一页</a></li></ol></details><a class="totoc" href="#toc">目录</a><div class="md"><h2 id="templates-1">一页说明</h2>
+<p>开始一件事之前写，用法见<a href="../../../writing/gds-manual/working-together/#s1-3">第 1 章</a>。</p>
+<div class="cp"><button type="button" data-copy="已复制">复制</button><pre><code class="language-text">想回答的问题（一句话）：
+答案会改变什么：
+手上的数据（来源、范围、时间、能不能给别人看）：
+想得到什么（论文 / 地图 / 工具 / 内部报告）：
+卡死的日期：
+谁来拍板：
+</code></pre></div>
+<h2 id="templates-2">问题卡</h2>
+<p>每个想法一张，用法见<a href="../../../writing/gds-manual/questions/#s4-2">第 4 章</a>。</p>
+<div class="cp"><button type="button" data-copy="已复制">复制</button><pre><code class="language-text">问题：
+为什么值得问，谁会用到：
+现在的说法（最接近的三篇文献）：
+我预计的答案：
+什么结果说明我错了：
+需要的数据（有 / 能申请 / 没有）：
+做法（照着哪一篇）：
+最可能毁掉它的一件事：
+两周内能做的最小检验：
+</code></pre></div>
+<h2 id="templates-3">文献卡</h2>
+<div class="cp"><button type="button" data-copy="已复制">复制</button><pre><code class="language-text">作者、年份、题目：
+期刊、DOI（已打开核对 是 / 否）：
+它问什么：
+地区、时间、数据：
+指标实际量的是什么：
+方法，怎么检验：
+主要结果（带数字和页码）：
+它自己说的局限：
+我看到的问题：
+我能用上的一点：
+</code></pre></div>
+<h2 id="templates-4">数据说明</h2>
+<p>放在数据旁边，文件名用 README.md。</p>
+<div class="cp"><button type="button" data-copy="已复制">复制</button><pre><code class="language-text">名称和版本：
+内容（一行代表什么，共多少行）：
+来源网址：
+下载日期，下载的人：
+范围、坐标系、分辨率：
+起止时间、间隔、时区：
+字段（名称 | 含义 | 单位 | 取值范围 | 缺失怎么表示）：
+做过的检查和结果：
+和哪个独立来源对过数，差多少：
+已知的问题：
+许可，能不能再分发，要求怎么署名：
+保密级别（公开 / 内部 / 受限 / 个人信息）：
+怎么引用：
+</code></pre></div>
+<h2 id="templates-5">实验记录</h2>
+<p>一行一次，没跑通的也记。</p>
+<div class="cp"><button type="button" data-copy="已复制">复制</button><pre><code class="language-text">日期 | 改了什么 | 为什么 | 代码版本 | 主要结果 | 和上次比 | 下一步
+</code></pre></div>
+<h2 id="templates-6">给 AI 的任务说明</h2>
+<p>用法见<a href="../../../writing/gds-manual/ai/#s11-2">第 11 章</a>。</p>
+<div class="cp"><button type="button" data-copy="已复制">复制</button><pre><code class="language-text">目标（一句话）：
+不做什么：
+输入（文件、每一列的含义和单位、有几行）：
+有歧义的词（写出公式）：
+步骤：
+输出（文件名、格式、列）：
+约束（用什么环境，能改哪些文件，不能碰哪些）：
+怎么算做对了（一个手算过的小例子）：
+做完要给我看的：运行的输出、改动的清单、没有把握的地方
+</code></pre></div>
+<h2 id="templates-7">周报</h2>
+<div class="cp"><button type="button" data-copy="已复制">复制</button><pre><code class="language-text">做完了（附文件或链接）：
+结果（一两个数）：
+卡住了：
+下周最重要的一件事：
+要你定（选项和我的建议）：
+</code></pre></div>
+<h2 id="templates-8">合作约定</h2>
+<p>一页写完，每个人确认后存档。有变化就改，并写上日期。</p>
+<div class="cp"><button type="button" data-copy="已复制">复制</button><pre><code class="language-text">这件事要回答的问题：
+参加的人，各自负责什么：
+总负责人：
+署名（顺序，按什么标准定，谁是通讯作者）：
+数据（放在哪，谁能看，能不能给在线 AI，结束后怎么处理）：
+代码（放在哪，用什么许可公开，什么时候公开）：
+交什么，什么时候交：
+多久碰头一次，用什么方式联系：
+用 AI 做什么、不做什么：
+投稿和会议（谁来定投哪里）：
+经费和费用谁出：
+需要谁同意（导师、单位）：
+能不能写进学位论文：
+意见谈不拢时找谁：
+有人中途退出或联系不上，那一部分谁接：
+什么情况下停下来或拆开，拆开后各自能用什么：
+日期和确认的人：
+</code></pre></div>
+<h2 id="templates-9">README</h2>
+<div class="cp"><button type="button" data-copy="已复制">复制</button><pre><code class="language-text"># 项目名
+
+这个项目回答什么问题（两三句）。主要结果放一张图。
+
+## 安装
+## 怎么跑
+（命令；在什么电脑上，用了多久，占多少内存）
+## 结果在哪
+## 文件夹说明
+## 数据来源和许可
+## 已知的问题
+## 怎么引用
+</code></pre></div>
+<h2 id="templates-10">提问</h2>
+<div class="cp"><button type="button" data-copy="已复制">复制</button><pre><code class="language-text">我想做什么：
+实际发生了什么（报错贴全）：
+我本来以为会怎样：
+已经试过什么：
+能重现问题的最小例子：
+环境（系统、软件版本）：
+</code></pre></div>
+</div><nav class="pn" aria-label="前后章"><a rel="prev" href="../../../writing/gds-manual/checklists/"><small>上一篇，附录 A</small>清单合集</a><a class="up" href="../../../writing/gds-manual/">回到目录</a><a rel="next" href="../../../writing/gds-manual/changelog/"><small>下一篇，附录 C</small>修改记录与致谢</a></nav></article></main>
+<footer class="foot"><div class="wrap"><span>© 2026 郭家乐 Jiale Guo</span><a href="mailto:jiale.guo@mail.polimi.it">jiale.guo@mail.polimi.it</a><a href="../../../credits/">图片与数据来源</a></div></footer><script defer src="../../../theme.js?v=33ff0c05"></script><script type="module" src="../../../site.js?v=33ff0c05"></script></body></html>

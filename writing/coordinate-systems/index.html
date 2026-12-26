@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><script>try{var t=localStorage.theme}catch(e){}document.documentElement.dataset.theme=t==='dark'||!t&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'</script><style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><title>全球坐标系统演进：驱动因素与国家案例，郭家乐 Jiale Guo</title><meta name="description" content="全球坐标系统演进：驱动因素与国家案例。郭家乐的讲稿。"><link rel="canonical" href="https://guojialegeographer.github.io/writing/coordinate-systems/"><meta property="og:type" content="website"><meta property="og:title" content="全球坐标系统演进：驱动因素与国家案例，郭家乐 Jiale Guo"><meta property="og:description" content="全球坐标系统演进：驱动因素与国家案例。郭家乐的讲稿。"><meta property="og:url" content="https://guojialegeographer.github.io/writing/coordinate-systems/"><meta property="og:image" content="https://guojialegeographer.github.io/img/share-zh.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#FAFBFD"><link rel="icon" href="../../favicon.svg"><link rel="alternate" type="application/rss+xml" title="成长笔记" href="../../rss.xml"><link rel="alternate" hreflang="zh-CN" href="https://guojialegeographer.github.io/writing/coordinate-systems/"><link rel="alternate" hreflang="en" href="https://guojialegeographer.github.io/en/writing/coordinate-systems/"><link rel="stylesheet" href="../../site.css?v=33ff0c05"></head>
+<body class="reading"><a class="skip" href="#main">跳到正文</a><header class="bar"><div class="wrap"><a class="brand" href="../../"><b>郭家乐</b><span>Jiale Guo</span></a><nav aria-label="主导航"><a href="../../">首页</a><a href="../../about/">关于我</a><a href="../../papers/">论文</a><a href="../../projects/">项目</a><a href="../../writing/" aria-current="true">成长笔记<i></i></a><a href="../../activities/">活动</a></nav><button class="dn" type="button" hidden><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></svg><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/><path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.73 1.73 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.73 1.73 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.73 1.73 0 0 0 1.097-1.097zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z"/></svg></button><a class="lang" href="../../en/writing/coordinate-systems/" lang="en" hreflang="en">English</a></div></header>
+<main id="main"><article class="wrap read doc"><header><p class="crumb"><a href="../../writing/">成长笔记</a></p><h1>全球坐标系统演进：驱动因素与国家案例</h1><p class="meta">2025.05.29，GIS 课程报告的提纲与思维导图，中国、美国、欧洲、日本四个案例。<a href="https://guojialegeographer.github.io/presentations/Courses/20250529-GIS-Pre/PPT_Screenshots_EN/jiale.guo.pdf">英文幻灯片 PDF</a></p></header><details class="toc" id="toc" open><summary>目录</summary><ol><li class="d0"><a href="#s1">引言 —— 坐标之矢，定向未来</a></li><li class="d0"><a href="#s2">纵横经纬 —— 坐标系演进的驱动罗盘</a></li><li class="d0"><a href="#s3">案例剖析（一）—— 巨龙腾飞与星条旗的印记</a></li><li class="d1"><a href="#s4">案例一：中国 —— 从追随到引领的坐标之路</a></li><li class="d1"><a href="#s5">案例二：美国 —— 实用主义与科技前沿的坐标探索</a></li><li class="d0"><a href="#s6">案例剖析（二）—— 欧盟的协同与岛国的坚韧</a></li><li class="d1"><a href="#s7">案例三：欧洲（欧盟） —— 一体化浪潮下的标准统一</a></li><li class="d1"><a href="#s8">案例四：日本 —— 地震带上的坐标守护与革新</a></li><li class="d0"><a href="#s9">总结与展望 —— 定位未来，经纬世界</a></li><li class="d0"><a href="#s10">四个案例对照</a></li></ol></details><a class="totoc" href="#toc">目录</a><div class="md"><h2 id="s1">引言 —— 坐标之矢，定向未来 (Introduction: The Arrow of Coordinates, Directing the Future)</h2>
+<ul>
+<li><strong>核心内容：</strong><ol>
+<li><strong>什么是坐标系？为什么重要？</strong> (What are coordinate systems? Why are they important?)<ul>
+<li>简述坐标系在地理信息系统（GIS）、测绘、导航、资源管理、灾害监测等领域的基石作用。</li>
+</ul>
+</li>
+<li><strong>PPT主题与目标：</strong> (Theme and Objectives of this PPT)<ul>
+<li>探索全球不同国家和地区坐标系统演进的历程。</li>
+<li>分析驱动坐标系演进的深层、多维度因素。</li>
+<li>揭示坐标系选择与变革的复杂性与时代特征。</li>
+</ul>
+</li>
+<li><strong>本PPT结构概览：</strong> (Brief overview of the PPT structure)<ul>
+<li>驱动因素分类 -&gt; 案例分析 -&gt; 总结与展望。</li>
+</ul>
+</li>
+</ol>
+</li>
+</ul>
+<h2 id="s2">纵横经纬 —— 坐标系演进的驱动罗盘 (Weaving the Web: The Driving Compass of Coordinate System Evolution)</h2>
+<figure class="fig"><a href="../../img/mind-1.webp" data-big="纵横经纬 —— 坐标系演进的驱动罗盘"><img src="../../img/mind-1.webp" loading="lazy" width="902" height="501" alt="思维导图：纵横经纬 —— 坐标系演进的驱动罗盘"></a></figure><ul>
+<li><strong>核心内容：</strong><ol>
+<li><strong>坐标系演进的主要驱动因素分类：</strong> (Classification of Major Driving Forces)<ul>
+<li><strong>技术进步 (Technological Advancement):</strong><ul>
+<li>从传统大地测量（三角、导线）到空间技术（GNSS、VLBI、SLR、InSAR）。</li>
+<li>计算技术与地球模型的精化。</li>
+<li>精度需求的不断提升。</li>
+</ul>
+</li>
+<li><strong>政治与战略需求 (Political and Strategic Needs):</strong><ul>
+<li>国家主权与疆域测绘（“算清家底”）。</li>
+<li>国防与军事应用。</li>
+<li>国际合作与地缘政治（如冷战时期的体系划分、区域一体化）。</li>
+</ul>
+</li>
+<li><strong>经济与社会发展 (Economic and Social Development):</strong><ul>
+<li>大规模基础设施建设（交通、能源、水利）。</li>
+<li>资源勘探与可持续发展。</li>
+<li>城市化与精细化管理。</li>
+<li>土地权属与地籍管理。</li>
+<li>全球化与国际贸易对数据互操作性的要求。</li>
+</ul>
+</li>
+<li><strong>地球科学认知与自然灾害应对 (Geoscientific Understanding and Natural Hazard Response):</strong><ul>
+<li>对地球形状、大小、重力场、板块运动的认知深化。</li>
+<li>地震、火山、地面沉降等引发的地壳形变监测与坐标框架维护。</li>
+</ul>
+</li>
+<li><strong>国际合作与标准化 (International Cooperation and Standardization):</strong><ul>
+<li>全球/区域参考框架的建立与推广（如ITRF, ETRS89）。</li>
+<li>数据共享与互操作的需求（如欧盟INSPIRE指令）。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>演进的复杂性与动态性：</strong> (Complexity and Dynamism of Evolution)<ul>
+<li><strong>非单一因素主导：</strong> 多数情况下是多种因素综合作用的结果。</li>
+<li><strong>主导因素的阶段性变化：</strong> 不同国家在不同历史发展阶段，其坐标系演进的主导驱动因素可能不同。</li>
+</ul>
+</li>
+</ol>
+</li>
+</ul>
+<h2 id="s3">案例剖析（一）—— 巨龙腾飞与星条旗的印记 (Case Studies Part 1: The Soaring Dragon and The Star-Spangled Banner&#39;s Mark)</h2>
+<h3 id="s4">案例一：中国 —— 从追随到引领的坐标之路 (China: A Journey from Following to Leading in Coordinate Systems)</h3>
+<figure class="fig"><a href="../../img/mind-2.webp" data-big="案例一：中国 —— 从追随到引领的坐标之路"><img src="../../img/mind-2.webp" loading="lazy" width="711" height="264" alt="思维导图：案例一：中国 —— 从追随到引领的坐标之路"></a></figure><ul>
+<li><strong>演进历程 (Evolution Timeline):</strong><ul>
+<li><strong>建国初期 - 苏联体系时期 (Early PRC - Soviet System Era):</strong> 如北京1954坐标系 (BJ54)、1956年黄海高程系。<ul>
+<li><strong>主导驱动：</strong> 政治因素（中苏友好，学习苏联经验），国家大规模经济建设的迫切需求（“百废待兴”）。</li>
+<li><strong>辅助因素：</strong> 当时技术条件的限制。</li>
+</ul>
+</li>
+<li><strong>独立自主发展时期 (Independent Development Era):</strong> 1980西安坐标系 (XAS80)、1985国家高程基准。<ul>
+<li><strong>主导驱动：</strong> 政治因素（中苏关系变化，强调独立自主），国家测绘科技的进步，对更高精度的追求。</li>
+<li><strong>辅助因素：</strong> 经济发展对基础测绘的需求增加。</li>
+</ul>
+</li>
+<li><strong>迈向国际化与高精度时代 (Towards Internationalization and High Precision):</strong> 2000国家大地坐标系 (CGCS2000)。<ul>
+<li><strong>主导驱动：</strong> 技术进步（GNSS技术的普及与应用），经济全球化（加入WTO，与国际标准接轨的需求），社会信息化发展（高精度位置服务需求激增）。</li>
+<li><strong>辅助因素：</strong> 地球科学研究的深入。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>驱动因素的交织性体现：</strong> 中国坐标系的每一次重要变革，都是政治导向、技术能力和经济社会发展需求相互作用、共同推动的结果。</li>
+</ul>
+<h3 id="s5">案例二：美国 —— 实用主义与科技前沿的坐标探索 (United States: Pragmatism and Technological Frontiers in Coordinate Exploration)</h3>
+<figure class="fig"><a href="../../img/mind-3.webp" data-big="案例二：美国 —— 实用主义与科技前沿的坐标探索"><img src="../../img/mind-3.webp" loading="lazy" width="671" height="275" alt="思维导图：案例二：美国 —— 实用主义与科技前沿的坐标探索"></a></figure><ul>
+<li><strong>演进历程 (Evolution Timeline):</strong><ul>
+<li><strong>早期国家版图构建 (Early Nation Building):</strong> 零散的局部坐标系，逐步向全国性基准过渡。</li>
+<li><strong>NAD27 (North American Datum of 1927):</strong><ul>
+<li><strong>主导驱动：</strong> 国家统一测绘的需求（国土资源调查、西部开发），基于传统三角测量技术。</li>
+<li><strong>辅助因素：</strong> 经济发展（铁路建设、农业发展）。</li>
+</ul>
+</li>
+<li><strong>NAD83 (North American Datum of 1983):</strong><ul>
+<li><strong>主导驱动：</strong> 技术进步（空间大地测量技术如VLBI、SLR、Doppler，GPS的兴起），对更高精度的追求，与全球参考框架的初步连接。</li>
+<li><strong>辅助因素：</strong> 科学研究（地球形状和大小的更精确测定）。</li>
+</ul>
+</li>
+<li><strong>动态基准与持续更新 (Dynamic Datum and Continuous Updates):</strong> 如NAD83各期更新（CORS），以及未来向基于板块运动的动态参考框架的演进趋势。<ul>
+<li><strong>主导驱动：</strong> 地球科学认知（板块构造理论，地壳形变监测），自然灾害（地震、火山等对坐标框架的影响），高精度实时定位的需求。</li>
+<li><strong>辅助因素：</strong> GNSS技术的持续发展和广泛应用。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>驱动因素的交织性体现：</strong> 美国坐标系的演进清晰地反映了技术进步的引领作用，同时也服务于国家发展战略和对地球动态变化的科学响应。</li>
+</ul>
+<h2 id="s6">案例剖析（二）—— 欧盟的协同与岛国的坚韧 (Case Studies Part 2: European Synergy and an Island Nation&#39;s Resilience)</h2>
+<h3 id="s7">案例三：欧洲（欧盟） —— 一体化浪潮下的标准统一 (Europe (EU): Standardization under the Wave of Integration - ETRS89)</h3>
+<figure class="fig"><a href="../../img/mind-4.webp" data-big="案例三：欧洲（欧盟） —— 一体化浪潮下的标准统一"><img src="../../img/mind-4.webp" loading="lazy" width="640" height="311" alt="思维导图：案例三：欧洲（欧盟） —— 一体化浪潮下的标准统一"></a></figure><ul>
+<li><strong>背景：</strong> 历史上欧洲各国拥有众多独立的、不兼容的国家坐标系，阻碍了跨境数据整合与应用。</li>
+<li><strong>演进与驱动 (Evolution and Drivers for ETRS89 - European Terrestrial Reference System 1989):</strong><ul>
+<li><strong>主导驱动：</strong> 政治与经济一体化（欧盟的建立与发展，单一市场的需求），国际合作与标准化（EUREF组织的推动，INSPIRE指令要求地理空间数据在统一基准下共享）。</li>
+<li><strong>辅助因素：</strong> 技术进步（GNSS技术使得建立高精度、统一的欧洲参考框架成为可能），科学研究的需求。</li>
+</ul>
+</li>
+<li><strong>ETRS89的意义与推广：</strong> 为欧洲提供了一个统一的、高精度的三维地心坐标参考系统，与ITRF保持一致，极大促进了跨境地理信息的共享与应用。EVRS (European Vertical Reference System) 亦为高程系统统一做出了贡献。</li>
+<li><strong>驱动因素的交织性体现：</strong> ETRS89的诞生是政治意愿、经济需求、科技支撑和区域合作共同作用的典范。</li>
+</ul>
+<h3 id="s8">案例四：日本 —— 地震带上的坐标守护与革新 (Japan: Coordinate Maintenance and Innovation on the Seismic Belt)</h3>
+<figure class="fig"><a href="../../img/mind-5.webp" data-big="案例四：日本 —— 地震带上的坐标守护与革新"><img src="../../img/mind-5.webp" loading="lazy" width="625" height="252" alt="思维导图：案例四：日本 —— 地震带上的坐标守护与革新"></a></figure><ul>
+<li><strong>演进历程 (Evolution Timeline):</strong><ul>
+<li><strong>早期：</strong> 东京基准 (Tokyo Datum - 日本測地系)。<ul>
+<li><strong>主导驱动：</strong> 近代国家建设（明治维新后国土基本图的制作），基于传统测量技术。</li>
+</ul>
+</li>
+<li><strong>现代地壳变动应对：</strong> JGD2000 (Japanese Geodetic Datum 2000) -&gt; JGD2011 (日本測地系2011) 及其后续更新。<ul>
+<li><strong>主导驱动：</strong> 地球科学认知与自然灾害应对（日本位于环太平洋地震带，地壳活动频繁，导致坐标发生显著变化，必须定期更新以维持精度和实用性）。</li>
+<li><strong>辅助因素：</strong> 技术进步（GNSS技术的全面应用，GEONET（GPS连续观测网）的建立与高密度覆盖），高精度定位服务的需求。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>独特之处：</strong><ul>
+<li><strong>“动态”基准的实践：</strong> 虽然名义上是静态坐标系，但通过频繁的元期更新和地壳变动改正模型，实质上在应对地球的动态变化。</li>
+<li><strong>法律与制度保障：</strong> 测地法的修订为坐标系的更新提供了法律依据。</li>
+</ul>
+</li>
+<li><strong>驱动因素的交织性体现：</strong> 日本的坐标系演进深刻烙印着其独特的自然地理环境特征，技术进步为其应对挑战提供了有力工具，国家需求是根本动力。</li>
+</ul>
+<h2 id="s9">总结与展望 —— 定位未来，经纬世界 (Conclusion and Outlook: Positioning the Future, Mapping the World)</h2>
+<ul>
+<li><strong>核心内容：</strong><ol>
+<li><strong>总结 (Conclusion):</strong><ul>
+<li><strong>驱动因素的普适性与特殊性：</strong> 技术进步、政治需求、经济发展、科学认知和国际合作是推动坐标系演进的普遍因素，但各国国情、发展阶段和面临的特定挑战（如日本的地震）使得其演进路径和主导因素组合呈现特殊性。</li>
+<li><strong>复杂交织的多重驱动：</strong> 再次强调坐标系的演进是多因素综合作用的复杂过程，而非单一线性的技术迭代。</li>
+<li><strong>从国家本位到区域/全球一体化：</strong> 坐标系的演进趋势也反映了从各自为政到寻求区域乃至全球统一参考框架的努力。</li>
+</ul>
+</li>
+<li><strong>展望 (Outlook):</strong><ul>
+<li><strong>全球动态参考框架 (Global Dynamic Reference Frames):</strong> 进一步考虑板块运动、地球自转变化、潮汐等因素，实现更高精度和“鲜活”的坐标基准。</li>
+<li><strong>ITRF的持续精化与应用深化：</strong> 国际地球参考框架 (ITRF) 作为全球标准的重要性日益凸显。</li>
+<li><strong>GNSS技术的持续革新与多系统融合：</strong> GPS, GLONASS, Galileo, BeiDou等多系统并存与互操作，将提供更稳健、更高精度的定位服务，对坐标系提出更高要求。</li>
+<li><strong>实时精密定位服务的普及：</strong> 自动驾驶、物联网、智慧城市等新兴领域对实时、高精度、无缝的坐标服务需求旺盛。</li>
+<li><strong>地理信息系统与地球系统科学的深度融合：</strong> 坐标系作为空间数据的“语言”，将在理解和应对全球气候变化、资源环境挑战中发挥更关键作用。</li>
+</ul>
+</li>
+<li><strong>开放性思考/提问 (Optional: Open thought / Question for discussion):</strong><ul>
+<li>例如：面对日益复杂的地球系统和人类活动，未来的坐标系还需要解决哪些核心挑战？</li>
+</ul>
+</li>
+</ol>
+</li>
+</ul>
+<h2 id="s10">四个案例对照</h2>
+<ul>
+<li><strong>驱动力强度 (Driver Strength):</strong><ul>
+<li><strong>★</strong>  主导驱动力 (Dominant)</li>
+<li><strong>☆</strong>  重要驱动力 (Significant)</li>
+<li><strong>●</strong>  次要/辅助驱动力 (Secondary/Auxiliary)</li>
+<li><strong>○</strong>  潜在/背景因素 (Potential/Background)</li>
+</ul>
+</li>
+<li><strong>驱动因素缩写 (Driver Abbreviations):</strong><ul>
+<li><strong>TA:</strong> 技术进步 (Technological Advancement)</li>
+<li><strong>PS:</strong> 政治与战略需求 (Political &amp; Strategic Needs)</li>
+<li><strong>ES:</strong> 经济与社会发展 (Economic &amp; Social Development)</li>
+<li><strong>GS/NH:</strong> 地球科学认知与自然灾害应对 (Geoscientific Understanding &amp; Natural Hazard Response)</li>
+<li><strong>IS:</strong> 国际合作与标准化 (International Cooperation &amp; Standardization)</li>
+</ul>
+</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>国家 (Country)</th>
+<th>演进阶段 (Evolution Stage)</th>
+<th>近似时期 (Approx. Era)</th>
+<th><strong>TA</strong></th>
+<th><strong>PS</strong></th>
+<th><strong>ES</strong></th>
+<th><strong>GS/NH</strong></th>
+<th><strong>IS</strong></th>
+<th>时代特征 / 关键产出 (Era Characteristics / Key Outcome)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>中国 (China)</strong></td>
+<td><strong>建国初期 (BJ54等)</strong> <br> Early PRC (e.g., Beijing 1954)</td>
+<td>1950s - 1970s</td>
+<td>●</td>
+<td><strong>★</strong></td>
+<td>☆</td>
+<td>○</td>
+<td>●</td>
+<td>政治导向（苏式体系），国家统一与大规模建设需求，奠定基础。</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>独立自主 (西安80)</strong> <br> Independent Dev. (Xian 1980)</td>
+<td>1970s - 1990s</td>
+<td>☆</td>
+<td><strong>★</strong></td>
+<td>☆</td>
+<td>○</td>
+<td>○</td>
+<td>国家主权与安全优先，自主研发，精度提升，服务国家发展。</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>全球化与高精度 (CGCS2000)</strong> <br> Globalization &amp; High Precision (CGCS2000)</td>
+<td>2000s -至今</td>
+<td><strong>★</strong></td>
+<td>☆</td>
+<td><strong>★</strong></td>
+<td>●</td>
+<td><strong>★</strong></td>
+<td>技术驱动（GNSS），融入全球（ITRF兼容），满足信息化社会高精度需求。</td>
+</tr>
+<tr>
+<td><strong>美国 (USA)</strong></td>
+<td><strong>国家版图构建 (NAD27)</strong> <br> Nation Building (NAD27)</td>
+<td>19世纪末 - 1980s初</td>
+<td>●</td>
+<td><strong>★</strong></td>
+<td>☆</td>
+<td>○</td>
+<td>○</td>
+<td>国家统一测绘，资源开发，基于经典大地测量，服务国家扩张与发展。</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>空间时代 (NAD83)</strong> <br> Space Age (NAD83)</td>
+<td>1980s - 2000s初</td>
+<td><strong>★</strong></td>
+<td>☆</td>
+<td>☆</td>
+<td>●</td>
+<td>☆</td>
+<td>技术驱动（空间技术、GPS/WGS84影响），地心参考系，精度大幅提升，初步全球化。</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>动态与实时 (NAD83更新与未来)</strong> <br> Dynamic &amp; Real-time (NAD83 Updates &amp; Future)</td>
+<td>2000s -至今</td>
+<td><strong>★</strong></td>
+<td>●</td>
+<td><strong>★</strong></td>
+<td><strong>★</strong></td>
+<td><strong>★</strong></td>
+<td>响应地壳运动与灾害，高频更新，实时服务（CORS），与WGS84等全球系统精细协调。</td>
+</tr>
+<tr>
+<td><strong>欧洲 (EU)</strong></td>
+<td><strong>一体化需求 (ETRS89之前)</strong> <br> Pre-Integration (Before ETRS89)</td>
+<td>&lt; 1980s</td>
+<td>●(各国)</td>
+<td>☆(各国)</td>
+<td>●(各国)</td>
+<td>○</td>
+<td>○</td>
+<td>各国独立坐标系林立，数据不兼容，阻碍跨境合作与区域发展。</td>
+</tr>
+<tr>
+<td>(以ETRS89为代表)</td>
+<td><strong>区域协同与标准化 (ETRS89)</strong> <br> Regional Synergy &amp; Standardization (ETRS89)</td>
+<td>1990s -至今</td>
+<td><strong>★</strong></td>
+<td><strong>★</strong> (欧盟层面)</td>
+<td><strong>★</strong></td>
+<td>●</td>
+<td><strong>★</strong></td>
+<td>政治经济一体化驱动，统一高精度框架（ITRF兼容），促进数据共享（INSPIRE）。</td>
+</tr>
+<tr>
+<td><strong>日本 (Japan)</strong></td>
+<td><strong>近代化测绘 (东京基准)</strong> <br> Modern Mapping (Tokyo Datum)</td>
+<td>明治维新 - 20世纪末</td>
+<td>●</td>
+<td><strong>★</strong></td>
+<td>☆</td>
+<td>●</td>
+<td>○</td>
+<td>国家现代化，国土基本图制作，满足基础建设与国防需求。</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>高精度与灾害应对 (JGD2000/2011+)</strong> <br> High Precision &amp; Hazard Response (JGD2000/2011+)</td>
+<td>2000s -至今</td>
+<td><strong>★</strong></td>
+<td>☆</td>
+<td><strong>★</strong></td>
+<td><strong>★</strong></td>
+<td><strong>★</strong></td>
+<td>地震频发国情驱动，技术支撑（GEONET），高频更新与形变改正，保障社会经济活动。</td>
+</tr>
+</tbody></table></div>
+</div><aside class="end"><div><h2>作者</h2><p>郭家乐，跨学科研究者，在米兰理工大学研究 GeoAI 与环境健康。 <a href="../../about/">关于我</a></p></div><div><h2>相关</h2><ul><li><a href="../../writing/gis-chapter-2/">笔记：地球表面定位、坐标系统与地图投影</a></li><li><a href="../../writing/">全部笔记</a></li></ul></div></aside></article></main>
+<footer class="foot"><div class="wrap"><span>© 2026 郭家乐 Jiale Guo</span><a href="mailto:jiale.guo@mail.polimi.it">jiale.guo@mail.polimi.it</a><a href="../../credits/">图片与数据来源</a></div></footer><script defer src="../../theme.js?v=33ff0c05"></script><script type="module" src="../../site.js?v=33ff0c05"></script></body></html>

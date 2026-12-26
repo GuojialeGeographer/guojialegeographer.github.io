@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><script>try{var t=localStorage.theme}catch(e){}document.documentElement.dataset.theme=t==='dark'||!t&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'</script><style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><title>工具与资源，地理空间数据科学自我修炼手册，郭家乐 Jiale Guo</title><meta name="description" content="地理空间数据科学自我修炼手册第 17 章：软件、数据、书和规范，每条写明用来做什么、要留意什么。"><link rel="canonical" href="https://guojialegeographer.github.io/writing/gds-manual/resources/"><meta property="og:type" content="website"><meta property="og:title" content="工具与资源，地理空间数据科学自我修炼手册，郭家乐 Jiale Guo"><meta property="og:description" content="地理空间数据科学自我修炼手册第 17 章：软件、数据、书和规范，每条写明用来做什么、要留意什么。"><meta property="og:url" content="https://guojialegeographer.github.io/writing/gds-manual/resources/"><meta property="og:image" content="https://guojialegeographer.github.io/img/share-zh.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#FAFBFD"><link rel="icon" href="../../../favicon.svg"><link rel="alternate" type="application/rss+xml" title="成长笔记" href="../../../rss.xml"><link rel="stylesheet" href="../../../site.css?v=33ff0c05"></head>
+<body class="reading"><a class="skip" href="#main">跳到正文</a><header class="bar"><div class="wrap"><a class="brand" href="../../../"><b>郭家乐</b><span>Jiale Guo</span></a><nav aria-label="主导航"><a href="../../../">首页</a><a href="../../../about/">关于我</a><a href="../../../papers/">论文</a><a href="../../../projects/">项目</a><a href="../../../writing/" aria-current="true">成长笔记<i></i></a><a href="../../../activities/">活动</a></nav><button class="dn" type="button" hidden><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></svg><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/><path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.73 1.73 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.73 1.73 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.73 1.73 0 0 0 1.097-1.097zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z"/></svg></button><a class="lang" href="../../../en/writing/" lang="en" hreflang="en">English</a></div></header>
+<main id="main"><article class="wrap read doc"><header><p class="only" lang="en" hidden>This handbook is in Chinese. <a href="../../../en/writing/">Back to the English site</a></p><p class="crumb"><a href="../../../writing/">成长笔记</a> / <a href="../../../writing/gds-manual/">地理空间数据科学自我修炼手册</a></p><h1><small>第 17 章</small>工具与资源</h1><p class="meta">软件、数据、书和规范，每条写明用来做什么、要留意什么。</p></header><details class="toc bk" id="toc" open><summary>手册目录</summary><form class="sr" role="search" data-base="../../../writing/gds-manual/" hidden><input type="search" aria-label="搜手册" placeholder="搜手册" autocomplete="off" enterkeyhint="search"><p class="srs" role="status"></p><ol class="srl"></ol></form><ol><li><a href="../../../writing/gds-manual/"><i></i>前言和目录</a></li><li><a href="../../../writing/gds-manual/working-together/"><i>1</i>我做什么，怎么一起做事</a></li><li><a href="../../../writing/gds-manual/rules/"><i>2</i>规矩</a></li><li><a href="../../../writing/gds-manual/first-tasks/"><i>3</i>入门任务</a></li><li><a href="../../../writing/gds-manual/questions/"><i>4</i>从想法到能检验的问题</a></li><li><a href="../../../writing/gds-manual/literature/"><i>5</i>读文献</a></li><li><a href="../../../writing/gds-manual/data/"><i>6</i>数据</a></li><li><a href="../../../writing/gds-manual/spatial-basics/"><i>7</i>空间分析基本功</a></li><li><a href="../../../writing/gds-manual/common-analyses/"><i>8</i>三类常做的分析</a></li><li><a href="../../../writing/gds-manual/checks/"><i>9</i>检验、不确定性与敏感性</a></li><li><a href="../../../writing/gds-manual/code/"><i>10</i>代码、环境与复现</a></li><li><a href="../../../writing/gds-manual/ai/"><i>11</i>和 AI 一起工作</a></li><li><a href="../../../writing/gds-manual/figures/"><i>12</i>图与地图</a></li><li><a href="../../../writing/gds-manual/papers/"><i>13</i>写作与投稿</a></li><li><a href="../../../writing/gds-manual/communication/"><i>14</i>沟通与交付</a></li><li><a href="../../../writing/gds-manual/example/"><i>15</i>从头到尾做一遍</a></li><li><a href="../../../writing/gds-manual/path/"><i>16</i>能力清单与时间安排</a></li><li class="on"><a href="../../../writing/gds-manual/resources/" aria-current="page"><i>17</i>工具与资源</a><ol><li><a href="#resources-1">软件</a></li><li><a href="#resources-2">数据</a></li><li><a href="#resources-3">书和教程</a></li><li><a href="#resources-4">规范和查询</a></li><li><a href="#resources-5">我的公开仓库</a></li></ol></li><li><a href="../../../writing/gds-manual/checklists/"><i>A</i>清单合集</a></li><li><a href="../../../writing/gds-manual/templates/"><i>B</i>模板</a></li><li><a href="../../../writing/gds-manual/changelog/"><i>C</i>修改记录与致谢</a></li><li><a href="../../../writing/gds-manual/all/"><i></i>整本放在一页</a></li></ol></details><a class="totoc" href="#toc">目录</a><div class="md"><p>网址在 2026 年 12 月 26 日逐个打开过，没打开的单独注明。数据的版本和许可以各网站当时的说明为准。</p>
+<h2 id="resources-1">软件</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>用来做什么</th>
+<th>留意</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://qgis.org/">QGIS</a></td>
+<td>看图层、手工核对、排版地图</td>
+<td>装长期支持版（LTR），插件更稳</td>
+</tr>
+<tr>
+<td><a href="https://conda-forge.org/download/">Miniforge</a></td>
+<td>管 Python 环境</td>
+<td>每个项目一个环境，不用 base</td>
+</tr>
+<tr>
+<td><a href="https://docs.astral.sh/uv/">uv</a></td>
+<td>装包快，锁定版本</td>
+<td>同一个项目不要和 conda 混用</td>
+</tr>
+<tr>
+<td><a href="https://git-scm.com/">Git</a></td>
+<td>记录改动</td>
+<td>入门看 <a href="https://docs.github.com/en/get-started">GitHub 的说明</a></td>
+</tr>
+<tr>
+<td><a href="https://code.visualstudio.com/">VS Code</a></td>
+<td>写代码</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://www.zotero.org/">Zotero</a></td>
+<td>管文献</td>
+<td>附件同步免费空间 300 MB</td>
+</tr>
+<tr>
+<td><a href="https://geopandas.org/">GeoPandas</a></td>
+<td>矢量数据处理</td>
+<td>先看坐标系，再做叠加</td>
+</tr>
+<tr>
+<td><a href="https://pysal.org/">PySAL</a></td>
+<td>空间统计</td>
+<td>空间权重怎么定，要写进方法</td>
+</tr>
+<tr>
+<td><a href="https://osmnx.readthedocs.io/">OSMnx</a></td>
+<td>下载和分析路网</td>
+<td>小路可能不全，先抽查</td>
+</tr>
+<tr>
+<td><a href="https://www.r-project.org/">R</a> 和 <a href="https://r-spatial.org/">r-spatial</a></td>
+<td>空间统计和制图</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://earthengine.google.com/">Google Earth Engine</a></td>
+<td>在线处理大量遥感影像</td>
+<td>需要注册；导出时写明坐标系和分辨率</td>
+</tr>
+</tbody></table></div>
+<h2 id="resources-2">数据</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>有什么</th>
+<th>留意</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>，按区域下载用 <a href="https://download.geofabrik.de/">Geofabrik</a></td>
+<td>路网、建筑、兴趣点</td>
+<td>各地完整程度不同；衍生的数据库继续用 ODbL</td>
+</tr>
+<tr>
+<td><a href="https://dataspace.copernicus.eu/">Copernicus Data Space</a></td>
+<td>Sentinel 系列卫星影像</td>
+<td>先查云量</td>
+</tr>
+<tr>
+<td><a href="https://earthexplorer.usgs.gov/">USGS EarthExplorer</a></td>
+<td>Landsat、高程</td>
+<td>需要注册</td>
+</tr>
+<tr>
+<td><a href="https://cds.climate.copernicus.eu/">Climate Data Store</a></td>
+<td>ERA5 等气象再分析</td>
+<td>注意单位和累计时段</td>
+</tr>
+<tr>
+<td><a href="https://atmosphere.copernicus.eu/">CAMS</a></td>
+<td>欧洲和全球的空气质量</td>
+<td>格子较粗，不能代表一条街</td>
+</tr>
+<tr>
+<td><a href="https://openaq.org/">OpenAQ</a></td>
+<td>各国空气质量监测站</td>
+<td>回到原始发布机构核对</td>
+</tr>
+<tr>
+<td><a href="https://land.copernicus.eu/">Copernicus Land</a></td>
+<td>欧洲土地覆盖和城市图集</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://www.worldpop.org/">WorldPop</a></td>
+<td>格网人口</td>
+<td>是模型估计，和普查总数对一次</td>
+</tr>
+<tr>
+<td><a href="https://ghsl.jrc.ec.europa.eu/">GHSL</a></td>
+<td>全球人口和建成区</td>
+<td>核对当天网站暂停服务</td>
+</tr>
+<tr>
+<td><a href="https://eogdata.mines.edu/">夜间灯光</a></td>
+<td>VIIRS 夜光</td>
+<td>不同传感器的年份不能直接相连</td>
+</tr>
+<tr>
+<td><a href="https://www.naturalearthdata.com/">Natural Earth</a></td>
+<td>小比例尺底图</td>
+<td>国界画法不适合中国地图</td>
+</tr>
+<tr>
+<td><a href="https://www.mapillary.com/">Mapillary</a> 和 <a href="https://kartaview.org/">KartaView</a></td>
+<td>众包街景</td>
+<td>覆盖不匀，看清许可和署名</td>
+</tr>
+<tr>
+<td><a href="https://data.tpdc.ac.cn/">国家青藏高原科学数据中心</a></td>
+<td>青藏高原及周边的地学数据</td>
+<td>按要求引用数据集</td>
+</tr>
+<tr>
+<td><a href="https://www.resdc.cn/">资源环境科学与数据平台</a></td>
+<td>中国土地利用、人口等格网</td>
+<td>看清哪些要申请</td>
+</tr>
+<tr>
+<td><a href="https://www.istat.it/">ISTAT</a></td>
+<td>意大利普查和行政边界</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://www.dati.lombardia.it/">伦巴第开放数据</a> 和 <a href="https://www.geoportale.regione.lombardia.it/">地理门户</a></td>
+<td>空气监测、土地利用</td>
+<td>站点有增有减，看起止时间</td>
+</tr>
+<tr>
+<td><a href="http://bzdt.ch.mnr.gov.cn/">标准地图服务</a></td>
+<td>中国标准地图</td>
+<td>核对当天从境外打不开；写明审图号</td>
+</tr>
+<tr>
+<td><a href="https://zenodo.org/">Zenodo</a> 和 <a href="https://osf.io/">OSF</a></td>
+<td>论文配套的数据和代码</td>
+<td>也可以存自己的，会有 DOI</td>
+</tr>
+</tbody></table></div>
+<h2 id="resources-3">书和教程</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>适合什么时候读</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://geographicdata.science/book/">Geographic Data Science with Python</a></td>
+<td>学空间统计，边读边跑</td>
+</tr>
+<tr>
+<td><a href="https://r.geocompx.org/">Geocomputation with R</a> 和 <a href="https://py.geocompx.org/">Python 版</a></td>
+<td>学矢量和栅格处理</td>
+</tr>
+<tr>
+<td><a href="https://clauswilke.com/dataviz/">Fundamentals of Data Visualization</a></td>
+<td>画第一组投稿图之前</td>
+</tr>
+<tr>
+<td><a href="https://book.the-turing-way.org/">The Turing Way</a></td>
+<td>想把项目做得能复现、能协作</td>
+</tr>
+<tr>
+<td><a href="https://www.shud.xyz/book_lab/">SHUD 研究组成员手册</a></td>
+<td>看一个研究组怎么把规矩写清楚</td>
+</tr>
+<tr>
+<td>我的<a href="../../../writing/">六套笔记</a></td>
+<td>GIS、街景、环境健康、社交媒体、性能评估和 SHUD 模型</td>
+</tr>
+</tbody></table></div>
+<h2 id="resources-4">规范和查询</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>用来做什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://epsg.io/">epsg.io</a></td>
+<td>查坐标系代码</td>
+</tr>
+<tr>
+<td><a href="https://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html">ICMJE 作者标准</a></td>
+<td>判断谁是作者</td>
+</tr>
+<tr>
+<td><a href="https://credit.niso.org/">CRediT</a></td>
+<td>写每个人的贡献</td>
+</tr>
+<tr>
+<td><a href="https://choosealicense.com/">choosealicense.com</a></td>
+<td>选代码许可</td>
+</tr>
+<tr>
+<td><a href="https://citation-file-format.github.io/">CITATION.cff</a></td>
+<td>告诉别人怎么引用你的代码</td>
+</tr>
+<tr>
+<td><a href="https://colorbrewer2.org/">ColorBrewer</a></td>
+<td>地图配色</td>
+</tr>
+<tr>
+<td><a href="https://gisphere.info/">GISphere</a></td>
+<td>查地理信息方向的院校和导师，我在它的媒体组做志愿者</td>
+</tr>
+</tbody></table></div>
+<h2 id="resources-5">我的公开仓库</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>在手册里怎么用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/GuojialeGeographer/geoexposure">geoexposure</a></td>
+<td>任务一；检验和敏感性的例子</td>
+</tr>
+<tr>
+<td><a href="https://github.com/GuojialeGeographer/GProcessing2025">SpatialSamplingPro</a></td>
+<td>任务二布点；<code>memory-bank</code> 的例子</td>
+</tr>
+<tr>
+<td><a href="https://github.com/GuojialeGeographer/2026GProject">PyRestore</a></td>
+<td>任务二算指标；街景和大模型的例子</td>
+</tr>
+<tr>
+<td><a href="https://github.com/GuojialeGeographer/no2-residential-exposure-milan">NO<sub>2</sub> 居住暴露</a></td>
+<td>配置文件、数据说明和自动核对的例子</td>
+</tr>
+<tr>
+<td><a href="https://github.com/GuojialeGeographer/Paper-delivery-automation-tool">论文速递工作流</a></td>
+<td>检索式的例子</td>
+</tr>
+</tbody></table></div>
+</div><nav class="pn" aria-label="前后章"><a rel="prev" href="../../../writing/gds-manual/path/"><small>上一篇，第 16 章</small>能力清单与时间安排</a><a class="up" href="../../../writing/gds-manual/">回到目录</a><a rel="next" href="../../../writing/gds-manual/checklists/"><small>下一篇，附录 A</small>清单合集</a></nav></article></main>
+<footer class="foot"><div class="wrap"><span>© 2026 郭家乐 Jiale Guo</span><a href="mailto:jiale.guo@mail.polimi.it">jiale.guo@mail.polimi.it</a><a href="../../../credits/">图片与数据来源</a></div></footer><script defer src="../../../theme.js?v=33ff0c05"></script><script type="module" src="../../../site.js?v=33ff0c05"></script></body></html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><script>try{var t=localStorage.theme}catch(e){}document.documentElement.dataset.theme=t==='dark'||!t&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'</script><style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><title>入门任务，地理空间数据科学自我修炼手册，郭家乐 Jiale Guo</title><meta name="description" content="地理空间数据科学自我修炼手册第 3 章：三个任务：跑通别人的例子，自己采一份数据，做完一个小问题。"><link rel="canonical" href="https://guojialegeographer.github.io/writing/gds-manual/first-tasks/"><meta property="og:type" content="website"><meta property="og:title" content="入门任务，地理空间数据科学自我修炼手册，郭家乐 Jiale Guo"><meta property="og:description" content="地理空间数据科学自我修炼手册第 3 章：三个任务：跑通别人的例子，自己采一份数据，做完一个小问题。"><meta property="og:url" content="https://guojialegeographer.github.io/writing/gds-manual/first-tasks/"><meta property="og:image" content="https://guojialegeographer.github.io/img/share-zh.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#FAFBFD"><link rel="icon" href="../../../favicon.svg"><link rel="alternate" type="application/rss+xml" title="成长笔记" href="../../../rss.xml"><link rel="stylesheet" href="../../../site.css?v=33ff0c05"></head>
+<body class="reading"><a class="skip" href="#main">跳到正文</a><header class="bar"><div class="wrap"><a class="brand" href="../../../"><b>郭家乐</b><span>Jiale Guo</span></a><nav aria-label="主导航"><a href="../../../">首页</a><a href="../../../about/">关于我</a><a href="../../../papers/">论文</a><a href="../../../projects/">项目</a><a href="../../../writing/" aria-current="true">成长笔记<i></i></a><a href="../../../activities/">活动</a></nav><button class="dn" type="button" hidden><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></svg><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/><path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.73 1.73 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.73 1.73 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.73 1.73 0 0 0 1.097-1.097zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z"/></svg></button><a class="lang" href="../../../en/writing/" lang="en" hreflang="en">English</a></div></header>
+<main id="main"><article class="wrap read doc"><header><p class="only" lang="en" hidden>This handbook is in Chinese. <a href="../../../en/writing/">Back to the English site</a></p><p class="crumb"><a href="../../../writing/">成长笔记</a> / <a href="../../../writing/gds-manual/">地理空间数据科学自我修炼手册</a></p><h1><small>第 3 章</small>入门任务</h1><p class="meta">三个任务：跑通别人的例子，自己采一份数据，做完一个小问题。</p></header><details class="toc bk" id="toc" open><summary>手册目录</summary><form class="sr" role="search" data-base="../../../writing/gds-manual/" hidden><input type="search" aria-label="搜手册" placeholder="搜手册" autocomplete="off" enterkeyhint="search"><p class="srs" role="status"></p><ol class="srl"></ol></form><ol><li><a href="../../../writing/gds-manual/"><i></i>前言和目录</a></li><li><a href="../../../writing/gds-manual/working-together/"><i>1</i>我做什么，怎么一起做事</a></li><li><a href="../../../writing/gds-manual/rules/"><i>2</i>规矩</a></li><li class="on"><a href="../../../writing/gds-manual/first-tasks/" aria-current="page"><i>3</i>入门任务</a><ol><li><a href="#s3-1"><i>3.1</i>先装好这些</a></li><li><a href="#s3-2"><i>3.2</i>任务一：跑通一条完整的分析（第一周）</a></li><li><a href="#s3-3"><i>3.3</i>任务二：自己采一份样（第一个月）</a></li><li><a href="#s3-4"><i>3.4</i>任务三：做完一个小问题（第二、三个月）</a></li><li><a href="#s3-5"><i>3.5</i>怎么提问</a></li><li><a href="#first-tasks-1">三个任务的验收</a></li></ol></li><li><a href="../../../writing/gds-manual/questions/"><i>4</i>从想法到能检验的问题</a></li><li><a href="../../../writing/gds-manual/literature/"><i>5</i>读文献</a></li><li><a href="../../../writing/gds-manual/data/"><i>6</i>数据</a></li><li><a href="../../../writing/gds-manual/spatial-basics/"><i>7</i>空间分析基本功</a></li><li><a href="../../../writing/gds-manual/common-analyses/"><i>8</i>三类常做的分析</a></li><li><a href="../../../writing/gds-manual/checks/"><i>9</i>检验、不确定性与敏感性</a></li><li><a href="../../../writing/gds-manual/code/"><i>10</i>代码、环境与复现</a></li><li><a href="../../../writing/gds-manual/ai/"><i>11</i>和 AI 一起工作</a></li><li><a href="../../../writing/gds-manual/figures/"><i>12</i>图与地图</a></li><li><a href="../../../writing/gds-manual/papers/"><i>13</i>写作与投稿</a></li><li><a href="../../../writing/gds-manual/communication/"><i>14</i>沟通与交付</a></li><li><a href="../../../writing/gds-manual/example/"><i>15</i>从头到尾做一遍</a></li><li><a href="../../../writing/gds-manual/path/"><i>16</i>能力清单与时间安排</a></li><li><a href="../../../writing/gds-manual/resources/"><i>17</i>工具与资源</a></li><li><a href="../../../writing/gds-manual/checklists/"><i>A</i>清单合集</a></li><li><a href="../../../writing/gds-manual/templates/"><i>B</i>模板</a></li><li><a href="../../../writing/gds-manual/changelog/"><i>C</i>修改记录与致谢</a></li><li><a href="../../../writing/gds-manual/all/"><i></i>整本放在一页</a></li></ol></details><a class="totoc" href="#toc">目录</a><div class="md"><p>三个任务大约要两三个月。每个任务都写了交什么、怎么算完成。做的时候把花了多久、卡在哪里记下来，这些记录以后写方法和带新人都用得到。</p>
+<h2 id="s3-1">3.1 先装好这些</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>软件</th>
+<th>用来做什么</th>
+<th>装好后检查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Miniforge（conda）</td>
+<td>给每个项目单独的 Python 环境</td>
+<td>终端里输入 <code>conda --version</code></td>
+</tr>
+<tr>
+<td>Git</td>
+<td>记录代码的每次改动</td>
+<td><code>git --version</code></td>
+</tr>
+<tr>
+<td>VS Code，或别的编辑器</td>
+<td>写代码，看结果</td>
+<td>能打开一个文件夹</td>
+</tr>
+<tr>
+<td>QGIS</td>
+<td>看地图，手工核对</td>
+<td>能打开一个 GeoJSON 文件</td>
+</tr>
+<tr>
+<td>Zotero</td>
+<td>管文献</td>
+<td>能从浏览器存进一篇论文</td>
+</tr>
+</tbody></table></div>
+<p>下载地址在<a href="../../../writing/gds-manual/resources/#resources-1">第 17 章</a>。用 Windows 的，后面的命令都在 Miniforge Prompt 里输入。不要往 conda 的 base 环境里装包，原因在<a href="../../../writing/gds-manual/code/#s10-1">第 10 章</a>。</p>
+<h2 id="s3-2">3.2 任务一：跑通一条完整的分析（第一周）</h2>
+<p>用的是我写的小工具 <a href="https://github.com/GuojialeGeographer/geoexposure">geoexposure</a>。它从监测站的 NO<sub>2</sub> 浓度出发，插值到格子，再和人口叠加，算出两个数：按人口加权的平均浓度，和按面积的平均浓度。插值用的是反距离加权：离得近的站说话更算数，幂次越大，近处的站越占上风。数据是米兰大都市区的公开数据，已经在仓库里。</p>
+<div class="cp"><button type="button" data-copy="已复制">复制</button><pre><code class="language-bash">git clone https://github.com/GuojialeGeographer/geoexposure.git
+cd geoexposure
+conda create -n geoexposure python=3.11 -y
+conda activate geoexposure
+pip install -e <span class="hs">&quot;.[test]&quot;</span>
+pytest                             <span class="hc"># 应该看到 17 passed</span>
+python examples/basic_workflow.py  <span class="hc"># 结果写进 outputs/</span>
+</code></pre></div>
+<p>2026 年 12 月 26 日在一台 Mac 上从头跑过：装环境不到 1 分钟，测试 23 秒，例子 9 秒。</p>
+<p>跑通以后，把下面的脚本存成 <code>try_it.py</code>，放在仓库最外层。改里面的参数，回答后面六个问题。</p>
+<div class="cp"><button type="button" data-copy="已复制">复制</button><pre><code class="language-python"><span class="hk">import</span> sys
+sys.path.insert(0, <span class="hs">&quot;examples&quot;</span>)
+<span class="hk">import</span> geoexposure <span class="hk">as</span> gx
+<span class="hk">from</span> basic_workflow <span class="hk">import</span> attach_population
+
+d = gx.load_sample_data()
+
+<span class="hk">def</span> run(stations=d[<span class="hs">&quot;stations&quot;</span>], cell=500, power=2, people=<span class="hk">None</span>):
+    g = gx.create_regular_grid(d[<span class="hs">&quot;boundary&quot;</span>], cell_size=cell)
+    g = gx.idw_interpolation(stations, g, value_col=<span class="hs">&quot;no2&quot;</span>, power=power)
+    g = attach_population(g, d[<span class="hs">&quot;population_grid&quot;</span>])
+    <span class="hk">if</span> people <span class="hk">is</span> <span class="hk">not</span> <span class="hk">None</span>:
+        g[<span class="hs">&quot;population&quot;</span>] = people     <span class="hc"># 每个格子都改成同样多的人</span>
+    <span class="hk">return</span> (gx.population_weighted_exposure(g, <span class="hs">&quot;idw_value&quot;</span>, <span class="hs">&quot;population&quot;</span>),
+            gx.area_weighted_mean(g, <span class="hs">&quot;idw_value&quot;</span>))
+
+p0, a0 = run()                       <span class="hc"># 500 米格子、幂次 2，作为对照</span>
+<span class="hk">for</span> cell <span class="hk">in</span> (250, 1000, 2000):
+    p, a = run(cell=cell)
+    print(f<span class="hs">&quot;格子 {cell} 米：人口加权 {p/p0-1:+.2%}，面积平均 {a/a0-1:+.2%}&quot;</span>)
+</code></pre></div>
+<ol>
+<li>人口加权和面积平均为什么不一样？</li>
+<li>格子从 500 米改成 250、1000、2000 米，两个数各变多少？</li>
+<li>插值的幂次从 2 改成 1 和 3 呢？</li>
+<li>每次去掉一个监测站，结果最多变多少？</li>
+<li>普查表的人口合计是 3,214,630，<code>outputs/summary.csv</code> 里的 <code>population_total</code> 是多少？少的人去哪了？在 QGIS 里把边界和普查格的中心点叠在一起找。</li>
+<li>做两次检查，一次只改一样。<code>run(stations=d[&quot;stations&quot;].assign(no2=20.0))</code> 把所有监测站的浓度改成 20，<code>run(people=1)</code> 把每个格子的人口都改成 1。先想好结果应该是什么，再跑。</li>
+</ol>
+<details><summary>自己做完再看答案</summary><ol>
+<li>人口加权让住的人多的格子占更大的分量。米兰人多的地方浓度也高，所以人口加权的值更高。</li>
+<li>人口加权依次变 −0.05%、0.00%、0.00%，面积平均依次变 +0.12%、−0.16%、−0.37%，都很小。</li>
+<li>幂次 1：人口加权 −1.2%，面积平均 +1.9%。幂次 3：−0.1% 和 −1.5%。</li>
+<li>人口加权最多变 2.1%，面积平均最多变 2.6%。所以这个例子最怕的是监测站，不是格子大小。</li>
+<li>3,214,616，少了 14 个人。有 23 个普查格的中心点落在边界外 240 到 340 米，没有进任何格子。少得不多，但要能说清楚。</li>
+<li>第一次，两个数都是 20。第二次，人口加权和面积平均相等，都是 29.49。这说明权重加起来是对的，说明不了公式全对：把“除以距离的平方”错写成“乘以”，这两次检查照样通过。所以还要挑几个格子用手算一遍，见<a href="../../../writing/gds-manual/checks/#s9-1">第 9 章</a>。</li>
+</ol>
+</details><p><strong>交什么</strong>：一页说明，写每一步在做什么、六个答案、你认为这个结果最怕什么。</p>
+<p><strong>怎么算完成</strong>：另一个人只看你的说明，能跑出同样的数。</p>
+<h2 id="s3-3">3.3 任务二：自己采一份样（第一个月）</h2>
+<p>选一块你熟悉、走路能到的地方，不超过 1 平方公里。</p>
+<p><strong>第一步，画范围，布点。</strong>在 QGIS 里先加一层 OpenStreetMap 底图，再画一个多边形，存成 GeoJSON。再用 <a href="https://github.com/GuojialeGeographer/GProcessing2025">SpatialSamplingPro</a> 每隔 100 米布一个点，这是我和 Mingfeng Tang 一起写的课程项目。</p>
+<div class="cp"><button type="button" data-copy="已复制">复制</button><pre><code class="language-bash">git clone https://github.com/GuojialeGeographer/GProcessing2025.git
+cd GProcessing2025
+conda create -n ssp python=3.11 -y
+conda activate ssp
+pip install -e .
+ssp sample grid --spacing 100 --aoi aoi.geojson --output points.geojson
+</code></pre></div>
+<p>先别往下走。在 QGIS 里把这个多边形另存一份，坐标系选以米为单位的那种（米兰用 EPSG:32632），再布一次：</p>
+<div class="cp"><button type="button" data-copy="已复制">复制</button><pre><code class="language-bash">ssp sample grid --spacing 100 --crs EPSG:32632 --aoi aoi_utm.geojson --output points_utm.geojson
+</code></pre></div>
+<p><code>--crs</code> 不能漏。漏了，程序会把文件里的坐标当成经纬度，几十万米成了几十万度，要布的点多得算不完，只能按 Ctrl+C 停掉。不在米兰的，坐标系怎么选见<a href="../../../writing/gds-manual/spatial-basics/#s7-1">第 7 章</a>。</p>
+<p>量一量相邻两点的实际距离，两次一样吗？</p>
+<details><summary>自己量完再看答案</summary><p>不一样。我在米兰用一块 0.7 平方公里的范围试过：用经纬度的范围，东西相邻的点隔 82.6 米，南北隔 117.4 米；换成以米为单位的坐标系，两个方向都是 100 米。</p>
+<p>原因是一度经度和一度纬度的长度不同，离赤道越远差得越多。工具把 100 米换算成度的时候，两个方向用了同一个数，也就是两种长度的平均。在米兰，一度经度约 78 公里，一度纬度约 111 公里，用平均数去算，东西就偏密，南北就偏疏。要按距离布点，就先换成以米为单位的坐标系。</p>
+</details><figure class="mf"><div role="img" aria-label="同样要求 100 米，两种范围布出来的点。"><svg viewBox="0 0 300 250" style="--w:300px"><text x="2" y="20" class="b">范围用经纬度</text><path d="M10 56h0M10 126.4h0M10 196.9h0M59.6 56h0M59.6 126.4h0M59.6 196.9h0M109.1 56h0M109.1 126.4h0M109.1 196.9h0M158.7 56h0M158.7 126.4h0M158.7 196.9h0" stroke="#D07A1F" stroke-width="9.0" stroke-linecap="round" fill="none" opacity="1"/><path d="M10 218.9L59.6 218.9M10 213.9L10 223.9M59.6 213.9L59.6 223.9" stroke="#151B24" fill="none"/><text x="34.8" y="242.9" text-anchor="middle">82.6 米</text><path d="M182.7 56L182.7 126.4M177.7 56L187.7 56M177.7 126.4L187.7 126.4" stroke="#151B24" fill="none"/><text x="194.7" y="96.2">117.4 米</text></svg><svg viewBox="0 0 300 250" style="--w:300px"><text x="2" y="20" class="b">范围用以米为单位的坐标系</text><path d="M10 56h0M10 116h0M10 176h0M70 56h0M70 116h0M70 176h0M130 56h0M130 116h0M130 176h0M190 56h0M190 116h0M190 176h0" stroke="#1B4D7A" stroke-width="9.0" stroke-linecap="round" fill="none" opacity="1"/><path d="M10 198L70 198M10 193L10 203M70 193L70 203" stroke="#151B24" fill="none"/><text x="40" y="222" text-anchor="middle">100 米</text><path d="M214 56L214 116M209 56L219 56M209 116L219 116" stroke="#151B24" fill="none"/><text x="226" y="91">100 米</text></svg></div><figcaption>同样要求 100 米，两种范围布出来的点。</figcaption></figure>
+<p><strong>第二步，把点挪到路边。</strong>网格上的点有很多落在楼里、院子里，站不到那里去。出门之前先定规则：每个点挪到离它最近的路边，挪动超过 20 米的就不要了。挪了多远、去掉了哪些，都记在点位表里。我在米兰那块地方布了 90 个点，离车行路 20 米以内的只有 47 个。练手留 20 到 30 个就够。</p>
+<p>规则定了就不改。到了现场觉得不好拍，也不能临时换地方。正式的街景研究，多半一开始就沿着路布点，见<a href="../../../writing/gds-manual/spatial-basics/#s7-5">第 7 章</a>。</p>
+<p><strong>第三步，拍照或找照片。</strong>每个点拍一张，或者在 Mapillary、KartaView 上找许可开放的照片，离点 20 米以内的才算。记下拍摄时间、朝向和来源。拍到人脸和车牌就模糊掉。到不了、找不到的，写明原因。</p>
+<p><strong>第四步，算指标。</strong>用 <a href="https://github.com/GuojialeGeographer/2026GProject">PyRestore</a> 算每张照片的三个指标：绿视率，植物占画面几成；天空占比，天空占几成；围合度，建筑、墙和围栏占几成，越高，街道看上去越封闭。这三个在自己电脑上算，不需要密钥。要装的东西大约 2 GB，第一次运行还会下载模型。安装和照片清单的写法见它的<a href="https://github.com/GuojialeGeographer/2026GProject/blob/main/USER_MANUAL.zh-CN.md">用户手册</a>。</p>
+<p><strong>第五步，人工核 20 张。</strong>随机抽 20 张，遮住算出来的数，自己先估植物占画面的几成，再对照。差得最多的 5 张写出原因：是把绿色的墙当成了树，还是冬天没有叶子？20 张是练手，正式研究要抽多少见<a href="../../../writing/gds-manual/spatial-basics/#s7-5">第 7 章</a>。</p>
+<p><strong>第六步，写数据说明</strong>，用<a href="../../../writing/gds-manual/templates/#templates-4">附录 B 的模板</a>。</p>
+<p><strong>交什么</strong>：点位、照片清单、指标表、一张地图、一页数据说明。</p>
+<p><strong>怎么算完成</strong>：另一个人看了数据说明，知道每一列是什么、缺了哪些点、能不能再分发。</p>
+<h2 id="s3-4">3.4 任务三：做完一个小问题（第二、三个月）</h2>
+<p>自己提一个四周能做完的问题，写成<a href="../../../writing/gds-manual/templates/#templates-2">问题卡</a>。要满足四条：</p>
+<ul>
+<li>数据一周之内拿得到；</li>
+<li>有一个可以比较的对照；</li>
+<li>事先写得出“看到什么结果，说明我想错了”；</li>
+<li>结果用一页纸、一张图讲得清。</li>
+</ul>
+<p>想不出来，就从下面挑一个，换成你的城市：</p>
+<ul>
+<li>学校门口 300 米以内，按直线算和按步行路网算，覆盖到的居民差多少？</li>
+<li>同一条街，夏天和冬天的街景算出来的绿视率差多少？</li>
+<li>换一份人口数据，各街道的排名会不会变？</li>
+<li>同一批街景照片，模型打分和 20 个人打分的排序有多一致？</li>
+</ul>
+<p><strong>交什么</strong>：一页结果、一张图、代码和 README。</p>
+<p><strong>怎么算完成</strong>：没有参与的人按 README，30 分钟之内重算出主要数字。</p>
+<h2 id="s3-5">3.5 怎么提问</h2>
+<p>先自己试半小时到一小时。还没有头绪就问，不要自己扛两天。问的时候写四行：</p>
+<ol>
+<li>我想做什么；</li>
+<li>实际发生了什么，报错原样贴全，不要只截一半；</li>
+<li>我本来以为会怎样；</li>
+<li>已经试过什么。</li>
+</ol>
+<p>再附上能重现问题的最小例子。比如：</p>
+<blockquote>
+<p>我想把监测站和格子连起来，<code>sjoin</code> 之后得到 0 行。我以为会有 16 行，因为在地图上看，站点就在格子里。我打印了两边的坐标系，一个是 EPSG:4326，一个是 EPSG:32632。是不是要先转换？</p>
+</blockquote>
+<p>这样问，对方看一眼就知道问题在哪，很多时候写到第三行自己就明白了。</p>
+<h2 id="first-tasks-1">三个任务的验收</h2>
+<ul class="tks">
+<li class="tk"><label><input type="checkbox" data-k="e48a930728"><span>任务一：六个问题都答了，另一个人按说明跑出了同样的数</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="24d93f8ba2"><span>任务二：点位的实际间距量过，20 张照片人工核过</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="de9f49d555"><span>任务二：数据说明写清了来源、日期、许可和缺失</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="d07be26259"><span>任务三：动手前写好了“什么结果说明我想错了”</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="e6eb5a6aed"><span>任务三：没有参与的人 30 分钟内重算出了主要数字</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="ce838538cf"><span>三个任务都记了花的时间和卡住的地方</span></label></li>
+</ul>
+</div><nav class="pn" aria-label="前后章"><a rel="prev" href="../../../writing/gds-manual/rules/"><small>上一篇，第 2 章</small>规矩</a><a class="up" href="../../../writing/gds-manual/">回到目录</a><a rel="next" href="../../../writing/gds-manual/questions/"><small>下一篇，第 4 章</small>从想法到能检验的问题</a></nav></article></main>
+<footer class="foot"><div class="wrap"><span>© 2026 郭家乐 Jiale Guo</span><a href="mailto:jiale.guo@mail.polimi.it">jiale.guo@mail.polimi.it</a><a href="../../../credits/">图片与数据来源</a></div></footer><script defer src="../../../theme.js?v=33ff0c05"></script><script type="module" src="../../../site.js?v=33ff0c05"></script></body></html>

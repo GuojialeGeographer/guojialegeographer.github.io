@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><script>try{var t=localStorage.theme}catch(e){}document.documentElement.dataset.theme=t==='dark'||!t&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'</script><style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><title>数据，地理空间数据科学自我修炼手册，郭家乐 Jiale Guo</title><meta name="description" content="地理空间数据科学自我修炼手册第 6 章：拿到手先查八样，原始文件不动，来源和许可写清楚。"><link rel="canonical" href="https://guojialegeographer.github.io/writing/gds-manual/data/"><meta property="og:type" content="website"><meta property="og:title" content="数据，地理空间数据科学自我修炼手册，郭家乐 Jiale Guo"><meta property="og:description" content="地理空间数据科学自我修炼手册第 6 章：拿到手先查八样，原始文件不动，来源和许可写清楚。"><meta property="og:url" content="https://guojialegeographer.github.io/writing/gds-manual/data/"><meta property="og:image" content="https://guojialegeographer.github.io/img/share-zh.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#FAFBFD"><link rel="icon" href="../../../favicon.svg"><link rel="alternate" type="application/rss+xml" title="成长笔记" href="../../../rss.xml"><link rel="stylesheet" href="../../../site.css?v=33ff0c05"></head>
+<body class="reading"><a class="skip" href="#main">跳到正文</a><header class="bar"><div class="wrap"><a class="brand" href="../../../"><b>郭家乐</b><span>Jiale Guo</span></a><nav aria-label="主导航"><a href="../../../">首页</a><a href="../../../about/">关于我</a><a href="../../../papers/">论文</a><a href="../../../projects/">项目</a><a href="../../../writing/" aria-current="true">成长笔记<i></i></a><a href="../../../activities/">活动</a></nav><button class="dn" type="button" hidden><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></svg><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/><path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.73 1.73 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.73 1.73 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.73 1.73 0 0 0 1.097-1.097zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z"/></svg></button><a class="lang" href="../../../en/writing/" lang="en" hreflang="en">English</a></div></header>
+<main id="main"><article class="wrap read doc"><header><p class="only" lang="en" hidden>This handbook is in Chinese. <a href="../../../en/writing/">Back to the English site</a></p><p class="crumb"><a href="../../../writing/">成长笔记</a> / <a href="../../../writing/gds-manual/">地理空间数据科学自我修炼手册</a></p><h1><small>第 6 章</small>数据</h1><p class="meta">拿到手先查八样，原始文件不动，来源和许可写清楚。</p></header><details class="toc bk" id="toc" open><summary>手册目录</summary><form class="sr" role="search" data-base="../../../writing/gds-manual/" hidden><input type="search" aria-label="搜手册" placeholder="搜手册" autocomplete="off" enterkeyhint="search"><p class="srs" role="status"></p><ol class="srl"></ol></form><ol><li><a href="../../../writing/gds-manual/"><i></i>前言和目录</a></li><li><a href="../../../writing/gds-manual/working-together/"><i>1</i>我做什么，怎么一起做事</a></li><li><a href="../../../writing/gds-manual/rules/"><i>2</i>规矩</a></li><li><a href="../../../writing/gds-manual/first-tasks/"><i>3</i>入门任务</a></li><li><a href="../../../writing/gds-manual/questions/"><i>4</i>从想法到能检验的问题</a></li><li><a href="../../../writing/gds-manual/literature/"><i>5</i>读文献</a></li><li class="on"><a href="../../../writing/gds-manual/data/" aria-current="page"><i>6</i>数据</a><ol><li><a href="#s6-1"><i>6.1</i>先查八样</a></li><li><a href="#s6-2"><i>6.2</i>容易错的几件事</a></li><li><a href="#s6-3"><i>6.3</i>原始文件只读</a></li><li><a href="#s6-4"><i>6.4</i>数据说明</a></li><li><a href="#s6-5"><i>6.5</i>代码的许可管不到数据</a></li><li><a href="#s6-6"><i>6.6</i>备份</a></li><li><a href="#data-1">用一份数据之前</a></li></ol></li><li><a href="../../../writing/gds-manual/spatial-basics/"><i>7</i>空间分析基本功</a></li><li><a href="../../../writing/gds-manual/common-analyses/"><i>8</i>三类常做的分析</a></li><li><a href="../../../writing/gds-manual/checks/"><i>9</i>检验、不确定性与敏感性</a></li><li><a href="../../../writing/gds-manual/code/"><i>10</i>代码、环境与复现</a></li><li><a href="../../../writing/gds-manual/ai/"><i>11</i>和 AI 一起工作</a></li><li><a href="../../../writing/gds-manual/figures/"><i>12</i>图与地图</a></li><li><a href="../../../writing/gds-manual/papers/"><i>13</i>写作与投稿</a></li><li><a href="../../../writing/gds-manual/communication/"><i>14</i>沟通与交付</a></li><li><a href="../../../writing/gds-manual/example/"><i>15</i>从头到尾做一遍</a></li><li><a href="../../../writing/gds-manual/path/"><i>16</i>能力清单与时间安排</a></li><li><a href="../../../writing/gds-manual/resources/"><i>17</i>工具与资源</a></li><li><a href="../../../writing/gds-manual/checklists/"><i>A</i>清单合集</a></li><li><a href="../../../writing/gds-manual/templates/"><i>B</i>模板</a></li><li><a href="../../../writing/gds-manual/changelog/"><i>C</i>修改记录与致谢</a></li><li><a href="../../../writing/gds-manual/all/"><i></i>整本放在一页</a></li></ol></details><a class="totoc" href="#toc">目录</a><div class="md"><h2 id="s6-1">6.1 先查八样</h2>
+<p>自己下载的、别人给的、AI 帮忙整理的，都一样查。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>查什么</th>
+<th>怎么查</th>
+<th>常见的错</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>完整</td>
+<td>行数和文件大小跟说明一致</td>
+<td>下载断了，只有一半</td>
+</tr>
+<tr>
+<td>能打开</td>
+<td>图形有效，没有空的几何</td>
+<td>自相交的面，面积算出负数</td>
+</tr>
+<tr>
+<td>坐标系和范围</td>
+<td>打印坐标系，叠在底图上看一眼</td>
+<td>标着一种坐标系，数字是另一种</td>
+</tr>
+<tr>
+<td>时间</td>
+<td>起止、间隔、时区</td>
+<td>差一小时，差一天，夏令时重复一小时</td>
+</tr>
+<tr>
+<td>单位和取值</td>
+<td>看最小、最大和中位数</td>
+<td>米当成毫米，湿度超过 100%</td>
+</tr>
+<tr>
+<td>缺失怎么表示</td>
+<td>查说明，再数一遍</td>
+<td>−9999、255、0 被当成真的值</td>
+</tr>
+<tr>
+<td>重复</td>
+<td>主键有没有重复</td>
+<td>合并表格后行数变多</td>
+</tr>
+<tr>
+<td>和别处对一个数</td>
+<td>总人口、总面积、已发表的平均值</td>
+<td>每一步都没报错，总数却不对</td>
+</tr>
+</tbody></table></div>
+<p>图形、坐标系、取值、缺失和重复，十几行代码就能先看个大概。时区、单位和缺失的写法，代码看不出来，要查说明。</p>
+<div class="cp"><button type="button" data-copy="已复制">复制</button><pre><code class="language-python"><span class="hk">import</span> geopandas <span class="hk">as</span> gpd
+
+<span class="hk">def</span> look(path, key=<span class="hk">None</span>):
+    <span class="hs">&quot;&quot;&quot;拿到一个图层，先看这几样。&quot;&quot;&quot;</span>
+    d = gpd.read_file(path)
+    num = d.select_dtypes(<span class="hs">&quot;number&quot;</span>)
+    print(<span class="hs">&quot;行数&quot;</span>, len(d), <span class="hs">&quot;｜坐标系&quot;</span>, d.crs)
+    print(<span class="hs">&quot;范围&quot;</span>, d.total_bounds.round(1))
+    print(<span class="hs">&quot;无效的图形&quot;</span>, (~d.geometry.is_valid).sum(), <span class="hs">&quot;个，空的&quot;</span>, d.geometry.is_empty.sum(), <span class="hs">&quot;个&quot;</span>)
+    <span class="hk">if</span> key:
+        print(<span class="hs">&quot;主键重复&quot;</span>, d[key].duplicated().sum(), <span class="hs">&quot;行&quot;</span>)
+    gaps = d.isna().sum()
+    print(<span class="hs">&quot;缺失（行）&quot;</span>, gaps[gaps &gt; 0].to_dict() <span class="hk">or</span> <span class="hs">&quot;没有&quot;</span>)
+    print(<span class="hs">&quot;写成 −9999 或 −999 的&quot;</span>, int(num.isin([-9999, -999]).sum().sum()), <span class="hs">&quot;个&quot;</span>)
+    print(num.describe(percentiles=[.01, .5, .99]).T.round(2))
+    <span class="hk">return</span> d
+
+d = look(<span class="hs">&quot;data/population_grid.geojson&quot;</span>, key=<span class="hs">&quot;grid_id&quot;</span>)
+print(<span class="hs">&quot;人口合计&quot;</span>, round(d[<span class="hs">&quot;population&quot;</span>].sum()))
+</code></pre></div>
+<p>在 geoexposure 仓库里跑，会看到 6687 行、坐标系 EPSG:32632、没有缺失和重复，人口合计 3,214,630。</p>
+<p>最后一样要自己找：官方公布的总数、年鉴、别的机构的同类数据。这一份可以对普查，<a href="https://www.istat.it/it/files/2023/02/Allegato-Citt%C3%A0-Metropolitane.pdf">ISTAT 公布的 2021 年人口</a>正好也是 3,214,630。哪怕只对上一个数，也能挡住单位、范围和口径上的大错。</p>
+<h2 id="s6-2">6.2 容易错的几件事</h2>
+<p><strong>中国的坐标。</strong>国内地图平台的坐标做过偏移，不能直接和 GPS 或 OpenStreetMap 叠在一起。高德和腾讯用 GCJ-02，百度在 GCJ-02 上又加了一层，叫 BD-09。所以从 WGS 84 到百度要走两步：WGS 84 → GCJ-02 → BD-09。只做后一步，点会差几百米。我按公开的换算公式算过：北京约 555 米，上海 487 米，深圳 606 米，西安 457 米。拿到点先叠在 OpenStreetMap 上看一眼，整体朝一个方向偏几百米，多半就是这个原因。</p>
+<figure class="mf"><div role="img" aria-label="从 WGS 84 到百度坐标要走两步，少走前一步，点就差几百米。图中是深圳的例子。"><svg viewBox="0 0 530 304" style="--w:530px"><path d="M72 178L182.3 241.4" stroke="#1B4D7A" stroke-width="1.8" fill="none"/><path d="M182.3 241.4L323.6 109.3" stroke="#1B4D7A" stroke-width="1.8" fill="none"/><path d="M72 178L213.3 45.9" stroke="#D07A1F" stroke-width="1.8" fill="none" stroke-dasharray="5 5"/><path d="M213.3 45.9L323.6 109.3" stroke="#151B24" stroke-width="1.8" fill="none" stroke-dasharray="1.5 5" stroke-linecap="round"/><circle cx="72" cy="178" r="6" fill="#151B24"/><circle cx="182.3" cy="241.4" r="6" fill="#1B4D7A"/><circle cx="323.6" cy="109.3" r="6" fill="#1B4D7A"/><circle cx="213.3" cy="45.9" r="6" fill="#D07A1F"/><text x="60" y="202" class="b" text-anchor="end">WGS 84</text><text x="186.3" y="269.4" class="b">GCJ-02（高德、腾讯）</text><text x="337.6" y="114.3" class="b">BD-09（百度），两步都做</text><text x="219.3" y="29.9" class="b">只做第二步，落在这里</text><text x="278.4" y="71.6">差 606 米</text><path d="M400 268L505 268M400 263L400 273M505 263L505 273" stroke="#151B24" fill="none"/><text x="452.5" y="292" text-anchor="middle">500 米</text></svg></div><figcaption>从 WGS 84 到百度坐标要走两步，少走前一步，点就差几百米。图中是深圳的例子。</figcaption></figure>
+<p><strong>时间后面的 Z。</strong><code>2024-07-01T14:00Z</code> 里的 Z 表示世界时，米兰夏天的当地时间是 16 点。不过有的数据写着 Z，实际填的是当地时间。查说明，再用一件知道时间的事去验证，比如早高峰出现在几点。</p>
+<p><strong>缺失不是 0。</strong>四个小时的读数是 20、30、缺失、40，平均是 30。把缺失当成 0，平均就变成 22.5。先去掉缺失再算，并写明一段时间里缺了多少就不用这一段。</p>
+<p>有的数据用一个很大的负数表示缺失。NO<sub>2</sub> 仓库里的逐小时数据有 553,836 行，其中 14,519 行写着 −9999。不去掉，平均是 −232；去掉以后是 30.7。我在那里定的规则是：一个月里有效的小时数不到 75%，这个月就不用。</p>
+<p><strong>Shapefile 的老毛病。</strong>字段名最多 10 个字符，单个文件不超过 2 GB，中文容易乱码，而且一份数据是好几个文件，少拷一个就打不开。新做的数据用 GeoPackage，大表用 Parquet。</p>
+<p><strong>数量和比例不能混着算。</strong>把一个区的人口按面积拆到格子里，加起来还是原来的人口。平均收入、绿视率这类平均值和比例不能相加。几个区要并成一个数，先想清楚要的是谁的平均，每个居民、每公顷，还是每个拍照点，再按它加权。</p>
+<h2 id="s6-3">6.3 原始文件只读</h2>
+<p>原始文件下载以后不改内容。网站给的名字看不懂的，由下载脚本统一改名，并记下原来的名字。所有处理都用代码写出来，结果放到另一个文件夹。这样错了可以从头再来。</p>
+<div class="cp"><button type="button" data-copy="已复制">复制</button><pre><code>项目名/
+├── README.md          先看这个：回答什么问题，怎么跑，结果在哪
+├── environment.yml    环境
+├── config.yml         所有参数
+├── data/
+│   ├── raw/           原始文件，只读
+│   ├── derived/       由代码从 raw 生成，随时可以重做
+│   └── README.md      每个文件的来源、日期和许可
+├── notebooks/         按 00、01、02 编号
+├── figures/           图，和画图的代码
+└── docs/              记录和草稿
+</code></pre></div>
+<p>下载也写成脚本，网址、日期、版本一起记下。文件不大的，再记一个校验值，以后能确认是不是同一份：</p>
+<div class="cp"><button type="button" data-copy="已复制">复制</button><pre><code class="language-bash">shasum -a 256 文件名        <span class="hc"># Mac</span>
+sha256sum 文件名            <span class="hc"># Linux</span>
+certutil -hashfile 文件名 SHA256   <span class="hc"># Windows</span>
+</code></pre></div>
+<h2 id="s6-4">6.4 数据说明</h2>
+<p>每份数据配一页说明，让没见过它的人也能用。<a href="../../../writing/gds-manual/templates/#templates-4">模板</a>里有十来行。最要紧的是这四件：从哪来、哪天下载的、量的是什么、能不能再分发。</p>
+<p>派生出来的文件也要说明来自哪里。下面三行摘自我的 <a href="https://github.com/GuojialeGeographer/no2-residential-exposure-milan">NO<sub>2</sub> 仓库</a>，一个文件一行：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>内容</th>
+<th>由什么生成</th>
+<th>许可</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>arpa_no2_hourly.parquet</code></td>
+<td>16 个站的逐小时 NO<sub>2</sub>，按发布时的原样</td>
+<td>ARPA Lombardia</td>
+<td>CC0 1.0</td>
+</tr>
+<tr>
+<td><code>road_length_10m.tif</code></td>
+<td>每个 10 米格子里各级道路的长度</td>
+<td>OpenStreetMap</td>
+<td>ODbL 1.0</td>
+</tr>
+<tr>
+<td><code>ndvi_mean_100m.tif</code></td>
+<td>2022–2025 年平均 NDVI</td>
+<td>Copernicus Sentinel-2</td>
+<td>Copernicus 条款</td>
+</tr>
+</tbody></table></div>
+<h2 id="s6-5">6.5 代码的许可管不到数据</h2>
+<p>仓库写着 MIT，指的是代码，数据各有各的许可。PyRestore 是一个例子：代码是 MIT，米兰的 59 张照片来自 KartaView，按 CC BY-SA 4.0 使用；深圳的百度街景不许再分发，所以仓库里只有算出来的表格，没有照片。</p>
+<p>用 OpenStreetMap 加工出来的数据库，公开时要继续用 ODbL。只是拿它画成图，写明“© OpenStreetMap contributors”就行。</p>
+<p>看不到许可的数据，默认不能再分发，先写信问。</p>
+<h2 id="s6-6">6.6 备份</h2>
+<p>重要的东西存三份，至少一份不在同一个地方。原始数据、代码、稿子分别看：代码有 Git 远程仓库，稿子有云盘，原始数据最容易漏。每学期试一次，从备份里拿一个文件出来打开，打得开才算备份。</p>
+<h2 id="data-1">用一份数据之前</h2>
+<ul class="tks">
+<li class="tk"><label><input type="checkbox" data-k="5c1d33d1ea"><span>八样都查过，记录和数据放在一起</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="38c730e972"><span>坐标系核对过，在底图上看过位置</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="e87c262988"><span>时间、时区和缺失的表示方法查过说明</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="86cb31256e"><span>至少有一个数和独立来源对上了</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="4ac6587fba"><span>原始文件只读，处理都在代码里</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="85ab305111"><span>数据说明写好了，许可允许这样用</span></label></li>
+<li class="tk"><label><input type="checkbox" data-k="72975888a2"><span>有第二份备份，并且试着打开过</span></label></li>
+</ul>
+</div><nav class="pn" aria-label="前后章"><a rel="prev" href="../../../writing/gds-manual/literature/"><small>上一篇，第 5 章</small>读文献</a><a class="up" href="../../../writing/gds-manual/">回到目录</a><a rel="next" href="../../../writing/gds-manual/spatial-basics/"><small>下一篇，第 7 章</small>空间分析基本功</a></nav></article></main>
+<footer class="foot"><div class="wrap"><span>© 2026 郭家乐 Jiale Guo</span><a href="mailto:jiale.guo@mail.polimi.it">jiale.guo@mail.polimi.it</a><a href="../../../credits/">图片与数据来源</a></div></footer><script defer src="../../../theme.js?v=33ff0c05"></script><script type="module" src="../../../site.js?v=33ff0c05"></script></body></html>

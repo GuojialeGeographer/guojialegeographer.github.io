@@ -1,0 +1,1330 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><script>try{var t=localStorage.theme}catch(e){}document.documentElement.dataset.theme=t==='dark'||!t&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'</script><style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><title>Geospatial data science for environmental health, Jiale Guo</title><meta name="description" content="Geospatial data science for environmental health. Course notes by Jiale Guo."><link rel="canonical" href="https://guojialegeographer.github.io/en/writing/environmental-health/"><meta property="og:type" content="website"><meta property="og:title" content="Geospatial data science for environmental health, Jiale Guo"><meta property="og:description" content="Geospatial data science for environmental health. Course notes by Jiale Guo."><meta property="og:url" content="https://guojialegeographer.github.io/en/writing/environmental-health/"><meta property="og:image" content="https://guojialegeographer.github.io/img/share-en.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#FAFBFD"><link rel="icon" href="../../../favicon.svg"><link rel="alternate" type="application/rss+xml" title="AI for Geospatial Data Science" href="../../../en/rss.xml"><link rel="alternate" hreflang="en" href="https://guojialegeographer.github.io/en/writing/environmental-health/"><link rel="alternate" hreflang="zh-CN" href="https://guojialegeographer.github.io/writing/environmental-health/"><link rel="stylesheet" href="../../../katex/katex.min.css"><link rel="stylesheet" href="../../../site.css?v=33ff0c05"></head>
+<body class="reading"><a class="skip" href="#main">Skip to content</a><header class="bar"><div class="wrap"><a class="brand" href="../../../en/"><b>Jiale Guo</b><span>郭家乐</span></a><nav aria-label="Main"><a href="../../../en/">Home</a><a href="../../../en/about/">About</a><a href="../../../en/papers/">Papers</a><a href="../../../en/projects/">Projects</a><a href="../../../en/writing/" aria-current="true"><span class="lo">AI for Geospatial Data Science</span><span class="sh">Notes</span><i></i></a><a href="../../../en/activities/">Activities</a></nav><button class="dn" type="button" hidden><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></svg><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/><path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.73 1.73 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.73 1.73 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.73 1.73 0 0 0 1.097-1.097zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z"/></svg></button><a class="lang" href="../../../writing/environmental-health/" lang="zh-CN" hreflang="zh-CN">中文</a></div></header>
+<main id="main"><article class="wrap read doc"><header><p class="crumb"><a href="../../../en/writing/">AI for Geospatial Data Science</a></p><h1>Geospatial data science for environmental health</h1><p class="meta">Course notes, Foundations, methods, spatial modelling, health risk assessment and cases, 3,200 words, <a href="https://guojialegeographer.github.io/books/GeospatialDS4EH/GeoDS4EH_EN.md">Markdown</a></p></header><details class="toc" id="toc" open><summary>Contents</summary><ol><li class="d0"><a href="#s1">🌏 Module 1: Foundations of Geospatial Data Science (Foundations)</a></li><li class="d1"><a href="#s2">1.0 Module Introduction &amp; Knowledge Graph</a></li><li class="d1"><a href="#s3">1.1 Health Geomatics &amp; One Health Paradigm</a></li><li class="d1"><a href="#s8">1.2 Fundamental Physics of Spatial Data: GIS Core</a></li><li class="d1"><a href="#s15">1.3 Programming Engineering: Python, Pandas &amp; OOP</a></li><li class="d1"><a href="#s20">1.4 Automated Workflow: From Script to Software</a></li><li class="d1"><a href="#s23">1.5 Version Control &amp; Collaboration (Git)</a></li><li class="d1"><a href="#s25">📊 Cross-disciplinary Terminology (Module 1)</a></li><li class="d1"><a href="#s26">🌐 Case Study Deep Dive: 1854 London Cholera</a></li><li class="d0"><a href="#s27">📉 Module 2: Statistical Inference &amp; Machine Learning Methodology (Methodology)</a></li><li class="d1"><a href="#s28">2.0 Module Introduction: Matrix of Two Cultures</a></li><li class="d1"><a href="#s29">2.1 Statistical Inference Foundations: Clearing the Fog of Randomness</a></li><li class="d1"><a href="#s35">2.2 Core Epidemiological Metrics: OR &amp; RR</a></li><li class="d1"><a href="#s38">2.3 Machine Learning Paradigm: From Pattern Recognition to Prediction</a></li><li class="d1"><a href="#s43">2.4 Model Evaluation &amp; Explainable AI (XAI)</a></li><li class="d1"><a href="#s47">📊 Cross-disciplinary Terminology (Module 2)</a></li><li class="d1"><a href="#s48">⚠️ FAQ (Methodology)</a></li><li class="d0"><a href="#s49">🌍 Module 3: Advanced Spatial Statistics &amp; Modeling</a></li><li class="d1"><a href="#s50">3.0 Module Introduction: Breaking &quot;Independence&quot;</a></li><li class="d1"><a href="#s51">3.1 Spatial Data Processing: Granularity &amp; Interpolation</a></li><li class="d1"><a href="#s55">3.2 Spatial Association: Exploring Patterns</a></li><li class="d1"><a href="#s60">3.3 Spatial Regression: Explicit Modeling</a></li><li class="d1"><a href="#s65">3.4 Geographically Weighted Regression (GWR) &amp; MGWR</a></li><li class="d1"><a href="#s70">📊 Cross-disciplinary Terminology (Module 3)</a></li><li class="d1"><a href="#s71">⚠️ FAQ (Spatial)</a></li><li class="d0"><a href="#s72">🏥 Module 4: Environmental Health Risk Assessment Models</a></li><li class="d1"><a href="#s73">4.0 Module Introduction: From &quot;Correlation&quot; to &quot;Risk&quot;</a></li><li class="d1"><a href="#s74">4.1 Theoretical Framework: IPCC Risk</a></li><li class="d1"><a href="#s76">4.2 Gold Standard: DLNM</a></li><li class="d1"><a href="#s80">4.3 Innovative Risk Indices: EHRI &amp; WMARM</a></li><li class="d1"><a href="#s83">4.4 Data Privacy &amp; Ethics</a></li><li class="d1"><a href="#s85">📊 Cross-disciplinary Terminology (Module 4)</a></li><li class="d1"><a href="#s86">⚠️ FAQ (Risk)</a></li><li class="d0"><a href="#s87">🚀 Module 5: Project &amp; Case Studies (Capstone Project &amp; Case Studies)</a></li><li class="d1"><a href="#s88">5.0 Module Introduction: From &quot;Code&quot; to &quot;Science&quot;</a></li><li class="d1"><a href="#s89">5.1 Project Workflow (The Workflow)</a></li><li class="d1"><a href="#s94">5.2 Deep Case Studies</a></li><li class="d1"><a href="#s97">5.3 Comprehensive Code Template: End-to-End Pipeline</a></li><li class="d1"><a href="#s98">📊 Cross-disciplinary Terminology (Module 5)</a></li><li class="d1"><a href="#s99">⚠️ FAQ (Project)</a></li></ol></details><a class="totoc" href="#toc">Contents</a><div class="md"><h2 id="s1">🌏 Module 1: Foundations of Geospatial Data Science (Foundations)</h2>
+<h3 id="s2">1.0 Module Introduction &amp; Knowledge Graph</h3>
+<p>This module is the cornerstone of the entire course. In environmental health research, the core challenge we face is: <strong>How to unify heterogeneous, multi-source, spatiotemporal data (environmental monitoring, clinical records, demographics) into a computable analytical framework.</strong></p>
+<p>This module is not just about teaching software operations, but establishing an engineering logic of <strong>&quot;Spatial Thinking + Computational Thinking&quot;</strong>.</p>
+<div class="fig"><svg xmlns="http://www.w3.org/2000/svg" id="mm2" class="mermaid mermaid-flowchart" viewBox="0 0 2386 863" width="100%" role="img" aria-roledescription="flowchart" data-mermaid-version="13.0.0" style="max-width:2386px;--_ff:var(--mermaid-fontFamily,Times New Roman, Songti SC, serif);--_fs:var(--mermaid-fontSize,16px);--_mb:var(--mermaid-mainBkg,#eeeeee);--_nb:var(--mermaid-nodeBorder,#999999);--_nt:var(--mermaid-nodeTextColor,color(from color(from var(--_mb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) 0 0 / 1) srgb calc(1 + -1*r) calc(1 + -1*r) calc(1 + -1*r)));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,#666666);--_ah:var(--mermaid-arrowheadColor,var(--_l));--_cb:var(--mermaid-clusterBkg,#fcfcfc);--_cs:var(--mermaid-clusterBorder,#707070);--_cw:var(--mermaid-clusterStrokeWidth,1px);--_tc:var(--mermaid-titleColor,#333333)" font-family="var(--_ff)" font-size="var(--_fs)"><g class="clusters"><g class="cluster" data-id="Theory" data-ast="s:Theory"><rect x="8" y="139" width="910" height="328" fill="var(--_cb)" stroke="var(--_cs)" stroke-width="var(--_cw)"/><text class="cluster-label" fill="var(--_tc)" x="463" y="161" text-anchor="middle">Theoretical Paradigm: Health Geomatics</text></g><g class="cluster" data-id="GIS" data-ast="s:GIS"><rect x="968" y="139" width="450" height="716" fill="var(--_cb)" stroke="var(--_cs)" stroke-width="var(--_cw)"/><text class="cluster-label" fill="var(--_tc)" x="1193" y="161" text-anchor="middle">Spatial Benchmark: The 'Where'</text></g><g class="cluster" data-id="Eng" data-ast="s:Eng"><rect x="1468" y="139" width="910" height="311" fill="var(--_cb)" stroke="var(--_cs)" stroke-width="var(--_cw)"/><text class="cluster-label" fill="var(--_tc)" x="1923" y="161" text-anchor="middle">Data Engineering: The 'How'</text></g></g><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_HG_Det_0" data-ast="e:HG&gt;Det"><path d="M540,219L540,239A5,5 0 0,1 535,244L353,244A5,5 0 0,0 348,249L348,262" fill="none"/><path class="marker" d="M348,269L344,261L352,261Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Det_Bio_0" data-ast="e:Det&gt;Bio"><path d="M310,333L310,353A5,5 0 0,1 305,358L123,358A5,5 0 0,0 118,363L118,376" fill="none"/><path class="marker" d="M118,383L114,375L122,375Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Det_Env_0" data-ast="e:Det&gt;Env"><path d="M348,333L348,376" fill="none"/><path class="marker" d="M348,383L344,375L352,375Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Det_Behav_0" data-ast="e:Det&gt;Behav"><path d="M386,333L386,353A5,5 0 0,0 391,358L573,358A5,5 0 0,1 578,363L578,376" fill="none"/><path class="marker" d="M578,383L574,375L582,375Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_HG_OH_0" data-ast="e:HG&gt;OH"><path d="M616,219L616,239A5,5 0 0,0 621,244L803,244A5,5 0 0,1 808,249L808,270.5" fill="none"/><path class="marker" d="M808,277.5L804,269.5L812,269.5Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_OH_Zoon_0" data-ast="e:OH&gt;Zoon"><path d="M808,324.5L808,376" fill="none"/><path class="marker" d="M808,383L804,375L812,375Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Earth_Geoid_0" data-ast="e:Earth&gt;Geoid"><path d="M1193,219L1193,262" fill="none"/><path class="marker" d="M1193,269L1189,261L1197,261Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Geoid_Ellip_0" data-ast="e:Geoid&gt;Ellip"><path d="M1193,316L1193,359" fill="none"/><path class="marker" d="M1193,366L1189,358L1197,358Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Ellip_Datum_0" data-ast="e:Ellip&gt;Datum"><path d="M1193,413L1193,456" fill="none"/><path class="marker" d="M1193,463L1189,455L1197,455Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Datum_Proj_0" data-ast="e:Datum&gt;Proj"><path d="M1193,510L1193,553" fill="none"/><path class="marker" d="M1193,560L1189,552L1197,552Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Proj_CRS_0" data-ast="e:Proj&gt;CRS"><path d="M1193,607L1193,650" fill="none"/><path class="marker" d="M1193,657L1189,649L1197,649Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_CRS_WGS84_0" data-ast="e:CRS&gt;WGS84"><path d="M1155,721L1155,741A5,5 0 0,1 1150,746L1083,746A5,5 0 0,0 1078,751L1078,764" fill="none"/><path class="marker" d="M1078,771L1074,763L1082,763Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_CRS_UTM_0" data-ast="e:CRS&gt;UTM"><path d="M1231,721L1231,741A5,5 0 0,0 1236,746L1303,746A5,5 0 0,1 1308,751L1308,764" fill="none"/><path class="marker" d="M1308,771L1304,763L1312,763Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Py_Pandas_0" data-ast="e:Py&gt;Pandas"><path d="M1770,219L1770,239A5,5 0 0,1 1765,244L1583,244A5,5 0 0,0 1578,249L1578,262" fill="none"/><path class="marker" d="M1578,269L1574,261L1582,261Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Py_PyQGIS_0" data-ast="e:Py&gt;PyQGIS"><path d="M1808,219L1808,262" fill="none"/><path class="marker" d="M1808,269L1804,261L1812,261Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Py_OOP_0" data-ast="e:Py&gt;OOP"><path d="M1846,219L1846,239A5,5 0 0,0 1851,244L2033,244A5,5 0 0,1 2038,249L2038,262" fill="none"/><path class="marker" d="M2038,269L2034,261L2042,261Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_OOP_Class_0" data-ast="e:OOP&gt;Class"><path d="M2000,333L2000,353A5,5 0 0,1 1995,358L1928,358A5,5 0 0,0 1923,363L1923,376" fill="none"/><path class="marker" d="M1923,383L1919,375L1927,375Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_OOP_Instance_0" data-ast="e:OOP&gt;Instance"><path d="M2076,333L2076,353A5,5 0 0,0 2081,358L2148,358A5,5 0 0,1 2153,363L2153,376" fill="none"/><path class="marker" d="M2153,383L2149,375L2157,375Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Version_Git_0" data-ast="e:Version&gt;Git"><path d="M2268,219L2268,262" fill="none"/><path class="marker" d="M2268,269L2264,261L2272,261Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Core_Theory_0" data-ast="e:Core&gt;Theory"><path d="M1155,89L1155,109A5,5 0 0,1 1150,114L468,114A5,5 0 0,0 463,119L463,132" fill="none"/><path class="marker" d="M463,139L459,131L467,131Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Core_GIS_0" data-ast="e:Core&gt;GIS"><path d="M1193,89L1193,132" fill="none"/><path class="marker" d="M1193,139L1189,131L1197,131Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_Core_Eng_0" data-ast="e:Core&gt;Eng"><path d="M1231,89L1231,109A5,5 0 0,0 1236,114L1918,114A5,5 0 0,1 1923,119L1923,132" fill="none"/><path class="marker" d="M1923,139L1919,131L1927,131Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="Core" data-ast="n:Core" transform="translate(1193,48.5)"><rect x="-90" y="-40.5" width="180" height="81" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-11.5">Foundations of</tspan><tspan x="0" y="5.5">Spatial Analysis</tspan><tspan x="0" y="22.5">for Env. Health</tspan></text></g><g class="node default" data-id="HG" data-ast="n:HG" transform="translate(578,195.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">Health Geomatics</text></g><g class="node default" data-id="Det" data-ast="n:Det" transform="translate(348,301)"><rect x="-90" y="-32" width="180" height="64" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">Determinants of</tspan><tspan x="0" y="14">Health</tspan></text></g><g class="node default" data-id="Bio" data-ast="n:Bio" transform="translate(118,406.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">Biology/Genetics</text></g><g class="node default" data-id="Env" data-ast="n:Env" transform="translate(348,415)"><rect x="-90" y="-32" width="180" height="64" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">Environmental</tspan><tspan x="0" y="14">Factors 9.8%</tspan></text></g><g class="node default" data-id="Behav" data-ast="n:Behav" transform="translate(578,406.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">Behavior/Society</text></g><g class="node default" data-id="OH" data-ast="n:OH" transform="translate(808,301)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">One Health</text></g><g class="node default" data-id="Zoon" data-ast="n:Zoon" transform="translate(808,406.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">Zoonosis</text></g><g class="node default" data-id="Earth" data-ast="n:Earth" transform="translate(1193,195.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">Earth Model</text></g><g class="node default" data-id="Geoid" data-ast="n:Geoid" transform="translate(1193,292.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">Geoid</text></g><g class="node default" data-id="Ellip" data-ast="n:Ellip" transform="translate(1193,389.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">Ellipsoid</text></g><g class="node default" data-id="Datum" data-ast="n:Datum" transform="translate(1193,486.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">Datum</text></g><g class="node default" data-id="Proj" data-ast="n:Proj" transform="translate(1193,583.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">Projection</text></g><g class="node default" data-id="CRS" data-ast="n:CRS" transform="translate(1193,689)"><rect x="-90" y="-32" width="180" height="64" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">Coordinate</tspan><tspan x="0" y="14">Reference System</tspan></text></g><g class="node default" data-id="WGS84" data-ast="n:WGS84" transform="translate(1078,803)"><rect x="-90" y="-32" width="180" height="64" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">WGS84: Lon/Lat /</tspan><tspan x="0" y="14">Positioning</tspan></text></g><g class="node default" data-id="UTM" data-ast="n:UTM" transform="translate(1308,803)"><rect x="-90" y="-32" width="180" height="64" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">UTM: Meters /</tspan><tspan x="0" y="14">Measurement</tspan></text></g><g class="node default" data-id="Py" data-ast="n:Py" transform="translate(1808,195.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">Python Ecosystem</text></g><g class="node default" data-id="Pandas" data-ast="n:Pandas" transform="translate(1578,301)"><rect x="-90" y="-32" width="180" height="64" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">Pandas: Tabular</tspan><tspan x="0" y="14">Processing</tspan></text></g><g class="node default" data-id="PyQGIS" data-ast="n:PyQGIS" transform="translate(1808,301)"><rect x="-90" y="-32" width="180" height="64" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">PyQGIS: Spatial</tspan><tspan x="0" y="14">Automation</tspan></text></g><g class="node default" data-id="OOP" data-ast="n:OOP" transform="translate(2038,301)"><rect x="-90" y="-32" width="180" height="64" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">Object-Oriented</tspan><tspan x="0" y="14">Programming</tspan></text></g><g class="node default" data-id="Class" data-ast="n:Class" transform="translate(1923,406.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">Class: Mold</text></g><g class="node default" data-id="Instance" data-ast="n:Instance" transform="translate(2153,406.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">Instance: Entity</text></g><g class="node default" data-id="Version" data-ast="n:Version" transform="translate(2268,195.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">Version Control</text></g><g class="node default" data-id="Git" data-ast="n:Git" transform="translate(2268,301)"><rect x="-90" y="-32" width="180" height="64" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">Git: Collaboration</tspan><tspan x="0" y="14">&amp; Rollback</tspan></text></g></g></svg></div>
+<hr>
+<h3 id="s3">1.1 Health Geomatics &amp; One Health Paradigm</h3>
+<h4 id="s4">🌍 Background &amp; Significance</h4>
+<p>Traditional epidemiology focuses on biological mechanisms (e.g., how a virus infects cells). <strong>Health Geomatics</strong>, on the other hand, focuses on how <strong>&quot;Location&quot;</strong> serves as an exposure proxy effectively influencing health outcomes.</p>
+<ul>
+<li><strong>GISChat Perspective</strong>: The COVID-19 pandemic made health geography &quot;tangible&quot;. Health codes and epidemic maps are essentially real-time visualizations of spatial data.</li>
+<li><strong>Course Perspective</strong>: The weight of environmental impact on health (~10%) is comparable to that of the medical system (~11%), but the marginal cost of improving the environment is often lower than advancing medical technology, thus holding extremely high public health value.</li>
+</ul>
+<h4 id="s5">📐 Core Concepts</h4>
+<h5 id="s6">1. Determinants of Health</h5>
+<ul>
+<li><strong>Basic Layer</strong>: Health is not just &quot;not being sick&quot;; it is influenced by multiple factors.</li>
+<li><strong>Professional Layer</strong> (Rainbow Model):<ol>
+<li><strong>Core Layer</strong>: Age, sex, genetics (unchangeable).</li>
+<li><strong>Individual Layer</strong>: Lifestyle (smoking, diet, exercise).</li>
+<li><strong>Community Layer</strong>: Social networks, education, work environment.</li>
+<li><strong>Macro Layer</strong>: Socioeconomic, cultural, environmental policies.</li>
+</ol>
+</li>
+<li><strong>Application Layer</strong>: When modeling, if we want to study the impact of &quot;air pollution (environment)&quot; on &quot;lung cancer (health)&quot;, we must control for <strong>age, smoking history, income level</strong> as <strong>Confounders</strong>; otherwise, the conclusions are unreliable.</li>
+</ul>
+<h5 id="s7">2. One Health</h5>
+<ul>
+<li><strong>Definition</strong>: Human health, animal health, and environmental health are an inseparable whole.</li>
+<li><strong>In-depth Analysis</strong>:<ul>
+<li><strong>Zoonosis</strong>: Over 80% of emerging infectious diseases come from various animals (e.g., SARS-CoV-2, MERS).</li>
+<li><strong>Reverse Zoonosis</strong>: Transmission from humans to animals (e.g., human to mink). This is often overlooked in environmental health but is crucial for monitoring virus mutation reservoirs.</li>
+<li><strong>Interdisciplinary</strong>: By using GIS to track the overlap between wildlife migration routes and human settlements, spillover risks can be predicted.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="s8">1.2 Fundamental Physics of Spatial Data: GIS Core</h3>
+<h4 id="s9">🧪 Technical Principles: Math Transformation from Earth to Map</h4>
+<p>Before performing any distance calculation (e.g.: How many meters is this patient from the nearest chemical plant?), the <strong>Coordinate Reference System (CRS)</strong> problem must be solved.</p>
+<h5 id="s10">1. Foundations of Geodesy</h5>
+<ul>
+<li><strong>Geoid</strong>: The true, gravity-equipotential shape of the Earth (like a bumpy potato). It is too complex to be directly used for mathematical calculations.</li>
+<li><strong>Ellipsoid</strong>: For computational convenience, a regular ellipsoid is used to fit the Earth (e.g., GRS80).</li>
+<li><strong>Datum</strong>: &quot;Anchors&quot; the ellipsoid to a specific location on Earth.<ul>
+<li><em>Geocentric Datum</em> (e.g., WGS84): Anchored at the Earth&#39;s center of mass, suitable for global positioning.</li>
+<li><em>Local Datum</em> (e.g., ED50): Anchored at a specific surface area, providing higher accuracy within that region.</li>
+</ul>
+</li>
+</ul>
+<h5 id="s11">2. Projection</h5>
+<p>The process of tearing the 3D surface and flattening it onto a 2D plane. <strong>All projections cause distortion</strong>, and one must choose which properties to preserve (conformal, equal-area, equidistant) based on needs.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th align="left">Feature</th>
+<th align="left"><strong>WGS84 (EPSG:4326)</strong></th>
+<th align="left"><strong>UTM (e.g., Zone 32N - EPSG:32632)</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Type</strong></td>
+<td align="left">Geographic Coordinate System</td>
+<td align="left">Projected Coordinate System</td>
+</tr>
+<tr>
+<td align="left"><strong>Unit</strong></td>
+<td align="left"><strong>Degrees</strong></td>
+<td align="left"><strong>Meters</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>Coordinate</strong></td>
+<td align="left">Longitude, Latitude (Lon, Lat)</td>
+<td align="left">Easting, Northing</td>
+</tr>
+<tr>
+<td align="left"><strong>Use Case</strong></td>
+<td align="left">Data Storage, GPS, Visualization</td>
+<td align="left"><strong>Distance Calc, Area Calc, Spatial Analysis</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>Env Health App</strong></td>
+<td align="left">Recording patient/station locs</td>
+<td align="left">Computing Buffers, Interpolation, Density</td>
+</tr>
+</tbody></table></div>
+<p><strong>⚠️ Severe Warning</strong>: Never calculate Euclidean distance or buffers in the WGS84 (Degree) coordinate system! Because the spacing of longitude lines changes with latitude, 1 degree represents a completely different actual distance at the equator vs. the North Pole. <strong>Must reproject to UTM</strong>.</p>
+<h4 id="s12">💻 Practical Guide: Data Models &amp; QGIS</h4>
+<h5 id="s13">1. Data Models</h5>
+<ul>
+<li><strong>Vector</strong>: Discrete objects.<ul>
+<li><em>Point</em>: Monitoring stations, case addresses.</li>
+<li><em>Line</em>: Rivers, road networks (for calculating traffic pollution exposure).</li>
+<li><em>Polygon</em>: Administrative divisions (for statistics on incidence rates), lakes.</li>
+<li><em>Format</em>: <strong>Shapefile</strong> (old standard, multi-file, 10-char column limit), <strong>GeoPackage</strong> (new standard, single file, SQLite-based).</li>
+</ul>
+</li>
+<li><strong>Raster</strong>: Continuous fields.<ul>
+<li><em>Examples</em>: Satellite-derived PM<sub>2.5</sub> concentration maps, Land Surface Temperature (LST), Digital Elevation Models (DEM).</li>
+<li><em>Structure</em>: Matrix, where each Pixel has a value.</li>
+</ul>
+</li>
+</ul>
+<h5 id="s14">2. Relationship between QGIS and Python</h5>
+<p>QGIS is open-source GIS software. Its core is written in C++, but it provides a powerful Python API (<strong>PyQGIS</strong>).</p>
+<ul>
+<li><strong>Why use PyQGIS?</strong><ul>
+<li><strong>Automation</strong>: If your research involves 100 provinces in Italy and each province needs the same buffer analysis, manual clicking is deadly; a Python loop takes just 1 second.</li>
+<li><strong>Reproducibility</strong>: Code records your analysis steps; mouse clicks cannot be peer-reviewed.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="s15">1.3 Programming Engineering: Python, Pandas &amp; OOP</h3>
+<h4 id="s16">📐 Core Concepts: Object-Oriented Programming (OOP)</h4>
+<p>In environmental health modeling, data structures are very complex. OOP provides a way to organize code, making it more readable and maintainable.</p>
+<h5 id="s17">1. Class &amp; Instance</h5>
+<ul>
+<li><strong>Basic Layer</strong>:<ul>
+<li><strong>Class</strong> = Cookie mold. It defines the shape and rules.</li>
+<li><strong>Instance</strong> = The cookie pressed from the mold. Each one is an independent entity.</li>
+</ul>
+</li>
+<li><strong>Professional Layer</strong>:<ul>
+<li>Classes define <strong>Attributes</strong> (data) and <strong>Methods</strong> (behaviors).</li>
+<li>The <code>self</code> keyword in Python refers to &quot;the instance itself&quot;.</li>
+</ul>
+</li>
+</ul>
+<h5 id="s18">2. Application in this Course</h5>
+<p>We need to build custom objects to handle specific spatiotemporal data. For example, defining a <code>StudyArea</code> class.</p>
+<h4 id="s19">💻 Code Practice: Building an Environmental Health Analysis Class</h4>
+<p>This example shows how to define a class to manage environmental data and include simple analysis methods.</p>
+<pre><code class="language-python"><span class="hk">import</span> numpy <span class="hk">as</span> np
+<span class="hk">import</span> pandas <span class="hk">as</span> pd
+
+<span class="hk">class</span> EnvironmentalExposure:
+    <span class="hs">&quot;&quot;&quot;
+    Class for managing environmental exposure data.
+    Contains methods for data loading, cleaning, and risk classification.
+    &quot;&quot;&quot;</span>
+    
+    <span class="hk">def</span> __init__(self, dataset_name, pollutant_type, threshold):
+        <span class="hs">&quot;&quot;&quot;
+        Constructor: Initialize instance attributes
+        :param dataset_name: Name of dataset (str)
+        :param pollutant_type: Type of pollutant, e.g., &#39;NO2&#39;, &#39;PM<sub>2.5</sub>&#39; (str)
+        :param threshold: Risk threshold, values above this are considered high risk (float)
+        &quot;&quot;&quot;</span>
+        self.name = dataset_name
+        self.pollutant = pollutant_type
+        self.threshold = threshold
+        self.data = <span class="hk">None</span>  <span class="hc"># Placeholder, load data later</span>
+        print(f<span class="hs">&quot;Initializing Project: {self.name} | Pollutant: {self.pollutant}&quot;</span>)
+
+    <span class="hk">def</span> load_data(self, data_list):
+        <span class="hs">&quot;&quot;&quot;
+        Simulate data loading method
+        :param data_list: List containing measurement values (list)
+        &quot;&quot;&quot;</span>
+        self.data = np.array(data_list)
+        print(f<span class="hs">&quot;Data loaded, total {len(self.data)} records.&quot;</span>)
+
+    <span class="hk">def</span> analyze_risk(self):
+        <span class="hs">&quot;&quot;&quot;
+        Analysis method: Calculate exceedance rate
+        :return: Proportion of days exceeding threshold (float)
+        &quot;&quot;&quot;</span>
+        <span class="hk">if</span> self.data <span class="hk">is</span> <span class="hk">None</span>:
+            <span class="hk">raise</span> ValueError(<span class="hs">&quot;Data not loaded! Please call load_data() first.&quot;</span>)
+        
+        <span class="hc"># Vectorization - much faster than loops</span>
+        exceedance = self.data &gt; self.threshold
+        num_exceed = np.sum(exceedance)
+        rate = num_exceed / len(self.data)
+        
+        <span class="hk">return</span> rate
+
+<span class="hc"># --- Usage Example ---</span>
+<span class="hc"># 1. Instantiate Object (Instance)</span>
+milan_study = EnvironmentalExposure(<span class="hs">&quot;Milan_2024&quot;</span>, <span class="hs">&quot;PM<sub>10</sub>&quot;</span>, 50.0)
+
+<span class="hc"># 2. Simulate some environmental monitoring data (assume ug/m3)</span>
+sensor_data = [45.2, 55.6, 62.1, 48.9, 30.5, 120.0, 49.9]
+
+<span class="hc"># 3. Call methods</span>
+milan_study.load_data(sensor_data)
+risk_rate = milan_study.analyze_risk()
+
+print(f<span class="hs">&quot;High Risk Exposure Rate: {risk_rate:.2%}&quot;</span>) 
+<span class="hc"># Output: 42.86%</span>
+</code></pre>
+<hr>
+<h3 id="s20">1.4 Automated Workflow: From Script to Software</h3>
+<h4 id="s21">🧪 Technical Principles: Encapsulation</h4>
+<ul>
+<li><strong>Problem</strong>: Beginners often write thousands of lines of code in a single <code>main.py</code>, making it hard to debug.</li>
+<li><strong>Solution</strong>: <strong>Encapsulation</strong>. Strip specific functions (like &quot;Read Shapefile&quot;, &quot;Calculate NDVI&quot;, &quot;Export Report&quot;) into independent functions or script files.</li>
+<li><strong>Best Practice</strong>:<ul>
+<li><code>data_loader.py</code>: Specifically for reading various weird data formats.</li>
+<li><code>preprocessing.py</code>: Specifically for cleaning, deduplication, filling missing values.</li>
+<li><code>analysis.py</code>: Core algorithms.</li>
+<li><code>main.py</code>: Responsible for scheduling the above modules, contains no specific logic.</li>
+</ul>
+</li>
+</ul>
+<h4 id="s22">💻 Practical Guide: PyQGIS Batch Script</h4>
+<p>This is a typical PyQGIS script for running in the QGIS internal console. It demonstrates how to iterate through every feature in a layer, which is very common in tasks like &quot;Calculate average temperature for each city&quot;.</p>
+<pre><code class="language-python"><span class="hc"># Must run in QGIS Python Console</span>
+<span class="hk">from</span> qgis.core <span class="hk">import</span> (
+    QgsProject,
+    QgsVectorLayer,
+    QgsFeature
+)
+
+<span class="hk">def</span> list_features_attributes(layer_name, attribute_name):
+    <span class="hs">&quot;&quot;&quot;
+    Print all values of a specific column in a specified layer
+    &quot;&quot;&quot;</span>
+    <span class="hc"># 1. Get layers in current project</span>
+    layers = QgsProject.instance().mapLayersByName(layer_name)
+    
+    <span class="hk">if</span> <span class="hk">not</span> layers:
+        print(f<span class="hs">&quot;Error: Layer &#39;{layer_name}&#39; not found&quot;</span>)
+        <span class="hk">return</span>
+        
+    layer = layers[0] <span class="hc"># Get the first matching layer</span>
+    
+    <span class="hc"># 2. Iterate Features</span>
+    <span class="hc"># getFeatures() returns an iterator, very memory efficient</span>
+    print(f<span class="hs">&quot;Reading layer: {layer.name()}...&quot;</span>)
+    count = 0
+    <span class="hk">for</span> feature <span class="hk">in</span> layer.getFeatures():
+        <span class="hc"># Get attribute value</span>
+        val = feature[attribute_name]
+        print(f<span class="hs">&quot;Feature ID {feature.id()}: {attribute_name} = {val}&quot;</span>)
+        count += 1
+        <span class="hk">if</span> count &gt;= 5: <span class="hk">break</span> <span class="hc"># Print only first 5 as example</span>
+
+<span class="hc"># Assume you have loaded a layer named &quot;Lombardy_Municipalities&quot;</span>
+<span class="hc"># and it has a column named &quot;NAME&quot;</span>
+<span class="hc"># list_features_attributes(&quot;Lombardy_Municipalities&quot;, &quot;NAME&quot;)</span>
+</code></pre>
+<hr>
+<h3 id="s23">1.5 Version Control &amp; Collaboration (Git)</h3>
+<h4 id="s24">⚠️ Common Issues &amp; Solutions</h4>
+<p>In scientific projects, Git is not just a backup tool, but a <strong>&quot;Time Machine&quot;</strong>.</p>
+<ol>
+<li><strong>Why need Git?</strong><ul>
+<li>Avoid filenames like <code>thesis_final_v2_really_final_modified.doc</code>.</li>
+<li>When code breaks, one-click revert to yesterday&#39;s working version.</li>
+</ul>
+</li>
+<li><strong>Core Commands</strong>:<ul>
+<li><code>git init</code>: Initialize repository.</li>
+<li><code>git add .</code>: Put files into Staging Area.</li>
+<li><code>git commit -m &quot;msg&quot;</code>: Save snapshot (this is a version).</li>
+<li><code>git push</code>: Upload to GitHub.</li>
+<li><code>git pull</code>: <strong>Golden Rule</strong>. Before starting work every day, must Pull first to prevent overwriting teammates&#39; code.</li>
+</ul>
+</li>
+<li><strong>Conflict</strong>:<ul>
+<li>When two people modify the same line of code, Git cannot automatically merge.</li>
+<li><strong>Solution</strong>: Manually open the file, keep the needed code, delete Git&#39;s markers (<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code>), and Re-commit.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3 id="s25">📊 Cross-disciplinary Terminology (Module 1)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th align="left">Term (English)</th>
+<th align="left">Data Science / CS Perspective</th>
+<th align="left">Epidemiology / Env. Sci Perspective</th>
+<th align="left">GIS Perspective</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Instance</strong></td>
+<td align="left">Object in memory</td>
+<td align="left">A specific sample/case</td>
+<td align="left">A geographic feature (Point/Polygon)</td>
+</tr>
+<tr>
+<td align="left"><strong>Attribute</strong></td>
+<td align="left">Member variable of an object</td>
+<td align="left">Covariate / Risk Factor</td>
+<td align="left">Field / Column in Attribute Table</td>
+</tr>
+<tr>
+<td align="left"><strong>Join</strong></td>
+<td align="left">Merge / Join</td>
+<td align="left">Record Linkage</td>
+<td align="left">Spatial Join</td>
+</tr>
+<tr>
+<td align="left"><strong>Resolution</strong></td>
+<td align="left">Data precision / granularity</td>
+<td align="left">Aggregation Level</td>
+<td align="left">Spatial Resolution</td>
+</tr>
+<tr>
+<td align="left"><strong>Noise</strong></td>
+<td align="left">Random error in data</td>
+<td align="left">Confounder / Measurement Error</td>
+<td align="left">Geometric topology error / Image noise</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3 id="s26">🌐 Case Study Deep Dive: 1854 London Cholera</h3>
+<ul>
+<li><strong>Problem Definition</strong>: Is cholera transmitted via &quot;miasma (air)&quot; or other pathways?</li>
+<li><strong>Data Collection</strong>: Dr. John Snow manually recorded the address of every death case (point data) and the location of water pumps (point data).</li>
+<li><strong>Analysis Method</strong>: <strong>Spatial Overlay</strong>. He marked cases on the map and found cases highly clustered around the Broad Street pump.</li>
+<li><strong>Result Interpretation</strong>: This is a <strong>Location-based Inference</strong>. Although <em>Vibrio cholerae</em> hadn&#39;t been discovered yet, the spatial pattern strongly pointed to waterborne transmission.</li>
+<li><strong>Intervention</strong>: Removed the pump handle (cut off the exposure source).</li>
+<li><strong>Modern Implication</strong>: This is the prototype of Health Geomatics. Today we use GIS software instead of hand-drawn maps and complex statistical models instead of naked eyes, but the core logic remains unchanged — <strong>Finding disease causes through spatial patterns</strong>.</li>
+</ul>
+<hr>
+<h2 id="s27">📉 Module 2: Statistical Inference &amp; Machine Learning Methodology (Methodology)</h2>
+<h3 id="s28">2.0 Module Introduction: Matrix of Two Cultures</h3>
+<p>In Environmental Health Data Science, we use two philosophical systems simultaneously:</p>
+<ol>
+<li><strong>Inference</strong>: From Statistics/Epidemiology. Focuses on <strong>&quot;Why&quot;</strong> (What is the mechanism of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span></span></span></span> on <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi></mrow><annotation encoding="application/x-tex">Y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">Y</span></span></span></span>? Is the correlation significant?). Emphasis on parameter estimation, confidence intervals, and hypothesis testing.</li>
+<li><strong>Prediction</strong>: From CS/Machine Learning. Focuses on <strong>&quot;What&quot;</strong> (Given <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span></span></span></span>, can we accurately predict <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi></mrow><annotation encoding="application/x-tex">Y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">Y</span></span></span></span>?). Emphasis on generalization, accuracy, and overfitting control.</li>
+</ol>
+<p>The goal of this module is to fuse them: Use statistical rigor to screen variables, and use the powerful fitting ability of machine learning to build models.</p>
+<hr>
+<h3 id="s29">2.1 Statistical Inference Foundations: Clearing the Fog of Randomness</h3>
+<h4 id="s30">📐 Core Concepts: Hypothesis Testing</h4>
+<h5 id="s31">1. Logic of Falsificationism</h5>
+<p>Science cannot &quot;prove&quot; a theory is absolutely correct via data, only that it has &quot;not yet been falsified&quot;.</p>
+<ul>
+<li><strong>Null Hypothesis (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">H_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>)</strong>: Default stance. E.g.: &quot;Air pollution has <strong>no</strong> relationship with lung cancer&quot; (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\beta = 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>).</li>
+<li><strong>Alternative Hypothesis (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">H_1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>)</strong>: The stance we try to find evidence to support. E.g.: &quot;Air pollution <strong>has</strong> a relationship with lung cancer&quot; (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo mathvariant="normal">≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\beta \neq 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel"><span class="mrel"><span class="mord katex-vbox"><span class="katex-thinbox"><span class="rlap"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="katex-inner"><span class="mord"><span class="mrel"></span></span></span><span class="katex-fix"></span></span></span></span></span><span class="mspace nobreak"></span><span class="mrel">=</span></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>).</li>
+</ul>
+<h5 id="s32">2. Decision Rules &amp; Error Types</h5>
+<p>This is the most sensitive part of environmental health decision-making.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th align="left">Reality \ Decision</th>
+<th align="left"><strong>Reject <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">H_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> (Think Harmful)</strong></th>
+<th align="left"><strong>Do Not Reject <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">H_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> (Think Harmless)</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">H_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> True (Safe)</strong></td>
+<td align="left"><strong>Type I Error</strong> <br> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span> (False Positive)<br> <em>Result: Panic, wasted costs</em></td>
+<td align="left">Correct Decision <br> (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">1-\alpha</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span>)</td>
+</tr>
+<tr>
+<td align="left"><strong><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">H_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> False (Harmful)</strong></td>
+<td align="left">Correct Decision (Power) <br> (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">1-\beta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span></span></span></span>)</td>
+<td align="left"><strong>Type II Error</strong> <br> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">\beta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span></span></span></span> (False Negative) <br> <em>Result: Missed risk, public health damage</em></td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>P-value</strong>: The probability of observing the current data (or more extreme data) given <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">H_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> is true.<ul>
+<li><strong>Misconception Warning</strong>: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>&gt;</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">P &gt; 0.05</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7224em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.05</span></span></span></span> <strong>does not</strong> mean <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">H_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> is true! It only means &quot;Not enough evidence&quot;. Just like &quot;released due to lack of evidence&quot; <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo mathvariant="normal">≠</mo></mrow><annotation encoding="application/x-tex">\neq</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mrel"><span class="mrel"><span class="mord katex-vbox"><span class="katex-thinbox"><span class="rlap"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="katex-inner"><span class="mord"><span class="mrel"></span></span></span><span class="katex-fix"></span></span></span></span></span><span class="mspace nobreak"></span><span class="mrel">=</span></span></span></span></span> &quot;declared innocent&quot;.</li>
+</ul>
+</li>
+</ul>
+<h5 id="s33">3. Confidence Interval (CI)</h5>
+<p>Provides more info than P-value.</p>
+<ul>
+<li><strong>Definition</strong>: If we resample 100 times, the calculated interval will contain the true population parameter 95 times.</li>
+<li><strong>Application</strong>: If 95% CI of Odds Ratio is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>0.9</mn><mo separator="true">,</mo><mn>1.5</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0.9, 1.5]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">0.9</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1.5</span><span class="mclose">]</span></span></span></span>, since it includes <strong>1</strong> (null value), the result is not significant. If <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>1.1</mn><mo separator="true">,</mo><mn>1.5</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[1.1, 1.5]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">1.1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1.5</span><span class="mclose">]</span></span></span></span>, it significantly increases risk.</li>
+</ul>
+<h4 id="s34">💻 Practical Guide: Choice of Statistical Test &amp; Python Implementation</h4>
+<p>How to choose the right test for your data? Follow this <strong>Decision Tree</strong>:</p>
+<ol>
+<li><strong>Data Type</strong>? (Continuous vs Categorical)</li>
+<li><strong>Groups</strong>? (1, 2, &gt;2)</li>
+<li><strong>Distribution</strong>? (Normal vs Non-normal -&gt; Parametric vs Non-parametric)</li>
+<li><strong>Independence</strong>? (Paired vs Independent -&gt; Same person different times vs Different people)</li>
+</ol>
+<pre><code class="language-python"><span class="hk">import</span> numpy <span class="hk">as</span> np
+<span class="hk">from</span> scipy <span class="hk">import</span> stats
+
+<span class="hc"># Simulated Data: Daily average PM<sub>2.5</sub> for two cities</span>
+<span class="hc"># City A (Industrial): Normal distribution</span>
+city_a = np.random.normal(loc=55, scale=10, size=100)
+<span class="hc"># City B (Eco): Normal distribution</span>
+city_b = np.random.normal(loc=45, scale=10, size=100)
+
+<span class="hc"># 1. Normality Test (Shapiro-Wilk)</span>
+<span class="hc"># H0: Data follows normal distribution</span>
+shapiro_a = stats.shapiro(city_a)
+shapiro_b = stats.shapiro(city_b)
+
+print(f<span class="hs">&quot;City A Normality P-value: {shapiro_a.pvalue:.4f}&quot;</span>)
+
+<span class="hc"># 2. Homogeneity of Variance (Levene test)</span>
+<span class="hc"># H0: Variances are equal</span>
+levene = stats.levene(city_a, city_b)
+
+<span class="hc"># 3. Choose Test Method</span>
+<span class="hk">if</span> shapiro_a.pvalue &gt; 0.05 <span class="hk">and</span> shapiro_b.pvalue &gt; 0.05:
+    <span class="hk">if</span> levene.pvalue &gt; 0.05:
+        <span class="hc"># Normal &amp; Equal Variance -&gt; Independent T-test</span>
+        res = stats.ttest_ind(city_a, city_b)
+        test_name = <span class="hs">&quot;T-test&quot;</span>
+    <span class="hk">else</span>:
+        <span class="hc"># Unequal Variance -&gt; Welch&#39;s T-test</span>
+        res = stats.ttest_ind(city_a, city_b, equal_var=<span class="hk">False</span>)
+        test_name = <span class="hs">&quot;Welch&#39;s T-test&quot;</span>
+<span class="hk">else</span>:
+    <span class="hc"># Not Normal -&gt; Mann-Whitney U Test (Non-parametric)</span>
+    res = stats.mannwhitneyu(city_a, city_b)
+    test_name = <span class="hs">&quot;Mann-Whitney U&quot;</span>
+
+print(f<span class="hs">&quot;Method: {test_name} | Statistic: {res.statistic:.2f} | P-value: {res.pvalue:.4e}&quot;</span>)
+<span class="hc"># Conclusion: If P&lt;0.05, reject H0, assume significant difference.</span>
+</code></pre>
+<hr>
+<h3 id="s35">2.2 Core Epidemiological Metrics: OR &amp; RR</h3>
+<p>In environmental health, we rarely directly predict &quot;if someone will get sick tomorrow&quot;, but assess &quot;does exposure increase the probability of getting sick&quot;.</p>
+<h4 id="s36">🧪 Technical Principles: Risk Measures</h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th align="left">Metric</th>
+<th align="left"><strong>Relative Risk (RR)</strong></th>
+<th align="left"><strong>Odds Ratio (OR)</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Definition</strong></td>
+<td align="left">Incidence in Exposed / Incidence in Unexposed</td>
+<td align="left">Odds of exposure in Cases / Odds of exposure in Controls</td>
+</tr>
+<tr>
+<td align="left"><strong>Study Type</strong></td>
+<td align="left"><strong>Cohort Study</strong> (Prospective)</td>
+<td align="left"><strong>Case-Control Study</strong> (Retrospective)</td>
+</tr>
+<tr>
+<td align="left"><strong>Formula</strong></td>
+<td align="left"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>R</mi><mo>=</mo><mfrac><mrow><mi>A</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>A</mi><mo>+</mo><mi>B</mi><mo stretchy="false">)</mo></mrow><mrow><mi>C</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>C</mi><mo>+</mo><mi>D</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">RR = \frac{A/(A+B)}{C/(C+D)}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.53em;vertical-align:-0.52em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.01em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">C</span><span class="mord mtight">/</span><span class="mopen mtight">(</span><span class="mord mathnormal mtight" style="margin-right:0.0715em;">C</span><span class="mbin mtight">+</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">D</span><span class="mclose mtight">)</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.485em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">A</span><span class="mord mtight">/</span><span class="mopen mtight">(</span><span class="mord mathnormal mtight">A</span><span class="mbin mtight">+</span><span class="mord mathnormal mtight" style="margin-right:0.0502em;">B</span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.52em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></td>
+<td align="left"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>O</mi><mi>R</mi><mo>=</mo><mfrac><mrow><mi>A</mi><mi mathvariant="normal">/</mi><mi>C</mi></mrow><mrow><mi>B</mi><mi mathvariant="normal">/</mi><mi>D</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>A</mi><mo>×</mo><mi>D</mi></mrow><mrow><mi>B</mi><mo>×</mo><mi>C</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">OR = \frac{A/C}{B/D} = \frac{A \times D}{B \times C}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.363em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.1297em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></td>
+</tr>
+<tr>
+<td align="left"><strong>Interpretation</strong></td>
+<td align="left">&quot;Risk in exposed group is X times that of unexposed&quot;</td>
+<td align="left">&quot;Odds of having been exposed for cases is X times that of controls&quot;</td>
+</tr>
+<tr>
+<td align="left"><strong>Math Prop</strong></td>
+<td align="left">Intuitive, but small if incidence is high</td>
+<td align="left">Under Rare Disease Assumption, OR <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo></mrow><annotation encoding="application/x-tex">\approx</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4831em;"></span><span class="mrel">≈</span></span></span></span> RR</td>
+</tr>
+</tbody></table></div>
+<p><em>Note: A=Exp &amp; Case, B=Exp &amp; Non-case, C=Unexp &amp; Case, D=Unexp &amp; Non-case</em></p>
+<h4 id="s37">💻 Practical Guide: calculating OR &amp; RR with Python</h4>
+<pre><code class="language-python"><span class="hk">import</span> numpy <span class="hk">as</span> np
+<span class="hk">import</span> statsmodels.api <span class="hk">as</span> sm
+
+<span class="hc"># Build 2x2 Contingency Table</span>
+<span class="hc">#           Case   Control</span>
+<span class="hc"># Exposed    a       b</span>
+<span class="hc"># Unexposed  c       d</span>
+
+table = np.array([[30, 70],   <span class="hc"># Exposed: 30 sick, 70 healthy</span>
+                  [10, 90]])  <span class="hc"># Unexposed: 10 sick, 90 healthy</span>
+
+<span class="hc"># Manual calculation</span>
+a, b = table[0]
+c, d = table[1]
+
+<span class="hc"># 1. Relative Risk (RR)</span>
+risk_exposed = a / (a + b)
+risk_unexposed = c / (c + d)
+rr = risk_exposed / risk_unexposed
+print(f<span class="hs">&quot;Relative Risk (RR): {rr:.2f}&quot;</span>) 
+<span class="hc"># Interpretation: Risk for exposed is 3.00 times that of unexposed</span>
+
+<span class="hc"># 2. Odds Ratio (OR)</span>
+odds_exposed = a / b
+odds_unexposed = c / d
+or_val = odds_exposed / odds_unexposed
+print(f<span class="hs">&quot;Odds Ratio (OR): {or_val:.2f}&quot;</span>)
+<span class="hc"># Interpretation: OR is usually more extreme than RR (here 3.86)</span>
+
+<span class="hc"># 3. Confidence Interval using statsmodels</span>
+table_sm = sm.stats.Table2x2(table)
+print(table_sm.summary())
+<span class="hc"># Output includes 95% CI. If CI crosses 1 (e.g., 0.8 - 1.5), not statistically significant.</span>
+</code></pre>
+<hr>
+<h3 id="s38">2.3 Machine Learning Paradigm: From Pattern Recognition to Prediction</h3>
+<p>In environmental health, Machine Learning (ML) is mainly used to handle complex non-linear relationships (e.g., the effect of temperature on mortality follows a U-shaped curve).</p>
+<h4 id="s39">📐 Core Concepts: Classification System</h4>
+<h5 id="s40">1. Unsupervised Learning</h5>
+<p><em>Goal: No standard answer, finding internal structure of data.</em></p>
+<ul>
+<li><strong>Clustering</strong>:<ul>
+<li><strong>K-Means</strong>: Distance-based, assumes clusters are spherical. <strong>Cons</strong>: Must preset K, sensitive to noise.</li>
+<li><strong>DBSCAN</strong>: Density-based. <strong>Preferred for Env Health</strong>.<ul>
+<li><em>Pros</em>: Can discover arbitrary shapes (e.g., pollution belts along rivers), automatically identifies and excludes noise (outliers).</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Dimensionality Reduction</strong>:<ul>
+<li><strong>PCA</strong>: Compresses highly correlated variables (temp, humidity, dew point) into a few uncorrelated principal components, solving <strong>Multicollinearity</strong>.</li>
+</ul>
+</li>
+</ul>
+<h5 id="s41">2. Supervised Learning</h5>
+<p><em>Goal: Given input X, predict label Y.</em></p>
+<ul>
+<li><strong>Regression</strong>: Predict continuous values (e.g., PM<sub>2.5</sub>).<ul>
+<li><strong>Linear Regression</strong>: Benchmark.</li>
+<li><strong>Lasso / Ridge</strong>: Introduces regularization to prevent overfitting, handles high-dimensional environmental data.</li>
+</ul>
+</li>
+<li><strong>Classification</strong>: Predict categories (e.g., Risk Level: High/Med/Low).<ul>
+<li><strong>Logistic Regression</strong>: Despite the name, it&#39;s classification. Outputs probability.</li>
+<li><strong>Decision Tree</strong>: If-Else rules like a diagnosis flowchart. High interpretability, but prone to overfitting.</li>
+</ul>
+</li>
+</ul>
+<h5 id="s42">3. Ensemble Methods — Core of the Core</h5>
+<p>Best performing model family in competitions and practice.</p>
+<ul>
+<li><strong>Bagging (e.g., Random Forest)</strong>:<ul>
+<li><em>Principle</em>: Parallel. Train many trees, each sees a different subset, then vote.</li>
+<li><em>Features</em>: Reduces variance (robust), hard to overfit. Good for high-dimensional data.</li>
+</ul>
+</li>
+<li><strong>Boosting (e.g., XGBoost, LightGBM)</strong>:<ul>
+<li><em>Principle</em>: Serial. Next tree specifically corrects errors of the previous one.</li>
+<li><em>Features</em>: Reduces bias (precise), high accuracy, but hard to tune.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="s43">2.4 Model Evaluation &amp; Explainable AI (XAI)</h3>
+<p>In medical and environmental fields, <strong>&quot;Black Box&quot; models are unacceptable</strong>. If a model predicts high cancer rates in an area, policymakers must know why (Pollution? Aging? Smoking?).</p>
+<h4 id="s44">🧪 Technical Principles: Evaluation Metrics</h4>
+<ul>
+<li><strong>Confusion Matrix</strong>:<ul>
+<li><strong>Accuracy</strong>: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>T</mi><mi>P</mi><mo>+</mo><mi>T</mi><mi>N</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mi>T</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow><annotation encoding="application/x-tex">(TP+TN)/Total</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">)</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal">o</span><span class="mord mathnormal">t</span><span class="mord mathnormal">a</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span></span></span></span>. <strong>Trap</strong>: In rare disease prediction (e.g., 1% prevalence), guessing &quot;no disease&quot; for everyone gives 99% accuracy but is useless.</li>
+<li><strong>Sensitivity (Recall)</strong>: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>P</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>N</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">TP/(TP+FN)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord">/</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">)</span></span></span></span>. <strong>Better safe than sorry</strong>. Maximize sensitivity for disease screening.</li>
+<li><strong>Specificity</strong>: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>N</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>T</mi><mi>N</mi><mo>+</mo><mi>F</mi><mi>P</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">TN/(TN+FP)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord">/</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mclose">)</span></span></span></span>. <strong>Precision strike</strong>. High specificity needed for confirmation to avoid misdiagnosis.</li>
+</ul>
+</li>
+<li><strong>ROC Curve &amp; AUC</strong>: Comprehensive ability across thresholds. AUC=0.5 is guessing, AUC=1 is perfect.</li>
+</ul>
+<h4 id="s45">📐 Core Concepts: SHAP (Shapley Additive exPlanations)</h4>
+<p>State-of-the-art XAI method, derived from Game Theory.</p>
+<ul>
+<li><strong>Principle</strong>: Calculates the &quot;marginal contribution&quot; of each feature (PM<sub>2.5</sub>, Temp) to the final prediction.</li>
+<li><strong>Advantages</strong>:<ol>
+<li><strong>Global Explanation</strong>: Which environmental factors are most important?</li>
+<li><strong>Local Explanation</strong>: For <strong>this specific patient</strong>, why is the risk high? (e.g., living near highway AND age &gt; 70).</li>
+</ol>
+</li>
+</ul>
+<h4 id="s46">💻 Practical Guide: Random Forest &amp; SHAP</h4>
+<pre><code class="language-python"><span class="hk">import</span> pandas <span class="hk">as</span> pd
+<span class="hk">from</span> sklearn.ensemble <span class="hk">import</span> RandomForestClassifier
+<span class="hk">from</span> sklearn.model_selection <span class="hk">import</span> train_test_split
+<span class="hk">import</span> shap
+
+<span class="hc"># 1. Prepare Data</span>
+<span class="hc"># Assume X are environmental features, y is health outcome</span>
+X, y = load_environmental_health_data() 
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+<span class="hc"># 2. Train Model</span>
+model = RandomForestClassifier(n_estimators=100, random_state=42)
+model.fit(X_train, y_train)
+
+<span class="hc"># 3. Evaluate</span>
+print(f<span class="hs">&quot;Test Accuracy: {model.score(X_test, y_test):.2f}&quot;</span>)
+
+<span class="hc"># 4. SHAP Analysis</span>
+explainer = shap.TreeExplainer(model)
+shap_values = explainer.shap_values(X_test)
+
+<span class="hc"># Beeswarm plot</span>
+<span class="hc"># Shows how each feature impacts prediction (positive or negative)</span>
+shap.summary_plot(shap_values[1], X_test) 
+</code></pre>
+<hr>
+<h3 id="s47">📊 Cross-disciplinary Terminology (Module 2)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th align="left">Term (English)</th>
+<th align="left">Data Science</th>
+<th align="left">Epidemiology</th>
+<th align="left">Env. Science</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Feature</strong></td>
+<td align="left">Feature / Dimension</td>
+<td align="left">Covariate / Risk Factor</td>
+<td align="left">Environmental Param</td>
+</tr>
+<tr>
+<td align="left"><strong>Target / Label</strong></td>
+<td align="left">Target Variable / Label</td>
+<td align="left">Outcome / Endpoint</td>
+<td align="left">Response Variable</td>
+</tr>
+<tr>
+<td align="left"><strong>Weights</strong></td>
+<td align="left">Model Parameters</td>
+<td align="left">Effect Size</td>
+<td align="left">Contribution</td>
+</tr>
+<tr>
+<td align="left"><strong>Bias</strong></td>
+<td align="left">Underfitting</td>
+<td align="left">Confounding</td>
+<td align="left">Measurement Bias</td>
+</tr>
+<tr>
+<td align="left"><strong>Noise</strong></td>
+<td align="left">Random/Irreducible Error</td>
+<td align="left">Measurement Error / Individual diff</td>
+<td align="left">Background Fluctuation</td>
+</tr>
+<tr>
+<td align="left"><strong>Sensitivity</strong></td>
+<td align="left">Recall</td>
+<td align="left">Sensitivity (True Positive Rate)</td>
+<td align="left">Detection Limit</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3 id="s48">⚠️ FAQ (Methodology)</h3>
+<ul>
+<li><p><strong>Q1: Env data (Temp) and Health data (Mortality) scales don&#39;t match?</strong></p>
+<ul>
+<li><strong>Problem</strong>: Temp is daily, Mortality is monthly; or Temp is continuous, Outcome is binary.</li>
+<li><strong>Solution</strong>:<ol>
+<li><strong>Aggregation</strong>: Aggregate temp to monthly mean (info loss).</li>
+<li><strong>Poisson Regression</strong>: If dependent variable is &quot;daily death count&quot; (count data), use GLM (Poisson or Negative Binomial), not Linear Regression.</li>
+</ol>
+</li>
+</ul>
+</li>
+<li><p><strong>Q2: High accuracy but fails in new city?</strong></p>
+<ul>
+<li><strong>Reason</strong>: <strong>Overfitting</strong> or <strong>Spatial Heterogeneity</strong>. Model learned local noise.</li>
+<li><strong>Solution</strong>:<ol>
+<li>Cross-Validation.</li>
+<li>Introduce Spatial Variables (Module 3).</li>
+<li>Regularization.</li>
+</ol>
+</li>
+</ul>
+</li>
+<li><p><strong>Q3: Correlation says &quot;More Green Space = More Cancer&quot;?</strong></p>
+<ul>
+<li><strong>Reason</strong>: <strong>Confounding</strong>. Green areas might be wealthy areas -&gt; higher life expectancy -&gt; cancer is a disease of old age -&gt; higher incidence.</li>
+<li><strong>Solution</strong>: Must <strong>Control</strong> for age and income (Stratification or Multivariate Regression).</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="s49">🌍 Module 3: Advanced Spatial Statistics &amp; Modeling</h2>
+<h3 id="s50">3.0 Module Introduction: Breaking &quot;Independence&quot;</h3>
+<p>In standard statistics (Module 2), we assume samples are <strong>i.i.d.</strong> But in space, <strong>&quot;Everything is related to everything else, but near things are more related than distant things&quot;</strong> (Tobler&#39;s First Law).</p>
+<p>Ignoring spatial effects leads to:</p>
+<ol>
+<li><strong>Pseudoreplication</strong>: Effective sample size is smaller than it looks.</li>
+<li><strong>Biased Estimates</strong>: Unreliable coefficients.</li>
+<li><strong>Ecological Fallacy</strong>: Confusing relationships at different scales.</li>
+</ol>
+<hr>
+<h3 id="s51">3.1 Spatial Data Processing: Granularity &amp; Interpolation</h3>
+<p>Issue: <strong>Point-Area Mismatch</strong>. Monitoring stations are points, health data are polygons. We need interpolation.</p>
+<h4 id="s52">📐 Core Concepts</h4>
+<ul>
+<li><strong>Spatial Granularity</strong>:<ul>
+<li><em>High</em>: Small grid (10m), rich detail, heavy calc.</li>
+<li><em>Low</em>: Large grid (10km), general, fast.</li>
+</ul>
+</li>
+<li><strong>Scaling</strong>:<ul>
+<li><strong>Upscaling</strong>: Fine -&gt; Coarse. (Pixel PM<sub>2.5</sub> to City Avg).</li>
+<li><strong>Downscaling</strong>: Coarse -&gt; Fine. (Satellite Temp to Street Level using Land Use).</li>
+</ul>
+</li>
+</ul>
+<h4 id="s53">🧪 Technical Principles: Spatial Interpolation</h4>
+<p>Guessing unknown values from known points.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th align="left">Method</th>
+<th align="left">Principle</th>
+<th align="left">Pros</th>
+<th align="left">Cons</th>
+<th align="left">Application</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Voronoi</strong></td>
+<td align="left">Nearest Neighbor.</td>
+<td align="left">Simple</td>
+<td align="left">Abrupt boundaries</td>
+<td align="left">Service areas</td>
+</tr>
+<tr>
+<td align="left"><strong>IDW</strong></td>
+<td align="left">Inverse Distance Weighting.</td>
+<td align="left">Fast</td>
+<td align="left">No error est., sensitive to clusters</td>
+<td align="left">Quick pollution map</td>
+</tr>
+<tr>
+<td align="left"><strong>Kriging</strong></td>
+<td align="left"><strong>Geostatistics</strong>. Models spatial autocorrelation.</td>
+<td align="left"><strong>BLUE (Unbiased Optimal)</strong>, gives error map</td>
+<td align="left">Slow, assumes stationarity</td>
+<td align="left"><strong>Gold Standard for Exposure</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>Splines</strong></td>
+<td align="left">Minimize curvature.</td>
+<td align="left">Smooth</td>
+<td align="left">Oscillations</td>
+<td align="left">Temp surface</td>
+</tr>
+</tbody></table></div>
+<h4 id="s54">💻 Practical Guide: IDW in Python</h4>
+<pre><code class="language-python"><span class="hk">import</span> numpy <span class="hk">as</span> np
+<span class="hk">from</span> scipy.interpolate <span class="hk">import</span> Rbf
+<span class="hk">import</span> matplotlib.pyplot <span class="hk">as</span> plt
+
+<span class="hc"># 1. Observed Data</span>
+x_obs = np.array([1, 2, 4, 5, 8])
+y_obs = np.array([1, 3, 2, 5, 1])
+z_obs = np.array([10, 15, 12, 30, 5]) <span class="hc"># PM<sub>2.5</sub></span>
+
+<span class="hc"># 2. Grid</span>
+ti_x = np.linspace(0, 10, 100)
+ti_y = np.linspace(0, 6, 100)
+XI, YI = np.meshgrid(ti_x, ti_y)
+
+<span class="hc"># 3. Interpolate (Inverse Distance)</span>
+rbf_model = Rbf(x_obs, y_obs, z_obs, function=<span class="hs">&#39;inverse&#39;</span>)
+ZI = rbf_model(XI, YI)
+
+<span class="hc"># 4. Plot</span>
+plt.figure(figsize=(8, 6))
+plt.pcolor(XI, YI, ZI, cmap=<span class="hs">&#39;RdYlGn_r&#39;</span>)
+plt.scatter(x_obs, y_obs, c=<span class="hs">&#39;black&#39;</span>, s=100, label=<span class="hs">&#39;Stations&#39;</span>)
+plt.colorbar(label=<span class="hs">&#39;PM<sub>2.5</sub>&#39;</span>)
+plt.show()
+</code></pre>
+<hr>
+<h3 id="s55">3.2 Spatial Association: Exploring Patterns</h3>
+<p>Before modeling, conduct <strong>ESDA</strong>. Random or Clustered?</p>
+<h4 id="s56">🧪 Technical Principles: Spatial Weight Matrix (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span></span></span></span>)</h4>
+<p>Defines &quot;Who is neighbor&quot;.</p>
+<ul>
+<li><strong>Contiguity</strong>: Rook (Edge), Queen (Edge/Vertex).</li>
+<li><strong>Distance</strong>: KNN, Radius, Inverse Distance.</li>
+</ul>
+<h4 id="s57">📐 Core Concepts: Moran&#39;s I</h4>
+<h5 id="s58">1. Global Moran&#39;s I</h5>
+<ul>
+<li>Range <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[-1, 1]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">−</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mclose">]</span></span></span></span>.<ul>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">I &gt; 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7224em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>: <strong>Clustered</strong>. High-High, Low-Low.</li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">I &lt; 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7224em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>: <strong>Dispersed</strong>. Checkerboard.</li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>≈</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">I \approx 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>: <strong>Random</strong>.</li>
+</ul>
+</li>
+</ul>
+<h5 id="s59">2. Local Moran&#39;s I (LISA)</h5>
+<ul>
+<li>Identifies local <strong>Hotspots</strong> and <strong>Coldspots</strong>.<ol>
+<li><strong>HH</strong>: Hotspot.</li>
+<li><strong>LL</strong>: Coldspot.</li>
+<li><strong>HL</strong>: Spatial Outlier.</li>
+<li><strong>LH</strong>: Spatial Outlier.</li>
+</ol>
+</li>
+</ul>
+<hr>
+<h3 id="s60">3.3 Spatial Regression: Explicit Modeling</h3>
+<p>If Moran&#39;s I is significant, OLS is <strong>wrong</strong> (violates independence). We need <strong>Spatial Regression</strong>.</p>
+<h4 id="s61">🧪 Technical Principles</h4>
+<h5 id="s62">1. Spatial Lag Model (SAR)</h5>
+<ul>
+<li><strong>Assumption</strong>: Neighbors&#39; behavior directly affects me (<strong>Diffusion</strong>).</li>
+<li><strong>Formula</strong>: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>ρ</mi><mi>W</mi><mi>y</mi><mo>+</mo><mi>X</mi><mi>β</mi><mo>+</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">y = \rho W y + X\beta + \epsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">ϵ</span></span></span></span><ul>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">Wy</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span>: Spatial lag term (avg of neighbors).</li>
+</ul>
+</li>
+<li><strong>App</strong>: Infectious disease. My flu risk depends on neighbors&#39; flu status.</li>
+</ul>
+<h5 id="s63">2. Spatial Error Model (SEM)</h5>
+<ul>
+<li><strong>Assumption</strong>: Neighbors&#39; influence comes from unobserved, spatially correlated errors (<strong>Omitted Variables</strong>).</li>
+<li><strong>Formula</strong>: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>X</mi><mi>β</mi><mo>+</mo><mi>u</mi><mo separator="true">,</mo><mspace width="1em"/><mi>u</mi><mo>=</mo><mi>λ</mi><mi>W</mi><mi>u</mi><mo>+</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">y = X\beta + u, \quad u = \lambda W u + \epsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">u</span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">u</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">λW</span><span class="mord mathnormal">u</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">ϵ</span></span></span></span></li>
+<li><strong>App</strong>: Cancer vs Smoking. If &quot;Regional Climate&quot; is ignored, errors will cluster. Use SEM.</li>
+</ul>
+<h4 id="s64">💻 Practical Guide: PySAL</h4>
+<pre><code class="language-python"><span class="hk">import</span> libpysal
+<span class="hk">from</span> esda.moran <span class="hk">import</span> Moran
+<span class="hk">from</span> spreg <span class="hk">import</span> OLS, ML_Lag, ML_Error
+
+<span class="hc"># 1. Weights (Queen)</span>
+w = libpysal.weights.Queen.from_dataframe(gdf)
+w.transform = <span class="hs">&#39;r&#39;</span>
+
+<span class="hc"># 2. Global Moran&#39;s I</span>
+y = gdf[<span class="hs">&#39;lung_cancer_rate&#39;</span>].values
+moran = Moran(y, w)
+print(f<span class="hs">&quot;Moran&#39;s I: {moran.I:.3f}, P-value: {moran.p_sim:.4f}&quot;</span>)
+
+<span class="hc"># 3. If P &lt; 0.05, run Spatial Regression</span>
+X_vars = [<span class="hs">&#39;smoking_rate&#39;</span>, <span class="hs">&#39;income&#39;</span>, <span class="hs">&#39;pm25&#39;</span>]
+X = gdf[X_vars].values
+
+<span class="hc"># A: OLS (Benchmark)</span>
+ols = OLS(y, X, w=w, name_x=X_vars, name_y=<span class="hs">&#39;cancer&#39;</span>)
+print(ols.summary) <span class="hc"># Check Moran&#39;s I of residuals</span>
+
+<span class="hc"># B: SAR</span>
+sar = ML_Lag(y, X, w=w, name_x=X_vars, name_y=<span class="hs">&#39;cancer&#39;</span>)
+print(sar.summary)
+</code></pre>
+<hr>
+<h3 id="s65">3.4 Geographically Weighted Regression (GWR) &amp; MGWR</h3>
+<h4 id="s66">📐 Core Concepts: Spatial Non-stationarity</h4>
+<p>Global models (OLS, SAR) assume relationship is <strong>Fixed</strong> everywhere. Real world has <strong>Heterogeneity</strong>.</p>
+<h5 id="s67">1. GWR</h5>
+<ul>
+<li><strong>Principle</strong>: Fit a local regression equation for <strong>every point</strong>.</li>
+<li><strong>Weights</strong>: Closer points have higher weights.</li>
+<li><strong>Output</strong>: Coefficient maps. See &quot;Where pollution matters most&quot;.</li>
+</ul>
+<h5 id="s68">2. Multiscale GWR (MGWR)</h5>
+<ul>
+<li><strong>Improvement</strong>: Different variables can have different <strong>Bandwidths</strong>.<ul>
+<li><em>Local</em>: Traffic noise (small scale).</li>
+<li><em>Global</em>: Climate policy (large scale).</li>
+</ul>
+</li>
+<li><strong>Status</strong>: <strong>State-of-the-art</strong>.</li>
+</ul>
+<h4 id="s69">🌐 Case Study: MGWR in Env Health</h4>
+<ul>
+<li><strong>Study</strong>: Green space vs PM<sub>2.5</sub>.</li>
+<li><strong>Finding</strong>:<ul>
+<li><em>Global</em>: Industrial land increases PM<sub>2.5</sub> everywhere.</li>
+<li><em>Local</em>: Green space reduces dust heavily in City Center, but not in Suburbs.</li>
+</ul>
+</li>
+<li><strong>Value</strong>: Planting trees in city center has higher marginal health benefit.</li>
+</ul>
+<hr>
+<h3 id="s70">📊 Cross-disciplinary Terminology (Module 3)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th align="left">Term (English)</th>
+<th align="left">Data Science</th>
+<th align="left">Statistics</th>
+<th align="left">GIS</th>
+<th align="left">Env Health Significance</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Interpolation</strong></td>
+<td align="left">Imputation</td>
+<td align="left">Prediction</td>
+<td align="left">Rasterization</td>
+<td align="left">Est. exposure where no sensors</td>
+</tr>
+<tr>
+<td align="left"><strong>Spatial Lag</strong></td>
+<td align="left">GNN Aggregation</td>
+<td align="left">Autocorr</td>
+<td align="left">Neighborhood Avg</td>
+<td align="left">Spillover effects</td>
+</tr>
+<tr>
+<td align="left"><strong>Stationarity</strong></td>
+<td align="left">Distribution Consistency</td>
+<td align="left">Stationarity</td>
+<td align="left">Spatial Homogeneity</td>
+<td align="left">Risk factors act same everywhere</td>
+</tr>
+<tr>
+<td align="left"><strong>Bandwidth</strong></td>
+<td align="left">Hyperparam / Window</td>
+<td align="left">Smoothing</td>
+<td align="left">Search Radius</td>
+<td align="left">Scope of influence</td>
+</tr>
+<tr>
+<td align="left"><strong>Hotspot</strong></td>
+<td align="left">Anomaly / Cluster</td>
+<td align="left">Sig. High</td>
+<td align="left">High-High Cluster</td>
+<td align="left">Outbreak area</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3 id="s71">⚠️ FAQ (Spatial)</h3>
+<ul>
+<li><p><strong>Q1: Grid shape? Square or Hexagon?</strong></p>
+<ul>
+<li><strong>A</strong>: <strong>Hexagon</strong>.<ul>
+<li>Equidistant neighbors.</li>
+<li>Fits natural boundaries better.</li>
+<li>Reduces visual &quot;grid illusion&quot;.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><strong>Q2: When OLS/SAR vs GWR?</strong></p>
+<ul>
+<li><strong>Diagnosis</strong>: Run OLS, check Residual Moran&#39;s I.<ul>
+<li>Random residuals -&gt; OLS okay.</li>
+<li>Clustered residuals -&gt; SAR/SEM.</li>
+</ul>
+</li>
+<li><strong>Heterogeneity</strong>: If Koenker (BP) Test is significant -&gt; GWR/MGWR.</li>
+</ul>
+</li>
+<li><p><strong>Q3: GWR coefficients are extreme/unexplainable?</strong></p>
+<ul>
+<li><strong>Reason</strong>: <strong>Local Multicollinearity</strong>.</li>
+<li><strong>Solution</strong>: Check global VIF; use Regularized GWR.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="s72">🏥 Module 4: Environmental Health Risk Assessment Models</h2>
+<h3 id="s73">4.0 Module Introduction: From &quot;Correlation&quot; to &quot;Risk&quot;</h3>
+<p>In DS, we predict <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi></mrow><annotation encoding="application/x-tex">Y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">Y</span></span></span></span>. In Env Health, we focus on <strong>Attribution</strong> and <strong>Characterization</strong> of X&#39;s effect on Y.
+Questions:</p>
+<ol>
+<li><strong>Dose-Response</strong>: How much mortality increase per 10 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mi>g</mi><mi mathvariant="normal">/</mi><msup><mi>m</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">\mu g/m^3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">μg</span><span class="mord">/</span><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span> PM<sub>2.5</sub>?</li>
+<li><strong>Lag Effect</strong>: Why deaths rise after heatwave ends?</li>
+<li><strong>Vulnerability</strong>: Why poor communities suffer more?</li>
+</ol>
+<hr>
+<h3 id="s74">4.1 Theoretical Framework: IPCC Risk</h3>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Risk</mtext><mo>=</mo><mtext>Hazard</mtext><mo>×</mo><mtext>Exposure</mtext><mo>×</mo><mtext>Vulnerability</mtext></mrow><annotation encoding="application/x-tex">\text{Risk} = \text{Hazard} \times \text{Exposure} \times \text{Vulnerability}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">Risk</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord">Hazard</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">Exposure</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">Vulnerability</span></span></span></span></span></span>
+<ol>
+<li><strong>Hazard</strong>: Event causing harm (Heat, NO2).</li>
+<li><strong>Exposure</strong>: Presence of people/assets in hazard zone.</li>
+<li><strong>Vulnerability</strong>: Susceptibility (Elderly, No A/C).</li>
+</ol>
+<h4 id="s75">🧪 Technical Principles: Confounding &amp; Interaction</h4>
+<ol>
+<li><strong>Confounders</strong>: Affect both Exposure and Outcome. (e.g., Season). Must Control.</li>
+<li><strong>Interaction/Effect Modifiers</strong>: Changes strength of relationship. (e.g., Green space modifies Heat-Death link). Stratify or Interaction Term.</li>
+</ol>
+<hr>
+<h3 id="s76">4.2 Gold Standard: DLNM</h3>
+<p><strong>Distributed Lag Non-linear Model (DLNM)</strong> is the <strong>&quot;Holy Grail&quot;</strong> for temp/pollution studies.
+Solves:</p>
+<ol>
+<li><strong>Non-linear</strong>: U-shaped temp effect.</li>
+<li><strong>Delayed (Lag)</strong>: Effects distributed over time.</li>
+</ol>
+<h4 id="s77">🧪 Technical Principles: Cross-Basis Function</h4>
+<p>Constructs a <strong>2D Matrix</strong> space.</p>
+<ol>
+<li><strong>Exposure-Response</strong>: Splines for Temp-Risk curve.</li>
+<li><strong>Lag-Response</strong>: Splines for Time decay.</li>
+<li><strong>Cross-Basis</strong>: Tensor product of the two.</li>
+</ol>
+<h4 id="s78">📊 Core Outputs</h4>
+<ol>
+<li><strong>RR Curve</strong>: Ref to MMT (RR=1). &quot;Reversed J-shape&quot; (Cold effect lasts longer).</li>
+<li><strong>Attributable Risk</strong>: Number of deaths due to factor.</li>
+</ol>
+<h4 id="s79">💻 Practical Guide: R Implementation (dlnm package)</h4>
+<p><em>Note: DLNM ecosystem is mature in R.</em></p>
+<pre><code class="language-r"><span class="hk">library</span>(dlnm)
+<span class="hk">library</span>(splines)
+
+<span class="hc"># 1. Prep Data</span>
+<span class="hc"># data: date, death_count, temp, humidity, time</span>
+max_lag &lt;- 21
+
+<span class="hc"># 2. Define Cross-Basis</span>
+cb &lt;- crossbasis(data$temp, 
+                 lag = max_lag, 
+                 argvar = list(fun = <span class="hs">&quot;bs&quot;</span>, degree = 2, df = 3),
+                 arglag = list(fun = <span class="hs">&quot;ns&quot;</span>, df = 4))
+
+<span class="hc"># 3. GLM Model (Poisson)</span>
+<span class="hc"># Control for trend (time) and humidity</span>
+model &lt;- glm(death_count ~ cb + ns(time, 7*10) + humidity, 
+             family = quasipoisson(), 
+             data = data)
+
+<span class="hc"># 4. Predict &amp; Plot</span>
+pred &lt;- crosspred(cb, model, cen = 21, by = 1)
+
+<span class="hc"># 3D Surface</span>
+plot(pred, xlab = <span class="hs">&quot;Temperature&quot;</span>, zlab = <span class="hs">&quot;RR&quot;</span>, theta = 200, phi = 30, 
+     main = <span class="hs">&quot;3D Exposure-Lag-Response Surface&quot;</span>)
+
+<span class="hc"># Overall Cumulative Effect</span>
+plot(pred, <span class="hs">&quot;overall&quot;</span>, xlab = <span class="hs">&quot;Temperature&quot;</span>, ylab = <span class="hs">&quot;RR&quot;</span>, 
+     main = <span class="hs">&quot;Overall Effect&quot;</span>)
+</code></pre>
+<hr>
+<h3 id="s80">4.3 Innovative Risk Indices: EHRI &amp; WMARM</h3>
+<p>Custom models by Polimi team to solve DLNM complexity.</p>
+<h4 id="s81">1. EHRI (Environment-Related Health Risk Index)</h4>
+<ul>
+<li><strong>Goal</strong>: Data-driven, no prior assumptions.</li>
+<li><strong>Workflow</strong>:<ol>
+<li><strong>Threshold</strong>: Define &quot;High Exposure Day&quot; (&gt;95 percentile).</li>
+<li><strong>Baseline</strong>: Avg incidence on non-exposed days.</li>
+<li><strong>Differential</strong>: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>i</mi><mi>n</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">\Delta inc</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal">in</span><span class="mord mathnormal">c</span></span></span></span>.</li>
+<li><strong>Bootstrap</strong>: Verify significance.</li>
+<li><strong>Output</strong>: Combination of Effect Size and P-value.</li>
+</ol>
+</li>
+<li><strong>Meaning</strong>: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&gt;</mo><mn>0.7</mn></mrow><annotation encoding="application/x-tex">&gt;0.7</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.7</span></span></span></span> High Risk; <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&lt;</mo><mo>−</mo><mn>0.7</mn></mrow><annotation encoding="application/x-tex">&lt;-0.7</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">0.7</span></span></span></span> Protective.</li>
+</ul>
+<h4 id="s82">2. WMARM (Weighted Meta-Analytical Relevance Score)</h4>
+<ul>
+<li><strong>Goal</strong>: Aggregate risks across regions/years.</li>
+<li><strong>Logic</strong>: Weighted average. Weights depend on Significance (CI width) and Population size.</li>
+<li><strong>App</strong>: &quot;Is NO2 or PM<sub>2.5</sub> more critical in Milan?&quot;</li>
+</ul>
+<hr>
+<h3 id="s83">4.4 Data Privacy &amp; Ethics</h3>
+<h4 id="s84">⚠️ Key Principles</h4>
+<ol>
+<li><strong>Anonymization</strong>: Remove identifiers.</li>
+<li><strong>Aggregation</strong>: Don&#39;t publish &quot;John&#39;s coord&quot;, publish &quot;5 cases in this grid&quot;.<ul>
+<li><em>Cost</em>: <strong>MAUP</strong> (Modifiable Areal Unit Problem).</li>
+</ul>
+</li>
+<li><strong>K-anonymity</strong>: Any combination matches at least K people (K <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo></mrow><annotation encoding="application/x-tex">\ge</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mrel">≥</span></span></span></span> 3).</li>
+</ol>
+<hr>
+<h3 id="s85">📊 Cross-disciplinary Terminology (Module 4)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th align="left">Term (English)</th>
+<th align="left">Epi / Env Health</th>
+<th align="left">Data Science / ML</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Dose-Response</strong></td>
+<td align="left">Dose-Response Relationship</td>
+<td align="left">Feature-Target Dependency</td>
+</tr>
+<tr>
+<td align="left"><strong>Lag</strong></td>
+<td align="left">Delayed Effect</td>
+<td align="left">Time Step / Window</td>
+</tr>
+<tr>
+<td align="left"><strong>Cross-Basis</strong></td>
+<td align="left">Cross-Basis Function (DLNM)</td>
+<td align="left">Polynomial Interaction</td>
+</tr>
+<tr>
+<td align="left"><strong>Counterfactual</strong></td>
+<td align="left">What if not exposed?</td>
+<td align="left">Baseline Prediction</td>
+</tr>
+<tr>
+<td align="left"><strong>Effect Modifier</strong></td>
+<td align="left">Effect Modifier</td>
+<td align="left">Interaction Feature</td>
+</tr>
+<tr>
+<td align="left"><strong>Attributable Risk</strong></td>
+<td align="left">Attributable Risk</td>
+<td align="left">Feature Importance / Marginal Contribution</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3 id="s86">⚠️ FAQ (Risk)</h3>
+<ul>
+<li><p><strong>Q1: DLNM too slow?</strong></p>
+<ul>
+<li><strong>A</strong>: Exponential complexity. Reduce max lag (21-&gt;7) or use EHRI for screening.</li>
+</ul>
+</li>
+<li><p><strong>Q2: Interpet RR=1.05 (95% CI: 0.98 - 1.12)?</strong></p>
+<ul>
+<li><strong>A</strong>: <strong>Not Statistically Significant</strong> (Interval crosses 1). Evidence insufficient.</li>
+</ul>
+</li>
+<li><p><strong>Q3: Ecological Fallacy?</strong></p>
+<ul>
+<li><strong>A</strong>: Aggregated data results (&quot;Polluted city lives shorter&quot;) <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo mathvariant="normal">≠</mo></mrow><annotation encoding="application/x-tex">\neq</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mrel"><span class="mrel"><span class="mord katex-vbox"><span class="katex-thinbox"><span class="rlap"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="katex-inner"><span class="mord"><span class="mrel"></span></span></span><span class="katex-fix"></span></span></span></span></span><span class="mspace nobreak"></span><span class="mrel">=</span></span></span></span></span> Individual results (&quot;You live short because of pollution&quot;). Don&#39;t deduce to individual.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="s87">🚀 Module 5: Project &amp; Case Studies (Capstone Project &amp; Case Studies)</h2>
+<h3 id="s88">5.0 Module Introduction: From &quot;Code&quot; to &quot;Science&quot;</h3>
+<p>A successful Capstone must tell a <strong>Science Story based on Evidence</strong>.
+Goals:</p>
+<ol>
+<li><strong>Reproducibility</strong>: Automation.</li>
+<li><strong>Interpretability</strong>: Explain &quot;Why&quot; and &quot;Where&quot;.</li>
+<li><strong>Actionability</strong>: Advice for policy (Where to plant trees?).</li>
+</ol>
+<hr>
+<h3 id="s89">5.1 Project Workflow (The Workflow)</h3>
+<p><strong>&quot;Analysis Ready Data (ARD)&quot;</strong> is key.</p>
+<h4 id="s90">Phase 1: Problem Definition</h4>
+<ul>
+<li><strong>Data-driven</strong>: Check what high-quality data you have first.</li>
+<li><strong>Check</strong>: Spatiotemporal alignment? Baseline availability?</li>
+</ul>
+<h4 id="s91">Phase 2: Build ARD</h4>
+<ul>
+<li><strong>Most time-consuming (70%)</strong>.</li>
+<li><strong>Ops</strong>: Upscaling/Downscaling (Hexagon grid), Data Fusion (Spatial Join).</li>
+</ul>
+<h4 id="s92">Phase 3: Modeling</h4>
+<ul>
+<li><strong>Fork</strong>:<ul>
+<li><em>Exploratory</em>: Moran&#39;s I.</li>
+<li><em>Implicit vs Explicit</em>: Random Forest (if weak spatial effect) vs MGWR (if strong heterogeneity).</li>
+</ul>
+</li>
+</ul>
+<h4 id="s93">Phase 4: Automation</h4>
+<ul>
+<li>Use <code>.py</code> scripts (<code>data_loader.py</code>, <code>model.py</code>) called by <code>main.py</code>.</li>
+</ul>
+<hr>
+<h3 id="s94">5.2 Deep Case Studies</h3>
+<h4 id="s95">🌿 Case A: Urban Green &amp; LST</h4>
+<ul>
+<li><strong>Q</strong>: How much does green space cool Milan? Where is it most effective?</li>
+<li><strong>Data</strong>: DUSAF (Land Use), Trees (Point), LST (Satellite).</li>
+<li><strong>Challenge</strong>: <strong>Confounding</strong> (Rich areas have more trees AND lower density). Must control Building Density.</li>
+<li><strong>Strategy (3S-GeoXAI)</strong>:<ol>
+<li>Feature Selection.</li>
+<li><strong>Spatial Enhancement</strong>: MGWR.</li>
+<li><strong>Overfitted Model</strong>: Train RF to explain <em>this city</em> perfectly (not to generalize).</li>
+<li><strong>SHAP</strong>: Calculate marginal contribution of green space.</li>
+</ol>
+</li>
+<li><strong>Value</strong>: Map of &quot;Where planting trees has highest ROI&quot;.</li>
+</ul>
+<h4 id="s96">🚗 Case B: Mobility &amp; Exposure</h4>
+<ul>
+<li><strong>Q</strong>: Does residence-based exposure underestimate risk?</li>
+<li><strong>Data</strong>: Mobile Phone Signals (OD Matrix) + CAMS/Traffic Sensors.</li>
+<li><strong>Insight</strong>:<ul>
+<li><strong>Dynamic</strong>: <strong>Dynamic Population-Weighted Exposure</strong>.</li>
+<li><strong>Hotspot</strong>: Closed valleys/canyons with traffic -&gt; Local high peak.</li>
+</ul>
+</li>
+<li><strong>Model</strong>: Interpolation + Mobility Weights.</li>
+</ul>
+<hr>
+<h3 id="s97">5.3 Comprehensive Code Template: End-to-End Pipeline</h3>
+<pre><code class="language-python"><span class="hk">import</span> geopandas <span class="hk">as</span> gpd
+<span class="hk">import</span> pandas <span class="hk">as</span> pd
+<span class="hk">import</span> numpy <span class="hk">as</span> np
+<span class="hk">from</span> sklearn.ensemble <span class="hk">import</span> RandomForestRegressor
+<span class="hk">from</span> sklearn.model_selection <span class="hk">import</span> train_test_split
+<span class="hk">from</span> sklearn.metrics <span class="hk">import</span> r2_score
+<span class="hk">import</span> shap
+<span class="hk">import</span> matplotlib.pyplot <span class="hk">as</span> plt
+
+<span class="hc"># ==========================================</span>
+<span class="hc"># 1. Encapsulated Module</span>
+<span class="hc"># ==========================================</span>
+<span class="hk">class</span> GeoHealthAnalysis:
+    <span class="hk">def</span> __init__(self, shapefile_path, target_col, feature_cols):
+        self.gdf = gpd.read_file(shapefile_path)
+        self.target = target_col
+        self.features = feature_cols
+        self.model = <span class="hk">None</span>
+        
+        print(f<span class="hs">&quot;Loaded: {len(self.gdf)} units&quot;</span>)
+    
+    <span class="hk">def</span> preprocess(self):
+        <span class="hs">&quot;&quot;&quot; Data Cleaning &amp; Spatial Feature Eng &quot;&quot;&quot;</span>
+        <span class="hc"># 1. Missing</span>
+        self.gdf = self.gdf.dropna(subset=[self.target] + self.features)
+        
+        <span class="hc"># 2. Spatial Features (Centroid) -&gt; Partially Explicit</span>
+        self.gdf[<span class="hs">&#39;centroid_x&#39;</span>] = self.gdf.geometry.centroid.x
+        self.gdf[<span class="hs">&#39;centroid_y&#39;</span>] = self.gdf.geometry.centroid.y
+        self.features.extend([<span class="hs">&#39;centroid_x&#39;</span>, <span class="hs">&#39;centroid_y&#39;</span>])
+        
+        print(<span class="hs">&quot;Preprocessed.&quot;</span>)
+
+    <span class="hk">def</span> train_model(self):
+        <span class="hs">&quot;&quot;&quot; Train Random Forest &quot;&quot;&quot;</span>
+        X = self.gdf[self.features]
+        y = self.gdf[self.target]
+        
+        <span class="hc"># Split</span>
+        X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+        
+        <span class="hc"># Train</span>
+        self.model = RandomForestRegressor(n_estimators=100, random_state=42)
+        self.model.fit(X_train, y_train)
+        
+        <span class="hc"># Eval</span>
+        score = self.model.score(X_test, y_test)
+        print(f<span class="hs">&quot;Model R2 Score: {score:.3f}&quot;</span>)
+        
+        <span class="hk">return</span> X_train, X_test
+
+    <span class="hk">def</span> explain_model(self, X_sample):
+        <span class="hs">&quot;&quot;&quot; SHAP XAI &quot;&quot;&quot;</span>
+        print(<span class="hs">&quot;Calculating SHAP...&quot;</span>)
+        explainer = shap.TreeExplainer(self.model)
+        shap_values = explainer.shap_values(X_sample)
+        
+        <span class="hc"># Plot</span>
+        plt.figure()
+        shap.summary_plot(shap_values, X_sample, show=<span class="hk">False</span>)
+        plt.title(f<span class="hs">&quot;SHAP Summary for {self.target}&quot;</span>)
+        plt.show()
+
+<span class="hc"># ==========================================</span>
+<span class="hc"># 2. Main Execution</span>
+<span class="hc"># ==========================================</span>
+<span class="hk">if</span> __name__ == <span class="hs">&quot;__main__&quot;</span>:
+    <span class="hc"># Assume Shapefile for Milan Districts</span>
+    <span class="hc"># Cols: &#39;LST_Summer&#39;, &#39;NDVI&#39;, &#39;Building_Density&#39;</span>
+    
+    <span class="hc"># 1. Init</span>
+    project = GeoHealthAnalysis(
+        shapefile_path=<span class="hs">&quot;data/milan_districts.shp&quot;</span>, 
+        target_col=<span class="hs">&quot;LST_Summer&quot;</span>,
+        feature_cols=[<span class="hs">&quot;NDVI&quot;</span>, <span class="hs">&quot;Building_Density&quot;</span>, <span class="hs">&quot;Population&quot;</span>]
+    )
+    
+    <span class="hc"># 2. Preprocess</span>
+    project.preprocess()
+    
+    <span class="hc"># 3. Train</span>
+    X_train, X_test = project.train_model()
+    
+    <span class="hc"># 4. Explain</span>
+    project.explain_model(X_test)
+</code></pre>
+<hr>
+<h3 id="s98">📊 Cross-disciplinary Terminology (Module 5)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th align="left">Term (English)</th>
+<th align="left">Data Science / Eng</th>
+<th align="left">Policy / Public Mgmt</th>
+<th align="left">Env Health Research</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Actionable Factor</strong></td>
+<td align="left">Controllable Feature</td>
+<td align="left">Policy Lever</td>
+<td align="left">Modifiable Risk Factor</td>
+</tr>
+<tr>
+<td align="left"><strong>Baseline</strong></td>
+<td align="left">Training Mean / Zero Model</td>
+<td align="left">Business as Usual</td>
+<td align="left">Reference Level</td>
+</tr>
+<tr>
+<td align="left"><strong>Trade-off</strong></td>
+<td align="left">Bias-Variance / Precision-Recall</td>
+<td align="left">Cost-Benefit Analysis</td>
+<td align="left">Sensitivity-Specificity</td>
+</tr>
+<tr>
+<td align="left"><strong>Drifting</strong></td>
+<td align="left">Data Drift</td>
+<td align="left">Trend Change</td>
+<td align="left">Long-term Trend (Climate Change)</td>
+</tr>
+<tr>
+<td align="left"><strong>Gold Standard</strong></td>
+<td align="left">SOTA</td>
+<td align="left">Best Practice</td>
+<td align="left">Accepted Method (DLNM)</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3 id="s99">⚠️ FAQ (Project)</h3>
+<ul>
+<li><p><strong>Q1: No perfect health data?</strong></p>
+<ul>
+<li><strong>A</strong>: <strong>Methodology &gt; Data Perfection</strong>. Use <strong>Proxies</strong> (Ambulance calls for ER). Focus on Framework (ETL-&gt;Model-&gt;XAI).</li>
+</ul>
+</li>
+<li><p><strong>Q2: Negative result (No significance)?</strong></p>
+<ul>
+<li><strong>A</strong>: <strong>No P-hacking</strong>. Negative result is a result. Discuss &quot;Why&quot;.</li>
+</ul>
+</li>
+<li><p><strong>Q3: How to stand out?</strong></p>
+<ul>
+<li><strong>A</strong>: <strong>Visualization</strong>.<ul>
+<li>Maps.</li>
+<li>SHAP Beeswarm.</li>
+<li>LISA Cluster Map.</li>
+<li><strong>Storyline</strong>: Problem -&gt; Data -&gt; Challenge -&gt; Solution -&gt; Finding -&gt; Advice.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div><aside class="end"><div><h2>Author</h2><p>Jiale Guo is an interdisciplinary researcher at Politecnico di Milano working on GeoAI and environmental health. <a href="../../../en/about/">About</a></p></div><div><h2>Related</h2><ul><li><a href="../../../en/papers/#thesis">Master’s thesis: residential NO<sub>2</sub> exposure in Milan</a></li><li><a href="../../../writing/gds-manual/common-analyses/">Handbook, chapter 8: common analyses (Chinese)</a></li><li><a href="../../../en/writing/">All notes</a></li></ul></div></aside></article></main>
+<footer class="foot"><div class="wrap"><span>© 2026 Jiale Guo</span><a href="mailto:jiale.guo@mail.polimi.it">jiale.guo@mail.polimi.it</a><a href="../../../en/credits/">Image and data sources</a></div></footer><script defer src="../../../theme.js?v=33ff0c05"></script><script type="module" src="../../../site.js?v=33ff0c05"></script></body></html>
