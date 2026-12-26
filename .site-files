@@ -30,6 +30,7 @@ fonts/tinos-700.woff2
 fonts/tinos-700i.woff2
 fonts/tinos-ipa.woff2
 globe.js
+img/avatar.webp
 img/dr-enso-l.webp
 img/dr-enso.webp
 img/dr-season-l.webp
@@ -84,7 +85,6 @@ img/perception-l.webp
 img/perception.webp
 img/places/e405df0138e3-l.webp
 img/places/e405df0138e3.webp
-img/portrait.webp
 img/py-1a.webp
 img/py-1b.webp
 img/py-2a.webp
